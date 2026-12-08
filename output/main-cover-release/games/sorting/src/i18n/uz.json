@@ -1,0 +1,22 @@
+{
+  "app.title": "Saralash",
+  "mode.color": "Rang boʻyicha joylaymiz",
+  "mode.shape": "Shakl boʻyicha joylaymiz",
+  "game.progress": "{total} dan {n}",
+  "sound.on": "Ovoz: yoqilgan",
+  "sound.off": "Ovoz: oʻchirilgan",
+  "chapter.1": "Ranglar",
+  "chapter.2": "Shakllar",
+  "chapter.3": "Yana savat",
+  "intro.field": "shakllar koʻproq",
+  "intro.modeShape": "endi shakl boʻyicha",
+  "intro.modeColor": "yana rang boʻyicha",
+  "intro.bins": "{n}-savat",
+  "level.goldHint": "3 yulduz — xato {n} tadan koʻp emas",
+  "level.goldHintClean": "3 yulduz — xatosiz",
+  "pause.progress": "joylandi: {total} dan {n}",
+  "pause.mistakes": "xatolar: {n}",
+  "tutorial.firstMove": "Shaklni xuddi shu rangdagi savatga sudrab olib bor",
+  "tutorial.firstMoveShape": "Shaklni xuddi shu shakldagi savatga sudrab olib bor",
+  "rule.mistake": "Bu savat emas! Keraklisi miltillaydi — yana urinib koʻr"
+}

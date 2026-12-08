@@ -1,0 +1,16 @@
+{
+  "taskTraceId": "a71c932ee64045d5bc8192e39fb040cd",
+  "model": "kling-image-v3_0_omni",
+  "resolution": "2k",
+  "aspectRatio": "4:3",
+  "creditsPerAcceptedTask": 2,
+  "tasks": [
+    {"slug":"color-sort","generationId":"ATcSUeZg3o9oMfbsu5IFy5DebuvOZsZZZlGiV3H1Xki7j5MiHJnKNum1666xotScwQ3RAdro","workIndex":0},
+    {"slug":"block-drop","generationId":"ATrzEmIbeYpA7mbtz3rpbQdXPw4-fQT9af6k2m33B0zyR5kaPbF1tTn9UyGDwCiRPW6ZXo9_","workIndex":0},
+    {"slug":"tap-hoops","generationId":"Ab1fYhyvaN3Px3WjBSzrhkGRV_noe4NxJhuNCukwsSEcruyl2xCfGKi3qXthLmTDaQce6VR0","workIndex":0},
+    {"slug":"sheep-lanes","generationId":"AZJXNCqPTfWOtXfeOpiY_qs_llqNg-In4I2MXUNKT6n1h3fsgmlOtD7fpEY53digWDLSxci0","workIndex":0},
+    {"slug":"color-sort-v2","generationId":"AVbmYngltWq2isqDNl_O5KBYGMycnZh-eWc42AMPOSSnp-HEo4Sh2TEIWJ_9_UifQRPRvmHO","workIndex":0,"replaces":"color-sort"},
+    {"slug":"tetris","generationId":"AfZc5Yfwt4MiWSuPck55MeQ7ZqCADJNDK-Phd5E17zut6EEtYZ1lc5oF5wXD0-J-zEDng_gx","workIndex":0,"replaces":"block-drop"},
+    {"slug":"tetris-volume","generationId":"AVBST_gG6-0Xz2RvIwk_4qKtnaYncgfbvNL9t95Zsmgqmig2g4XaMzyrcH5jv6NyxrkVErXf","workIndex":0,"replaces":"tetris","brief":"Soft 3D connected tetrominoes falling into a broad stepped wall, no board"}
+  ]
+}

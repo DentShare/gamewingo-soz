@@ -1,0 +1,7 @@
+{
+  "extends": "../jigsaw/tsconfig.json",
+  "include": [
+    "src",
+    "../../packages/kids-discovery/src"
+  ]
+}

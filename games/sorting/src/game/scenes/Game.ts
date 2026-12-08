@@ -264,6 +264,9 @@ export class Game extends Scene {
       const g = this.add.graphics();
       if (this.mode === 'color') {
         drawBin(g, this.binW, BIN_H, FIGURE_COLORS[this.core.bins[i] as Color]);
+        // A paint swatch identifies the target without suggesting a shape rule.
+        g.fillStyle(COLORS.panel,1).fillCircle(0,-BIN_H/2-4,22);
+        g.fillStyle(FIGURE_COLORS[this.core.bins[i] as Color],1).fillCircle(0,-BIN_H/2-4,15);
       } else {
         drawBin(g, this.binW, BIN_H, COLORS.binNeutral, true);
         drawFigure(g, this.core.bins[i] as Shape, Math.round(this.binW * 0.52), COLORS.binGlyph, 0, -BIN_H / 2 - 4);
@@ -318,7 +321,7 @@ export class Game extends Scene {
 
   /** Мягкое «дыхание» фигурки — приглашение взять её пальцем. */
   private idlePulse() {
-    if (!this.item) return;
+    if (!this.item||!motionAllowed()) return;
     this.tweens.add({
       targets: this.item, scale: 1.06, duration: 760, yoyo: true, repeat: -1, ease: 'Sine.easeInOut',
     });
@@ -492,6 +495,7 @@ export class Game extends Scene {
     this.timer?.pause();
     this.header?.setChipsVisible(false);
     this.tutorial = runFirstMoveTutorial(this, {
+      veilAlpha: .08,
       locale: this.locale,
       // В режиме «по форме» фраза говорит про форму, а не про цвет.
       text: t(this.locale, this.mode === 'color' ? 'tutorial.firstMove' : 'tutorial.firstMoveShape'),

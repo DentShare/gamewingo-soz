@@ -1,0 +1,3 @@
+import {describe,it,expect} from 'vitest';
+import {create,drop,targetOf,choicesOf,TOTAL} from '@gamewingo/kids-discovery/core';
+describe('shadow-match: sixty playable tasks',()=>{for(let n=1;n<=TOTAL;n++)it('task '+n,()=>{const w=create('shadow',n);expect(w.level.queue.length).toBeGreaterThan(2);while(!w.done){const target=targetOf(w);expect(choicesOf(w)).toContain(target);const index=w.index;expect(drop(w,'invalid')).toBe('wrong');expect(w.index).toBe(index);expect(w.hint).toBe(true);expect(drop(w,target)).toBe('correct')}expect(w.placed.length).toBe(w.level.queue.length);expect(drop(w,targetOf(w))).toBe('ignored')})});

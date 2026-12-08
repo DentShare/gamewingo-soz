@@ -1,0 +1,13 @@
+{
+  "app.title": "Sanoq",
+  "game.question": "Nechta?",
+  "game.progress": "{total} dan {n}",
+  "game.praise": "Barakalla!",
+  "game.help": "Birga sanaymiz!",
+  "sound.on": "Ovoz: yoqilgan",
+  "sound.off": "Ovoz: oʻchirilgan",
+  "pause.progress": "savol: {total} dan {n}",
+  "pause.mistakes": "xatolar: {n}",
+  "tutorial.firstMove": "{n} raqamini bos — bu yerda shuncha rasm bor",
+  "rule.mistake": "Hechqisi yoʻq! Birga sanaymiz — keyin yana bos"
+}

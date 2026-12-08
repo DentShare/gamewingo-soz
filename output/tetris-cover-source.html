@@ -1,0 +1,13 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Тетрис — обложка WinGo</title>
+<style>
+*{box-sizing:border-box}body{margin:0}.cover{width:800px;height:600px;background:radial-gradient(ellipse at 20% 10%,#fff9ec,#e4f1e8);display:grid;place-items:center;position:relative;overflow:hidden}.cover:before{content:'';position:absolute;top:-160px;right:-140px;width:480px;height:480px;border-radius:50%;background:#ffffff65}.board{position:relative;width:310px;padding:16px;background:#fff;border-radius:22px;box-shadow:0 18px 30px #315e5020,inset 0 -5px 0 #dce6df;transform:rotate(-5deg);display:grid;grid-template-columns:repeat(10,25px);grid-auto-rows:25px;gap:3px}.cell{background:#f1f2f4;border-radius:4px;position:relative}.cell.full{background:var(--tone);box-shadow:inset 0 3px 0 #ffffff45,inset 0 -3px 0 #00000010}.cell.ghost{background:#f766241c;border:1px solid #f7662445}.cell.active{box-shadow:inset 0 3px 0 #ffffff65,inset 0 -3px 0 #dc5314,0 3px 6px #f7662420}.spark{position:absolute;width:9px;height:9px;border-radius:3px;background:#d99a12;transform:rotate(25deg);box-shadow:0 3px 5px #d99a1220}.a{top:135px;left:167px}.b{right:152px;bottom:159px;width:14px;height:14px;background:#4e9b90}.c{left:158px;bottom:150px;width:5px;height:5px;background:#f76624}
+</style><div class="cover" role="img" aria-label="Игровое поле тетриса с падающей Т-фигурой"><span class="spark a"></span><span class="spark b"></span><span class="spark c"></span><div class="board"></div></div>
+<script>
+const rows=16,cols=10,colors={I:'#4e9b90',O:'#d99a12',T:'#f76624',L:'#ff9a5e',J:'#36776f',S:'#3aa657',Z:'#df6454'};
+const board=Array.from({length:rows},()=>Array(cols).fill(''));
+const set=(type,cells)=>cells.forEach(([x,y])=>board[y][x]=type);
+set('I',[[0,15],[1,15],[2,15],[3,15]]);set('O',[[4,14],[5,14],[4,15],[5,15]]);set('S',[[7,14],[8,14],[6,15],[7,15]]);set('J',[[9,13],[9,14],[8,15],[9,15]]);
+set('T',[[1,13],[0,14],[1,14],[2,14]]);set('L',[[5,11],[3,12],[4,12],[5,12]]);set('Z',[[0,11],[1,11],[1,12],[2,12]]);
+const active=new Set(['4,3','3,4','4,4','5,4']),ghost=new Set(['4,9','3,10','4,10','5,10']);
+document.querySelector('.board').innerHTML=board.flatMap((row,y)=>row.map((type,x)=>{const key=x+','+y;return '<span class="cell '+(active.has(key)?'full active':type?'full':ghost.has(key)?'ghost':'')+'" style="--tone:'+colors[active.has(key)?'T':type]+'"></span>'})).join('');
+</script></html>

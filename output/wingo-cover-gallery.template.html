@@ -1,0 +1,57 @@
+<div id="wingo-cover-gallery">
+ <header class="wc-heading"><div><span class="wc-brand">WinGo</span><h2>Обложки игр</h2></div><span class="wc-count">35 игр</span></header>
+ <div class="wc-filters" role="group" aria-label="Категории игр"><button type="button" class="cursor-interaction" data-filter="all" aria-pressed="true">Все</button><button type="button" class="cursor-interaction" data-filter="arcade" aria-pressed="false">Аркады</button><button type="button" class="cursor-interaction" data-filter="puzzle" aria-pressed="false">Логика</button><button type="button" class="cursor-interaction" data-filter="sport" aria-pressed="false">Спорт</button><button type="button" class="cursor-interaction" data-filter="kids" aria-pressed="false">Детские</button></div>
+ <section class="wc-detail" aria-label="Выбранная обложка" hidden><button type="button" class="wc-close cursor-interaction" aria-label="Закрыть крупную обложку">Закрыть</button><img alt=""><h3></h3><p class="wc-note" hidden></p></section>
+ <div class="wc-grid"></div>
+</div>
+<style>
+#wingo-cover-gallery{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#1a1a1a;background:#f9f9f9;padding:20px;border-radius:18px;--wc-primary:#f76624;--wc-teal:#4e9b90}
+#wingo-cover-gallery *{box-sizing:border-box}
+#wingo-cover-gallery [hidden]{display:none!important}
+#wingo-cover-gallery .wc-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px;padding-right:65px}
+#wingo-cover-gallery .wc-brand{color:var(--wc-primary);font-size:15px;font-weight:750;letter-spacing:-.5px}
+#wingo-cover-gallery h2{font-size:23px;line-height:1.2;letter-spacing:-.7px;margin:3px 0 0;font-weight:700}
+#wingo-cover-gallery .wc-count{font-size:12px;color:var(--wc-teal);white-space:nowrap}
+#wingo-cover-gallery .wc-filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+#wingo-cover-gallery button{font:inherit;cursor:inherit}
+#wingo-cover-gallery .wc-filters button{padding:8px 12px;font-size:12px;border:0;background:#fff;border-radius:20px;color:#626c77}
+#wingo-cover-gallery .wc-filters button[aria-pressed=true]{background:var(--wc-primary);color:#fff}
+#wingo-cover-gallery .wc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#wingo-cover-gallery .wc-card{padding:0;border:0;background:#fff;color:#1a1a1a;border-radius:16px;overflow:hidden;text-align:left;box-shadow:0 3px 12px #1a1a1a05;transition:transform .18s}
+#wingo-cover-gallery .wc-card:active{transform:scale(.98)}
+#wingo-cover-gallery .wc-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#f4f1e5}
+#wingo-cover-gallery .wc-card strong{display:block;padding:10px 11px 4px;font-size:13px;line-height:1.3;font-weight:650}
+#wingo-cover-gallery .wc-card small{display:block;padding:0 11px 12px;font-size:11px;color:#717b88}
+#wingo-cover-gallery .wc-detail{background:#fff;border-radius:16px;padding:12px;margin-bottom:18px;position:relative}
+#wingo-cover-gallery .wc-detail img{display:block;width:100%;max-height:430px;object-fit:contain;border-radius:12px;background:#f4f1e5}
+#wingo-cover-gallery .wc-detail h3{font-size:18px;margin:12px 0 2px;letter-spacing:-.3px}
+#wingo-cover-gallery .wc-note{font-size:12px;color:#9b501e;background:#ffebe2;padding:10px;border-radius:8px;margin:9px 0 0}
+#wingo-cover-gallery .wc-close{position:absolute;right:20px;top:20px;background:#ffffffed;border:0;border-radius:18px;padding:8px 12px;font-size:12px;color:#1a1a1a;box-shadow:0 2px 8px #0000000c}
+@media(max-width:590px){#wingo-cover-gallery{padding:14px}#wingo-cover-gallery .wc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#wingo-cover-gallery .wc-heading{padding-right:60px}#wingo-cover-gallery h2{font-size:20px}}
+@media(prefers-reduced-motion:reduce){#wingo-cover-gallery .wc-card{transition:none}}
+</style>
+<script>
+(()=>{
+ const root=document.getElementById('wingo-cover-gallery');
+ const games=__COVER_DATA__;
+ let selectedCover=null,category='all';
+ const save=()=>{};
+ const labels={arcade:'Аркада',puzzle:'Логика',sport:'Спорт',kids:'Детская игра'};
+ root.querySelector('.wc-grid').innerHTML=games.map((game,i)=>`<button type="button" class="wc-card cursor-interaction" data-index="${i}" aria-label="Рассмотреть: ${game.title}"><img src="${game.image}" alt="" loading="lazy"><strong>${game.title}</strong><small>${labels[game.category]}${game.note?' · Эскиз':''}</small></button>`).join('');
+ root.addEventListener('click',e=>{
+  const filter=e.target.closest('[data-filter]');
+  if(filter){category=filter.dataset.filter;save();root.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===filter)));let n=0;root.querySelectorAll('[data-index]').forEach(b=>{const show=filter.dataset.filter==='all'||games[Number(b.dataset.index)].category===filter.dataset.filter;b.hidden=!show;if(show)n++});root.querySelector('.wc-count').textContent=n+' / '+games.length;}
+  const card=e.target.closest('[data-index]');
+  if(card){const game=games[Number(card.dataset.index)],detail=root.querySelector('.wc-detail');selectedCover=game.slug;save();detail.querySelector('img').src=game.image;detail.querySelector('img').alt=game.title;detail.querySelector('h3').textContent=game.title;detail.querySelector('.wc-note').textContent=game.note;detail.querySelector('.wc-note').hidden=!game.note;detail.hidden=false;detail.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});}
+  if(e.target.closest('.wc-close')){root.querySelector('.wc-detail').hidden=true;selectedCover=null;save();}
+ });
+ function restore(state){
+  const data=state?.modelContent??state??{};selectedCover=data.selectedCover??null;category=data.category??'all';
+  root.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===category)));
+  root.querySelectorAll('[data-index]').forEach(b=>b.hidden=category!=='all'&&games[Number(b.dataset.index)].category!==category);
+  const game=games.find(g=>g.slug===selectedCover),detail=root.querySelector('.wc-detail');detail.hidden=!game;
+  if(game){detail.querySelector('img').src=game.image;detail.querySelector('img').alt=game.title;detail.querySelector('h3').textContent=game.title;detail.querySelector('.wc-note').textContent=game.note;detail.querySelector('.wc-note').hidden=!game.note;}
+ }
+ restore(null);
+})();
+</script>

@@ -4,6 +4,7 @@ import type { AppToGameEvent } from '@gamewingo/game-bridge';
 import { createSession } from '../../bridge/session';
 import { createDemoApi, DEMO_API_BASE } from '../../bridge/demo';
 import { setupCamera, loadGameIcon, preferredLocale } from '../ui';
+import {FISH_SPRITE} from '@gamewingo/kids-discovery/fish-sprite';
 
 /**
  * Boot: поднимает мост, ждёт INIT от приложения. Если INIT не пришёл (веб/дев вне
@@ -17,6 +18,7 @@ export class Boot extends Scene {
   /** Иконка игры — та же, что в каталоге; показывается в меню. */
   preload() {
     loadGameIcon(this);
+    this.load.image('counting-toy-fish',FISH_SPRITE);
   }
 
   create() {

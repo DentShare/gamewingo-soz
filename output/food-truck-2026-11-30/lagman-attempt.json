@@ -1,0 +1,17 @@
+{
+  "prompt": "Create an ingredient sprite sheet for the same mobile food-truck game series as reference 图片1. Match its appetizing rounded 3D sculpted materials, warm soft studio lighting, clear silhouettes and camera looking down about 35 degrees at a horizontal serving plane. Reference controls STYLE ONLY: do not copy its burgers or its visible grid lines. Each listed object is an independent complete cutout subject on pure white with ample margins and separation. No drawn cell borders, labels, text, branding, people, hands, food faces, extra props, cropping or overlaps. No plates or containers under ingredient portions unless explicitly requested. All food is prepared and ready to assemble. Compatible camera and footprints for layered food. Do not draw assembled dishes; show only the listed components. Leave substantial clearance around every subject, including straws and handles. Exactly six independent subjects, two columns and three rows, read left to right. Row 1: a compact serving nest of cooked thick hand-pulled lagman noodles with visible strands, no bowl or sauce; a separate shallow compact portion of reddish lagman gravy containing cooked meat, bell pepper and vegetable pieces, no noodles or container. Row 2: exactly one metal skewer with cooked grilled meat pieces, entire skewer and handle visible; one whole golden Uzbek non flatbread with thick round rim and stamped recessed centre. Row 3: one plain transparent glass filled with ruby fruit compote, no lettering; one empty deep Uzbek ceramic lagman bowl with blue and white ornament, clearly visible interior and room for noodles. Food layers and bowl share the same camera angle. No assembled lagman.",
+  "reference": {
+    "slot": "image_1",
+    "path": "output/food-truck-burger-2026-11-29/burger-ingredients-original.png",
+    "role": "approved food materials, lighting and camera only; do not copy food subjects, dividers or watermark"
+  },
+  "settings": {
+    "img_resolution": "2k",
+    "aspect_ratio": "1:1",
+    "imageCount": "1",
+    "story_mode": "false"
+  },
+  "sheet": "lagman",
+  "approvedDate": "2026-11-30",
+  "approved": true
+}

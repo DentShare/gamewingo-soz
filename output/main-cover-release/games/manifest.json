@@ -1,0 +1,411 @@
+{
+  "$comment": "Манифест каталога игр GameWingo. Приложение читает его, чтобы показать список игр в WebView без релиза. URL заполняется после деплоя на Vercel.",
+  "version": 1,
+  "games": [
+    {"gameId":"shadow-match","title":{"ru":"Найди тень","uz":"Soyasini top"},"genre":"kids","mechanic":"shadow-match","locales":["ru","uz"],"orientation":"portrait","url":"https://gamewingo-soz.vercel.app/shadow-match/","modes":["practice"],"leaderboard":false,"streak":false,"rewardsEnabled":false,"status":"prototype","ageHint":"3-5","levels":60},
+    {"gameId":"animal-homes","title":{"ru":"Кто где живёт?","uz":"Kim qayerda yashaydi?"},"genre":"kids","mechanic":"animal-homes","locales":["ru","uz"],"orientation":"portrait","url":"https://gamewingo-soz.vercel.app/animal-homes/","modes":["practice"],"leaderboard":false,"streak":false,"rewardsEnabled":false,"status":"prototype","ageHint":"3-5","levels":60},
+    {"gameId":"shape-builder","title":{"ru":"Собери по образцу","uz":"Namuna boʻyicha yigʻ"},"genre":"kids","mechanic":"shape-builder","locales":["ru","uz"],"orientation":"portrait","url":"https://gamewingo-soz.vercel.app/shape-builder/","modes":["practice"],"leaderboard":false,"streak":false,"rewardsEnabled":false,"status":"prototype","ageHint":"3-5","levels":60},
+    {"gameId":"paths","title":{"ru":"Уютные линии","uz":"Yo‘llarni ulang"},"genre":"puzzle","mechanic":"paths","locales":["ru","uz"],"orientation":"portrait","url":"https://gamewingo-soz.vercel.app/paths/","modes":["practice"],"leaderboard":false,"streak":false,"rewardsEnabled":false,"status":"prototype","ageHint":"6-9","levels":15},
+    {"gameId":"penalties","title":{"ru":"Пенальти","uz":"Penalti"},"genre":"sport","mechanic":"penalties","locales":["ru","uz"],"orientation":"portrait","url":"https://gamewingo-soz.vercel.app/penalties/","modes":["practice"],"leaderboard":false,"streak":false,"rewardsEnabled":false,"status":"prototype","ageHint":"6-9","levels":15},
+    {"gameId":"spiral","title":{"ru":"Спираль","uz":"Spiral"},"genre":"arcade","mechanic":"spiral","locales":["ru","uz"],"orientation":"portrait","url":"https://gamewingo-soz.vercel.app/spiral/","modes":["practice"],"leaderboard":false,"streak":false,"rewardsEnabled":false,"status":"prototype","ageHint":"6-9","levels":15},
+    {"gameId":"knife-throw","title":{"ru":"Броски ножей","uz":"Usta uloqtiruvchi"},"genre":"arcade","mechanic":"knife-throw","locales":["ru","uz"],"orientation":"portrait","url":"https://gamewingo-soz.vercel.app/knife-throw/","modes":["practice"],"leaderboard":false,"streak":false,"rewardsEnabled":false,"status":"prototype","ageHint":"10-13","levels":15},
+    {"gameId":"meteor-cannon","title":{"ru":"Метеоритная пушка","uz":"Meteorit toʻpi"},"genre":"arcade","mechanic":"meteor-cannon","locales":["ru","uz"],"orientation":"portrait","url":"https://gamewingo-soz.vercel.app/meteor-cannon/","modes":["practice"],"leaderboard":false,"streak":false,"rewardsEnabled":false,"status":"prototype","ageHint":"6-9","levels":15},
+    {"gameId":"token-football","title":{"ru":"Футбол фишками","uz":"Fishkali futbol"},"genre":"sport","mechanic":"token-football","locales":["ru","uz"],"orientation":"portrait","url":"https://gamewingo-soz.vercel.app/token-football/","modes":["practice"],"leaderboard":false,"streak":false,"rewardsEnabled":false,"status":"prototype","ageHint":"10-13","levels":15},
+    {"gameId":"sheep-lanes","title":{"ru":"Овечьи дорожки","uz":"Qoʻylar yoʻlagi"},"genre":"arcade","mechanic":"sheep-lanes","locales":["ru","uz"],"orientation":"portrait","url":"https://gamewingo-soz.vercel.app/sheep-lanes/","modes":["practice"],"leaderboard":false,"streak":false,"rewardsEnabled":false,"status":"prototype","ageHint":"10-13","levels":15},
+    {"gameId":"rope-swing","title":{"ru":"Воздушные качели","uz":"Havo argʻimchogʻi"},"genre":"arcade","mechanic":"rope-swing","locales":["ru","uz"],"orientation":"portrait","url":"https://gamewingo-soz.vercel.app/rope-swing/","modes":["practice"],"leaderboard":false,"streak":false,"rewardsEnabled":false,"status":"prototype","ageHint":"10-13","levels":30} ,
+    {
+      "gameId": "tap-hoops",
+      "title": { "ru": "Баскетбол", "uz": "Basketbol" },
+      "genre": "arcade",
+      "mechanic": "tap-hoops",
+      "locales": ["ru", "uz"],
+      "orientation": "portrait",
+      "url": "https://gamewingo-soz.vercel.app/tap-hoops/",
+      "modes": ["practice"],
+      "leaderboard": false,
+      "streak": false,
+      "rewardsEnabled": false,
+      "status": "prototype",
+      "buildSizeMb": 1.7,
+      "ageHint": "6-9"
+    },
+    {
+      "gameId": "tanks",
+      "title": { "ru": "Танчики", "uz": "Tanklar" },
+      "genre": "arcade",
+      "mechanic": "tank-defense",
+      "locales": ["ru", "uz"],
+      "orientation": "portrait",
+      "url": "https://gamewingo-soz.vercel.app/tanks/",
+      "modes": ["practice"],
+      "leaderboard": false,
+      "streak": false,
+      "rewardsEnabled": false,
+      "status": "prototype",
+      "buildSizeMb": 1.7,
+      "ageHint": "10-13"
+    },
+    {
+      "gameId": "soz",
+      "title": {
+        "ru": "5 букв",
+        "uz": "5 harf"
+      },
+      "mechanic": "wordle",
+      "locales": [
+        "ru",
+        "uz"
+      ],
+      "orientation": "portrait",
+      "url": "https://gamewingo-soz.vercel.app/soz/",
+      "modes": [
+        "daily",
+        "practice"
+      ],
+      "leaderboard": true,
+      "streak": true,
+      "status": "mvp",
+      "buildSizeMb": 1.4
+    },
+    {
+      "gameId": "pairs",
+      "title": {
+        "ru": "Найди пару",
+        "uz": "Juftini top"
+      },
+      "mechanic": "memory",
+      "locales": [
+        "ru",
+        "uz"
+      ],
+      "orientation": "portrait",
+      "url": "https://gamewingo-soz.vercel.app/pairs/",
+      "modes": [
+        "practice"
+      ],
+      "leaderboard": true,
+      "streak": false,
+      "status": "mvp",
+      "buildSizeMb": 1.4
+    },
+    {
+      "gameId": "fifteen",
+      "title": {
+        "ru": "Пятнашки",
+        "uz": "Boshqotirma 15"
+      },
+      "mechanic": "sliding-puzzle",
+      "locales": [
+        "ru",
+        "uz"
+      ],
+      "orientation": "portrait",
+      "url": "https://gamewingo-soz.vercel.app/fifteen/",
+      "modes": [
+        "practice"
+      ],
+      "leaderboard": true,
+      "streak": false,
+      "status": "mvp",
+      "buildSizeMb": 1.4
+    },
+    {
+      "gameId": "2048",
+      "title": {
+        "ru": "2048",
+        "uz": "2048"
+      },
+      "mechanic": "merge",
+      "locales": [
+        "ru",
+        "uz"
+      ],
+      "orientation": "portrait",
+      "url": "https://gamewingo-soz.vercel.app/2048/",
+      "modes": [
+        "practice"
+      ],
+      "leaderboard": true,
+      "streak": false,
+      "status": "mvp",
+      "buildSizeMb": 1.4
+    },
+    {
+      "gameId": "sudoku-kids",
+      "title": {
+        "ru": "Мини-судоку",
+        "uz": "Mini sudoku"
+      },
+      "mechanic": "sudoku",
+      "locales": [
+        "ru",
+        "uz"
+      ],
+      "orientation": "portrait",
+      "url": "https://gamewingo-soz.vercel.app/sudoku-kids/",
+      "modes": [
+        "practice"
+      ],
+      "leaderboard": true,
+      "streak": false,
+      "status": "mvp",
+      "buildSizeMb": 1.4,
+      "kidsMode": true
+    },
+    {
+      "gameId": "stack",
+      "title": {
+        "ru": "Башня",
+        "uz": "Minora"
+      },
+      "genre": "arcade",
+      "mechanic": "stacker",
+      "locales": [
+        "ru",
+        "uz"
+      ],
+      "orientation": "portrait",
+      "url": "https://gamewingo-soz.vercel.app/stack/",
+      "modes": [
+        "endless"
+      ],
+      "leaderboard": true,
+      "streak": false,
+      "status": "mvp",
+      "buildSizeMb": 1.5
+    },
+    {
+      "gameId": "flyer",
+      "title": {
+        "ru": "Полёт",
+        "uz": "Parvoz"
+      },
+      "genre": "arcade",
+      "mechanic": "tap-flyer",
+      "locales": [
+        "ru",
+        "uz"
+      ],
+      "orientation": "portrait",
+      "url": "https://gamewingo-soz.vercel.app/flyer/",
+      "modes": [
+        "endless"
+      ],
+      "leaderboard": true,
+      "streak": false,
+      "status": "mvp",
+      "buildSizeMb": 1.5
+    },
+    {
+      "gameId": "targets",
+      "title": {
+        "ru": "Меткий глаз",
+        "uz": "Nishonga ur"
+      },
+      "genre": "arcade",
+      "mechanic": "tap-targets",
+      "locales": [
+        "ru",
+        "uz"
+      ],
+      "orientation": "portrait",
+      "url": "https://gamewingo-soz.vercel.app/targets/",
+      "modes": [
+        "timed"
+      ],
+      "leaderboard": true,
+      "streak": false,
+      "status": "mvp",
+      "buildSizeMb": 1.5
+    },
+    {
+      "gameId": "snake",
+      "title": {
+        "ru": "Змейка",
+        "uz": "Ilon"
+      },
+      "genre": "arcade",
+      "mechanic": "snake",
+      "locales": [
+        "ru",
+        "uz"
+      ],
+      "orientation": "portrait",
+      "url": "https://gamewingo-soz.vercel.app/snake/",
+      "modes": [
+        "endless"
+      ],
+      "leaderboard": true,
+      "streak": false,
+      "status": "mvp",
+      "buildSizeMb": 1.5
+    },
+    {
+      "gameId": "sorting",
+      "title": {
+        "ru": "Сортировка",
+        "uz": "Saralash"
+      },
+      "genre": "kids",
+      "mechanic": "sorting",
+      "locales": [
+        "ru",
+        "uz"
+      ],
+      "orientation": "portrait",
+      "url": "https://gamewingo-soz.vercel.app/sorting/",
+      "modes": [
+        "practice"
+      ],
+      "leaderboard": true,
+      "streak": false,
+      "status": "mvp",
+      "buildSizeMb": 1.5,
+      "ageHint": "3-6",
+      "noFailState": true,
+      "kidsMode": true
+    },
+    {
+      "gameId": "color-sort",
+      "title": {
+        "ru": "Цветные колбы",
+        "uz": "Rangli idishlar"
+      },
+      "genre": "puzzle",
+      "mechanic": "color-sort",
+      "locales": [
+        "ru",
+        "uz"
+      ],
+      "orientation": "portrait",
+      "url": "https://gamewingo-soz.vercel.app/color-sort/",
+      "modes": [
+        "levels"
+      ],
+      "leaderboard": false,
+      "streak": false,
+      "status": "mvp",
+      "buildSizeMb": 1.5,
+      "ageHint": "6+",
+      "noFailState": true
+    },
+    {
+      "gameId": "block-drop",
+      "title": {
+        "ru": "Тетрис",
+        "uz": "Tetris"
+      },
+      "genre": "puzzle",
+      "mechanic": "falling-blocks",
+      "locales": [
+        "ru",
+        "uz"
+      ],
+      "orientation": "portrait",
+      "url": "https://gamewingo-soz.vercel.app/block-drop/",
+      "modes": [
+        "endless"
+      ],
+      "leaderboard": false,
+      "streak": false,
+      "status": "mvp",
+      "buildSizeMb": 1.7,
+      "ageHint": "7+",
+      "noFailState": false
+    },
+    {
+      "gameId": "counting",
+      "title": {
+        "ru": "Счёт",
+        "uz": "Sanoq"
+      },
+      "genre": "kids",
+      "mechanic": "counting",
+      "locales": [
+        "ru",
+        "uz"
+      ],
+      "orientation": "portrait",
+      "url": "https://gamewingo-soz.vercel.app/counting/",
+      "modes": [
+        "practice"
+      ],
+      "leaderboard": true,
+      "streak": false,
+      "status": "mvp",
+      "buildSizeMb": 1.5,
+      "ageHint": "4-7",
+      "noFailState": true,
+      "kidsMode": true
+    },
+    {
+      "gameId": "quiz",
+      "title": {
+        "ru": "Викторина",
+        "uz": "Viktorina"
+      },
+      "mechanic": "quiz",
+      "locales": [
+        "ru",
+        "uz"
+      ],
+      "orientation": "portrait",
+      "url": "https://gamewingo-soz.vercel.app/quiz/",
+      "modes": [
+        "practice"
+      ],
+      "ageHint": "12+",
+      "genre": "knowledge",
+      "leaderboard": true,
+      "streak": false,
+      "status": "mvp",
+      "buildSizeMb": 1.4
+    },
+    {
+      "gameId": "jigsaw",
+      "title": {
+        "ru": "Пазл",
+        "uz": "Rasm yigʻish"
+      },
+      "mechanic": "jigsaw",
+      "locales": [
+        "ru",
+        "uz"
+      ],
+      "orientation": "portrait",
+      "url": "https://gamewingo-soz.vercel.app/jigsaw/",
+      "modes": [
+        "practice"
+      ],
+      "ageHint": "3-7",
+      "genre": "kids",
+      "leaderboard": false,
+      "streak": false,
+      "status": "mvp",
+      "buildSizeMb": 1.4,
+      "noFailState": true,
+      "kidsMode": true
+    },
+    {
+      "gameId": "sums",
+      "title": {
+        "ru": "Суммы",
+        "uz": "Yigʻindilar"
+      },
+      "mechanic": "number-crossing",
+      "locales": [
+        "ru",
+        "uz"
+      ],
+      "orientation": "portrait",
+      "url": "https://gamewingo-soz.vercel.app/sums/",
+      "modes": [
+        "practice"
+      ],
+      "leaderboard": true,
+      "streak": false,
+      "status": "mvp",
+      "buildSizeMb": 1.4
+    }
+  ]
+}

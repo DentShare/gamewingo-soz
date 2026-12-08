@@ -1,0 +1,19 @@
+# Арт «Найди отличия»
+
+## Происхождение
+
+- Лисёнок: утверждённый арт из презентации этого проекта, `output/game-options-2026-10-14/.build/assets/Differences.png` в исходной рабочей папке. Пара сохранена отдельно; сторонние торговые марки/персонажи не используются.
+- Зайчонок и медвежонок: built-in image_gen, 15 октября 2026, без CLI/API fallback. Финальные исходники скопированы в `output/differences-art/{rabbit,bear}-source.png` прикреплённой рабочей копии.
+- Игровые файлы — `public/art/{fox,rabbit,bear}-{base,alt}.webp`. Только они входят в сборку. Скрипт `scripts/prepare-art.mjs` сохраняет исходники и выполняет техническое извлечение панелей/resize/WebP.
+- Реальные пары рисуются из одной и той же базовой картинки и локальных фрагментов альтернативной, заданных в `src/core/content.ts`. Фон и персонажи вне этих фрагментов идентичны. Так исключён общий дрейф генерации.
+- Фрагменты — крупные отличия; небольшое изменение окружающей текстуры внутри выбранной области относится к той же находке. Визуальное качество стыков проверяется по снимкам. Перед релизом рекомендуется художественная доводка и плейтест с детьми.
+
+## Финальные промпты
+
+### Rabbit
+
+Use case: illustration-story. Asset type: actual spot-the-difference game artwork for children age 3-6. Create a tall 3:4 canvas containing TWO perfectly aligned landscape illustrations stacked vertically, equal dimensions, edge to edge with no borders/gutters/text/UI. Each illustration is the SAME charming richly detailed storybook scene: a cute little rabbit gardening beside a wooden potting table in a sunny cottage garden. Warm painterly premium children's book art, soft light, orange/teal accents, readable objects, not flat icons. Rabbit is central. Keep camera, character, outlines and ALL scene geometry absolutely identical between panels. The lower panel differs ONLY in these FIVE large separated details: (1) upper left, one butterfly orange in top versus teal in bottom; (2) upper right, round sun in top versus a fluffy white cloud in bottom; (3) lower left, watering can orange in top versus teal in bottom; (4) lower right, one large flower in terracotta pot in top versus empty same pot in bottom; (5) center right, on table, three carrots in top versus one carrot in bottom. All changes confined to the named object silhouettes; do not move or alter anything else. Plenty of separation between targets. The panels are for gameplay, no rings, markers, arrows, labels, numbers or captions. No copyrighted characters or logos.
+
+### Bear
+
+Use case: illustration-story. Asset type: actual spot-the-difference game artwork for children age 3-6. Create a tall 3:4 canvas containing TWO perfectly aligned landscape illustrations stacked vertically, equal dimensions, edge to edge, no borders/gutters/text/UI. Each illustration is the SAME charming richly detailed storybook scene: a friendly little bear at a cozy seaside picnic, central bear sitting on a blanket, with lighthouse distant background. Warm painterly premium children's book art, soft light, orange/teal accents, clearly separated large objects, not flat icons. Preserve identical camera, character, outlines and all geometry in both panels. Lower panel differs ONLY in these FIVE large separated details: (1) upper left, orange kite in top versus teal kite in bottom; (2) upper right, one white seagull in top versus empty sky in bottom; (3) lower left, orange sand bucket in top versus teal bucket in bottom; (4) lower right, an orange starfish on sand in top versus no starfish in bottom; (5) center right, on picnic basket, red apple in top versus a yellow pear in bottom. All changes confined to named object silhouettes; everything else exactly identical. Keep the five targets well separated and never covered by bear. No circles, markers, arrows, text, labels, numbers, interface, copyrighted characters or logos.

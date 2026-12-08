@@ -1,0 +1,12 @@
+{
+  "tool": "built-in image_gen",
+  "intent": "background-extraction",
+  "source": "homes-original.png",
+  "selected": "exec-0a35f8e6-b927-455b-b2cf-3d2adc286d75.png",
+  "transparent_background": true,
+  "prompt": "Background-extraction edit of the provided existing sprite sheet. Preserve all six exact toy-like animal homes, their shapes, details, colors, perspective and materials. Keep the 3-column by 2-row order: dog kennel, bird nest with three eggs, honeybee hive on wooden stand; glass aquarium with teal water, natural pond with lily pads and reeds, grassy rabbit burrow. Remove ALL white backdrop, grey dividing grid lines, floor, cast ground shadows and lettering in empty margins; make all space outside the six objects actual transparent alpha. Keep every object whole, fully inside its own cell, with generous transparent separation and no overlap. Preserve the kennel doorway and dark burrow tunnel as real dark interior surfaces. Preserve nest twigs, eggs, branch, hive support, pebbles, grass edges and reeds. Aquarium: preserve all glass edges, highlights, teal water, plants, pebbles and bottom; do not erase the water or make empty holes through the aquarium. Retain natural translucent glass rendering rather than an opaque white rectangle. No added animals, text, borders, background or drawn checkerboard. Clean antialiased silhouettes, no floating residual pixels or halos. Return one square transparent PNG sprite sheet, with the same six unaltered objects and no redesign.",
+  "packing": "scripts/prepare-kids-sprites.mjs --homes",
+  "pngMasters": "output/kids-homes-kling-2026-11-28/sprites/",
+  "runtimeAssets": "packages/kids-discovery/assets/homes/",
+  "game": "animal-homes"
+}

@@ -1,0 +1,3 @@
+import type {World} from './world';
+// QA controller uses only visible state and normal input; no health/score edits.
+export function aim(s:World){let best=s.x,cost=Infinity;for(let x=25;x<=335;x+=10){let c=Math.abs(x-s.x)*.03;for(const r of s.rocks){let rx=r.x,ry=r.y,vy=r.vy,vx=r.vx;for(let k=0;k<16;k++){const t=k*.05,px=s.x+Math.sign(x-s.x)*Math.min(Math.abs(x-s.x),420*t);const d=Math.hypot(rx-px,ry-401);c+=Math.max(0,r.r+40-d)*(16-k)*10;vy+=210*.05;rx+=vx*.05;ry+=vy*.05;if(rx<r.r||rx>360-r.r){rx=Math.max(r.r,Math.min(360-r.r,rx));vx=-vx}if(ry>410-r.r){ry=410-r.r;vy=-Math.sqrt(2*210*(245-r.r))}}}c+=s.rocks.reduce((a,r)=>Math.min(a,Math.abs(x-r.x)),150);if(c<cost){cost=c;best=x}}return best}

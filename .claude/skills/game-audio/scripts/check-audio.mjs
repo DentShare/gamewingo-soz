@@ -115,8 +115,18 @@ const report = [];
 for (const slug of slugs) {
   const gameDir = join(gamesDir, slug);
   const sources = walk(join(gameDir, 'src'));
-  const src = sources.map((f) => readFileSync(f, 'utf8')).join('\n');
+  let src = sources.map((f) => readFileSync(f, 'utf8')).join('\n');
+  // Batch pilots use the same audited runtime for unlock, effects and pause sound.
+  // Inspect that actual source rather than misclassifying the wrappers as silent.
+  if (/from\s+['"]@gamewingo\/game-pilot['"]/.test(src) && /startPilot\(/.test(src)) {
+    const shared = join(ROOT, 'packages/game-pilot/src/index.ts');
+    if (existsSync(shared)) src += '\n' + readFileSync(shared, 'utf8');
+  }
   const errors = [];
+  if (/from\s+['"]@gamewingo\/kids-discovery['"]/.test(src) && /startDiscovery\(/.test(src)) {
+    const shared = join(ROOT, 'packages/kids-discovery/src/index.ts');
+    if (existsSync(shared)) src += '\n' + readFileSync(shared, 'utf8');
+  }
   const warnings = [];
 
   if (!/playSound\(/.test(src)) {

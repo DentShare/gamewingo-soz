@@ -244,6 +244,10 @@ for (const slug of slugs) {
 
   // Использование ключей в коде.
   const sources = walk(join(gameDir, 'src')).filter((f) => f.endsWith('.ts') && !f.includes(`${'src'}/i18n/`));
+  // Shared pilot chrome owns the UI strings used by its thin game entry points.
+  if (sources.some((file) => /from\s+['"]@gamewingo\/game-pilot['"]/.test(readFileSync(file, 'utf8')))) {
+    sources.push(...walk(join(ROOT, 'packages/game-pilot/src')).filter((f) => f.endsWith('.ts') && !f.endsWith('.test.ts') && !f.endsWith('test-support.ts')));
+  }
   const used = new Set();
   const prefixes = new Set();
 

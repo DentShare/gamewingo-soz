@@ -1,0 +1,162 @@
+{
+  "gameId": "flyer",
+  "version": 1,
+  "scoring": [
+    {
+      "event": "distance",
+      "base": 1,
+      "perItemKey": "units"
+    },
+    {
+      "event": "obstacle_avoided",
+      "base": 15
+    },
+    {
+      "event": "close_call",
+      "base": 10
+    }
+  ],
+  "starMetric": "score",
+  "starsFallback": [
+    {
+      "stars": 1,
+      "metric": "distance",
+      "op": "gte",
+      "value": 1000
+    },
+    {
+      "stars": 2,
+      "metric": "distance",
+      "op": "gte",
+      "value": 3000
+    },
+    {
+      "stars": 3,
+      "metric": "distance",
+      "op": "gte",
+      "value": 5000
+    }
+  ],
+  "dailyQuests": [
+    {
+      "id": "flyer_q_dist2000",
+      "title": {
+        "ru": "Пролети 2000",
+        "uz": "2000 masofa uch"
+      },
+      "metric": "distance",
+      "target": 2000,
+      "reward": 50
+    }
+  ],
+  "achievements": [
+    {
+      "id": "flyer_ace",
+      "title": {
+        "ru": "Ас",
+        "uz": "Uchuvchilar ustasi"
+      },
+      "metric": "bestDistance",
+      "op": "gte",
+      "value": 10000,
+      "reward": 300
+    }
+  ],
+  "antiFraud": {
+    "maxScorePerSession": 100000,
+    "maxSessionMs": 900000,
+    "maxEventsPerMinute": 600
+  },
+  "challenges": [
+    {
+      "n": 1,
+      "id": "pass3",
+      "metric": "passed",
+      "target": 3
+    },
+    {
+      "n": 2,
+      "id": "pass6",
+      "metric": "passed",
+      "target": 6
+    },
+    {
+      "n": 3,
+      "id": "survive30",
+      "metric": "survivedSec",
+      "target": 30
+    },
+    {
+      "n": 4,
+      "id": "pass10",
+      "metric": "passed",
+      "target": 10
+    },
+    {
+      "n": 5,
+      "id": "survive45",
+      "metric": "survivedSec",
+      "target": 45
+    },
+    {
+      "n": 6,
+      "id": "pass15",
+      "metric": "passed",
+      "target": 15
+    },
+    {
+      "n": 7,
+      "id": "score2000",
+      "metric": "score",
+      "target": 2000
+    },
+    {
+      "n": 8,
+      "id": "pass20",
+      "metric": "passed",
+      "target": 20
+    },
+    {
+      "n": 9,
+      "id": "survive75",
+      "metric": "survivedSec",
+      "target": 75
+    },
+    {
+      "n": 10,
+      "id": "pass26",
+      "metric": "passed",
+      "target": 26
+    },
+    {
+      "n": 11,
+      "id": "score3500",
+      "metric": "score",
+      "target": 3500
+    },
+    {
+      "n": 12,
+      "id": "pass33",
+      "metric": "passed",
+      "target": 33
+    },
+    {
+      "n": 13,
+      "id": "survive120",
+      "metric": "survivedSec",
+      "target": 120
+    },
+    {
+      "n": 14,
+      "id": "pass40",
+      "metric": "passed",
+      "target": 40
+    },
+    {
+      "n": 15,
+      "id": "pass45",
+      "metric": "passed",
+      "target": 45
+    }
+  ]
+}

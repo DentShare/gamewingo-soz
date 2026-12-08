@@ -1,0 +1,15 @@
+{
+  "model": "kling-image-v3_0_omni",
+  "img_resolution": "2k",
+  "aspect_ratio": "4:3",
+  "imageCount": "1",
+  "total_images": 4,
+  "references": [],
+  "style": "Mobile casual game cover illustration for WinGo. Soft sculpted 3D toy-like objects, tactile materials, orange #F76624 and teal #4E9B90 with warm cream and pale mint. Soft upper-left studio light, gentle contact shadows, clean uncluttered backdrop. One readable central composition with generous crop-safe margins. No text, lettering, logos, interface, frames or watermarks.",
+  "covers": [
+    {"game": "color-sort", "subject": "Three transparent glass sorting tubes with rounded bottoms, visibly stacked separate layers of orange, teal and golden yellow liquid. Middle tube tilted slightly, a small curved stream entering the right tube. Pale mint studio background. Precise glass rims and liquid levels, distinct color layers, readable at thumbnail size."},
+    {"game": "block-drop", "subject": "An original arrangement of chunky interlocking puzzle blocks in orange, teal and golden yellow. Several squared tetromino-like pieces form a compact stepped composition with one piece gently suspended above a matching opening. Rounded bevelled cube corners, subtle glossy edges, warm cream studio background."},
+    {"game": "tap-hoops", "subject": "One detailed orange basketball with recessed seams flying toward a small orange hoop with a white net. A short graceful curved motion trail, no stadium, no people. Pale peach studio background, playful dynamic diagonal composition, ball and hoop entirely within safe margins."},
+    {"game": "sheep-lanes", "subject": "One friendly fluffy white sheep with a teal face beside one sturdy fluffy white ram with curled golden horns and a small orange accent. Rounded layered wool tufts, tiny dark hooves, cheerful clear eyes. Side three-quarter view, a small soft green grassy patch, pale mint studio background. Both animals fully visible with anatomically coherent legs."}
+  ]
+}

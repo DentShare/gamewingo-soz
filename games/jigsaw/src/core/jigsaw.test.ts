@@ -111,9 +111,9 @@ describe('лестница и очки', () => {
     }
   });
 
-  it('подсказка-контур пропадает только во второй половине лестницы', () => {
+  it('подсказка-картинка остаётся доступной до конца лестницы', () => {
     expect(LADDER[0].params.ghost).toBe(true);
-    expect(LADDER[LADDER_SIZE - 1].params.ghost).toBe(false);
+    expect(LADDER[LADDER_SIZE - 1].params.ghost).toBe(true);
   });
 
   it('картинки уровней есть в манифесте', () => {

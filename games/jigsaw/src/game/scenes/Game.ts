@@ -50,6 +50,7 @@ export class Game extends Scene {
   private textureKey = '';
   private ghost?: Phaser.GameObjects.Image;
   private board!: Phaser.GameObjects.Graphics;
+  private targetGuide?: Phaser.GameObjects.Graphics;
   private header?: GameHeader;
   private pause: PauseSheet | null = null;
   private hintText!: Phaser.GameObjects.Text;
@@ -72,6 +73,7 @@ export class Game extends Scene {
     this.paused = false;
     this.tutorial = null;
     this.ghost = undefined;
+    this.targetGuide = undefined;
     this.header = undefined;
     this.pause = null;
     // Системный «назад» ведёт туда же, куда стрелка: партия → пауза → меню.
@@ -103,7 +105,7 @@ export class Game extends Scene {
     this.bindDrag();
 
     const off = this.session.onApp((e: AppToGameEvent) => {
-      if (e.type === 'PAUSE') { this.paused = true; this.timer?.pause(); }
+      if (e.type === 'PAUSE') { this.paused = true; this.targetGuide?.clear(); this.timer?.pause(); }
       // Приложение вернулось, но шит паузы открыт — партия ждёт «Продолжить».
       // В обучении часы стоят до первого кусочка на месте.
       else if (e.type === 'RESUME' && !this.pause?.open) {
@@ -160,21 +162,23 @@ export class Game extends Scene {
       this.ghost = this.add
         .image(BOARD_LEFT + BOARD / 2, BOARD_TOP + BOARD / 2, this.textureKey, BASE_FRAME)
         .setDisplaySize(BOARD, BOARD)
-        .setAlpha(ghostAlpha);
+        .setAlpha(ghostAlpha).setDepth(1);
     }
 
     // Линии сетки — чтобы ребёнок видел, куда именно класть кусочек.
-    this.board.lineStyle(1, COLORS.slotLine, 1);
+    const grid=this.add.graphics().setDepth(2);
+    grid.lineStyle(1.5, COLORS.slotLine, 1);
     for (let c = 1; c < this.core.cols; c++) {
       const x = BOARD_LEFT + c * this.pieceW;
-      this.board.lineBetween(x, BOARD_TOP, x, BOARD_TOP + BOARD);
+      grid.lineBetween(x, BOARD_TOP, x, BOARD_TOP + BOARD);
     }
     for (let r = 1; r < this.core.rows; r++) {
       const y = BOARD_TOP + r * this.pieceH;
-      this.board.lineBetween(BOARD_LEFT, y, BOARD_LEFT + BOARD, y);
+      grid.lineBetween(BOARD_LEFT, y, BOARD_LEFT + BOARD, y);
     }
-    this.board.lineStyle(2, COLORS.slotLine, 1)
+    grid.lineStyle(2, COLORS.slotLine, 1)
       .strokeRoundedRect(BOARD_LEFT, BOARD_TOP, BOARD, BOARD, 14);
+    this.targetGuide=this.add.graphics().setDepth(3);
   }
 
   private buildTray() {
@@ -244,6 +248,9 @@ export class Game extends Scene {
       if (this.finished || this.paused) return;
       // В обучении кусочек в руке — над приглушением, иначе его «гасит» по пути к месту.
       obj.setDepth(this.tutorial?.active ? TUTORIAL_DRAG_DEPTH : 20);
+      const target=this.slotRect(obj.getData('piece') as number);
+      this.targetGuide?.clear().fillStyle(COLORS.ok,.18).fillRoundedRect(target.x+2,target.y+2,target.w-4,target.h-4,8)
+        .lineStyle(3,COLORS.ok,1).strokeRoundedRect(target.x+2,target.y+2,target.w-4,target.h-4,8);
       // В руке кусочек показывается в натуральную величину поля — так видно, куда он встанет.
       this.tweens.add({
         targets: obj,
@@ -258,6 +265,7 @@ export class Game extends Scene {
     });
 
     this.input.on('dragend', (_p: Phaser.Input.Pointer, obj: Phaser.GameObjects.Image) => {
+      this.targetGuide?.clear();
       if (this.finished) return;
       // Пауза посреди перетаскивания — кусочек возвращается в лоток, а не висит в воздухе.
       if (this.paused) {
@@ -386,6 +394,7 @@ export class Game extends Scene {
 
   /** Стрелка в шапке: пауза с выбором, а не мгновенный выход. */
   private openPause() {
+    this.targetGuide?.clear();
     if (this.finished || this.pause?.open) return;
     this.paused = true;
     this.timer?.pause();
@@ -443,6 +452,7 @@ export class Game extends Scene {
     // Строка «Возьми кусочек…» под лотком дублирует полосу обучения.
     this.hintText.setVisible(false);
     this.tutorial = runFirstMoveTutorial(this, {
+      veilAlpha: .08,
       locale: this.locale,
       text: t(this.locale, 'tutorial.firstMove'),
       targets: () => {

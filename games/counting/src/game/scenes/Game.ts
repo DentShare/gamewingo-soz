@@ -7,7 +7,7 @@ import { mulberry32 } from '../../core/rng';
 import { levelAt } from '../../core/levels';
 import { COLORS, FONT } from '../palette';
 import {
-  applyTheme, setupCamera, makeGlyph, type GlyphName, makeKeyCap, playSound,
+  applyTheme, setupCamera, type GlyphName, makeKeyCap, playSound, motionAllowed,
   makeGameHeader, openPauseSheet, setBackHandler, type GameHeader, type PauseSheet,
   runFirstMoveTutorial, showRuleOnce, type FirstMoveTutorial, type Rect,
 } from '../ui';
@@ -18,6 +18,7 @@ import type { AppToGameEvent } from '@gamewingo/game-bridge';
 import { createRoundTimer, type RoundTimer } from '../roundTimer';
 import { hasOnboarded, setOnboarded } from '../../core/persistence';
 import confetti from 'canvas-confetti';
+import {makeToyItem} from '@gamewingo/kids-discovery/toys';
 
 const W = 400;
 /** Белое поле с предметами. */
@@ -157,6 +158,7 @@ export class Game extends Scene {
     this.timer?.pause();
     this.header?.setChipsVisible(false);
     this.tutorial = runFirstMoveTutorial(this, {
+      veilAlpha: .08,
       locale: this.locale,
       text: t(this.locale, 'tutorial.firstMove', { n: this.core.question.count }),
       // Во время пересчёта-подсказки приоткрываем и поле: ребёнок должен видеть цифры над предметами.
@@ -300,15 +302,16 @@ export class Game extends Scene {
       const left = BOARD.x + (BOARD.w - inRow * cell) / 2 + cell / 2;
       const x = left + col * cell;
       const y = top + row * cell;
-      const txt = makeGlyph(this, x, y, symbol, Math.round(cell * 0.62))
-        .setScale(0.4)
-        .setAlpha(0);
+      const txt = symbol==='fish'&&this.textures.exists('counting-toy-fish')
+        ?this.add.container(x,y,[this.add.image(0,0,'counting-toy-fish').setDisplaySize(Math.round(cell*.79),Math.round(cell*.79))])
+        :makeToyItem(this,x,y,symbol,Math.round(cell*.70));
       this.itemLayer.add(txt);
       this.items.push({ txt, x, y });
       // Предметы появляются по очереди — это уже маленький «пересчёт».
-      this.tweens.add({
-        targets: txt, scale: 1, alpha: 1, duration: 260, delay: i * 70, ease: 'Back.easeOut',
-      });
+      if(motionAllowed()){
+        txt.setScale(.75).setAlpha(0);
+        this.tweens.add({targets:txt,scale:1,alpha:1,duration:340,delay:i*55,ease:'Sine.easeOut'});
+      }
     }
   }
 
@@ -451,7 +454,7 @@ export class Game extends Scene {
         const num = this.add
           .text(it.x, it.y - size * 0.40, String(i + 1), {
             fontFamily: FONT, fontSize: Math.round(size * 0.38),
-            color: COLORS.countNumber, fontStyle: 'bold',
+            color: COLORS.countNumber, fontStyle: 'bold',stroke:COLORS.countOutline,strokeThickness:4,
           })
           .setOrigin(0.5)
           .setResolution(DPR)

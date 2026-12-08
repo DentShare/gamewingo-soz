@@ -1,0 +1,169 @@
+{
+  "gameId": "stack",
+  "version": 1,
+  "scoring": [
+    {
+      "event": "block_placed",
+      "base": 10,
+      "modifiers": [
+        {
+          "source": "height",
+          "type": "linear",
+          "factor": 0.1,
+          "cap": 3
+        }
+      ]
+    },
+    {
+      "event": "perfect_placement",
+      "base": 20
+    },
+    {
+      "event": "combo_perfect",
+      "base": 50
+    }
+  ],
+  "starMetric": "score",
+  "starsFallback": [
+    {
+      "stars": 1,
+      "metric": "height",
+      "op": "gte",
+      "value": 20
+    },
+    {
+      "stars": 2,
+      "metric": "height",
+      "op": "gte",
+      "value": 40
+    },
+    {
+      "stars": 3,
+      "metric": "height",
+      "op": "gte",
+      "value": 60
+    }
+  ],
+  "dailyQuests": [
+    {
+      "id": "stack_q_height30",
+      "title": {
+        "ru": "Башня из 30 блоков",
+        "uz": "30 blokli minora"
+      },
+      "metric": "height",
+      "target": 30,
+      "reward": 60
+    }
+  ],
+  "achievements": [
+    {
+      "id": "stack_architect",
+      "title": {
+        "ru": "Архитектор",
+        "uz": "Meʼmor"
+      },
+      "metric": "bestHeight",
+      "op": "gte",
+      "value": 100,
+      "reward": 300
+    }
+  ],
+  "antiFraud": {
+    "maxScorePerSession": 100000,
+    "maxSessionMs": 900000,
+    "maxEventsPerMinute": 500
+  },
+  "challenges": [
+    {
+      "n": 1,
+      "id": "blocks8",
+      "metric": "blocks",
+      "target": 8
+    },
+    {
+      "n": 2,
+      "id": "perfect3",
+      "metric": "perfects",
+      "target": 3
+    },
+    {
+      "n": 3,
+      "id": "blocks14",
+      "metric": "blocks",
+      "target": 14
+    },
+    {
+      "n": 4,
+      "id": "streak2",
+      "metric": "perfectStreak",
+      "target": 2
+    },
+    {
+      "n": 5,
+      "id": "blocks20",
+      "metric": "blocks",
+      "target": 20
+    },
+    {
+      "n": 6,
+      "id": "perfect8",
+      "metric": "perfects",
+      "target": 8
+    },
+    {
+      "n": 7,
+      "id": "blocks26",
+      "metric": "blocks",
+      "target": 26
+    },
+    {
+      "n": 8,
+      "id": "streak4",
+      "metric": "perfectStreak",
+      "target": 4
+    },
+    {
+      "n": 9,
+      "id": "blocks33",
+      "metric": "blocks",
+      "target": 33
+    },
+    {
+      "n": 10,
+      "id": "perfect14",
+      "metric": "perfects",
+      "target": 14
+    },
+    {
+      "n": 11,
+      "id": "blocks40",
+      "metric": "blocks",
+      "target": 40
+    },
+    {
+      "n": 12,
+      "id": "streak6",
+      "metric": "perfectStreak",
+      "target": 6
+    },
+    {
+      "n": 13,
+      "id": "blocks48",
+      "metric": "blocks",
+      "target": 48
+    },
+    {
+      "n": 14,
+      "id": "perfect20",
+      "metric": "perfects",
+      "target": 20
+    },
+    {
+      "n": 15,
+      "id": "blocks60",
+      "metric": "blocks",
+      "target": 60
+    }
+  ]
+}

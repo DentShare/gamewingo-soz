@@ -1,0 +1,85 @@
+{
+  "source": "C:\\Users\\User\\.codex\\generated_images\\01a0d2d0-ec16-7802-a494-c7c0c750c298\\exec-9bb6ecda-0f08-4697-8f4e-b1704e77c12a.png",
+  "width": 1254,
+  "height": 1254,
+  "sprites": [
+    {
+      "kind": "dog",
+      "bounds": {
+        "x": 69,
+        "y": 204,
+        "w": 351,
+        "h": 382
+      },
+      "pixels": 95120,
+      "size": 512,
+      "pngBytes": 281416,
+      "webpBytes": 29330
+    },
+    {
+      "kind": "rabbit",
+      "bounds": {
+        "x": 484,
+        "y": 94,
+        "w": 265,
+        "h": 490
+      },
+      "pixels": 93682,
+      "size": 512,
+      "pngBytes": 180371,
+      "webpBytes": 22040
+    },
+    {
+      "kind": "bird",
+      "bounds": {
+        "x": 849,
+        "y": 198,
+        "w": 332,
+        "h": 384
+      },
+      "pixels": 84144,
+      "size": 512,
+      "pngBytes": 243791,
+      "webpBytes": 24926
+    },
+    {
+      "kind": "fish",
+      "bounds": {
+        "x": 55,
+        "y": 696,
+        "w": 358,
+        "h": 320
+      },
+      "pixels": 72018,
+      "size": 512,
+      "pngBytes": 247102,
+      "webpBytes": 27532
+    },
+    {
+      "kind": "bee",
+      "bounds": {
+        "x": 445,
+        "y": 682,
+        "w": 371,
+        "h": 349
+      },
+      "pixels": 75512,
+      "size": 512,
+      "pngBytes": 260553,
+      "webpBytes": 31388
+    },
+    {
+      "kind": "frog",
+      "bounds": {
+        "x": 843,
+        "y": 707,
+        "w": 357,
+        "h": 328
+      },
+      "pixels": 88122,
+      "size": 512,
+      "pngBytes": 299443,
+      "webpBytes": 29444
+    }
+  ]
+}

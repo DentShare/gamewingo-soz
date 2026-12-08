@@ -1,0 +1,22 @@
+{
+  "app.title": "Pufakchalar", "prototype": "Sinov versiyasi · mukofotsiz",
+  "menu.subtitle": "Nishonga ol. Birlashtir. Yor!", "menu.description": "Uchta bir xil pufakchani birlashtir.\nTayanchsiz qolganlari oʻzi tushadi.",
+  "menu.play": "Oʻynash", "menu.levels": "15 bosqich · ochiq bosqichni tanla", "menu.progress": "Oʻtildi {n} / 15 · ★ {stars} / 45",
+  "game.level": "Bosqich {n}", "game.rule": "3 ta bir xil rangli pufakchani yigʻ", "game.hint": "Barmoq bilan nishonga ol va qoʻyib yubor",
+  "game.next": "Keyingi ↔", "game.swap": "Almashtirish uchun keyingisini bos",
+  "game.undo": "Qaytarish", "game.undoUsed": "Qaytarish ishlatildi", "game.restart": "Qaytadan",
+  "game.undoRule": "Har bosqichda bitta xatoni qaytarish mumkin",
+  "game.miss": "Mos kelmadi: pufakcha maydonda qoldi",
+  "game.drop": "Tayanchsiz tushdi: {n}", "game.line": "Pufakchalarni chiziqqa yetkazma",
+  "game.gold": "3 yulduz: koʻpi bilan {n} ta otish",
+  "tutorial.firstMove": "Tepadagi juftlikni nishonga ol va barmogʻingni qoʻyib yubor",
+  "tutorial.note": "Mashq otishi · vaqt va yurishlar hisoblanmaydi",
+  "pause.summary": "Bosqich {level} · otishlar {shots} / {limit}",
+  "sound.on": "Ovoz: yoqilgan", "sound.off": "Ovoz: oʻchirilgan",
+  "result.win": "Maydon tozalandi!", "result.shots": "Otishlar tugadi", "result.line": "Pufakchalar chiziqqa yetdi",
+  "result.time": "Vaqt tugadi", "result.blocked": "Pufakcha uchun joy yoʻq",
+  "result.stats": "Otishlar: {shots} · yorildi: {popped}\nTayanchsiz tushdi: {dropped}",
+  "result.next": "Bosqich {n}", "result.retry": "Yana bir bor", "result.menu": "Menyuga",
+  "result.near": "3 yulduz uchun: {n} ta kamroq otish",
+  "result.complete": "Barcha 15 bosqich oʻtildi!", "result.notice": "Faqat bosqichlar va yulduzlar saqlanadi.\nSinov versiyasida bonus berilmaydi."
+}

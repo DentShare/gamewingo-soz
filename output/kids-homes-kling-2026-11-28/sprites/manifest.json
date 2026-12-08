@@ -1,0 +1,91 @@
+{
+  "source": "C:\\Users\\User\\.codex\\generated_images\\01a0d2d0-ec16-7802-a494-c7c0c750c298\\exec-0a35f8e6-b927-455b-b2cf-3d2adc286d75.png",
+  "width": 1254,
+  "height": 1254,
+  "sprites": [
+    {
+      "kind": "kennel",
+      "bounds": {
+        "x": 40,
+        "y": 201,
+        "w": 360,
+        "h": 369
+      },
+      "pixels": 94218,
+      "size": 512,
+      "runtimeSize": 384,
+      "pngBytes": 302357,
+      "webpBytes": 20176
+    },
+    {
+      "kind": "nest",
+      "bounds": {
+        "x": 455,
+        "y": 226,
+        "w": 343,
+        "h": 338
+      },
+      "pixels": 76747,
+      "size": 512,
+      "runtimeSize": 384,
+      "pngBytes": 373562,
+      "webpBytes": 31672
+    },
+    {
+      "kind": "hive",
+      "bounds": {
+        "x": 892,
+        "y": 216,
+        "w": 288,
+        "h": 358
+      },
+      "pixels": 78555,
+      "size": 512,
+      "runtimeSize": 384,
+      "pngBytes": 296510,
+      "webpBytes": 19158
+    },
+    {
+      "kind": "aquarium",
+      "bounds": {
+        "x": 51,
+        "y": 695,
+        "w": 337,
+        "h": 328
+      },
+      "pixels": 94518,
+      "size": 512,
+      "runtimeSize": 384,
+      "pngBytes": 385064,
+      "webpBytes": 32288
+    },
+    {
+      "kind": "pond",
+      "bounds": {
+        "x": 440,
+        "y": 693,
+        "w": 364,
+        "h": 323
+      },
+      "pixels": 76557,
+      "size": 512,
+      "runtimeSize": 384,
+      "pngBytes": 295876,
+      "webpBytes": 24334
+    },
+    {
+      "kind": "burrow",
+      "bounds": {
+        "x": 846,
+        "y": 713,
+        "w": 392,
+        "h": 306
+      },
+      "pixels": 93662,
+      "size": 512,
+      "runtimeSize": 384,
+      "pngBytes": 301673,
+      "webpBytes": 20602
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "status": "prepared_awaiting_settings_approval",
+  "tool": "image_to_image",
+  "model": "kling-image-v4_0",
+  "arguments": {
+    "img_resolution": "2k",
+    "aspect_ratio": "1:1",
+    "imageCount": "1",
+    "story_mode": "false"
+  },
+  "references": [
+    {
+      "slot": "image_1",
+      "role": "style, materials and lighting only",
+      "path": "output/kids-art-kling-2026-11-28/characters-original.png"
+    }
+  ],
+  "assetOrder": [
+    "bun_bottom",
+    "beef_patty",
+    "cheese_slice",
+    "lettuce",
+    "tomato",
+    "cucumber",
+    "tomato_sauce",
+    "mayo",
+    "bun_top",
+    "fries_ready",
+    "cola_ready",
+    "serving_tray"
+  ],
+  "layout": {
+    "columns": 3,
+    "rows": 4
+  },
+  "billing": "One paid submission after explicit approval of these final settings. No live exact estimate returned; previous tasks are not a price guarantee.",
+  "prompt": "Create a production ingredient sprite sheet for a mobile food-truck burger assembly game. Use 图片1 strictly as a reference for rounded 3D toy-like material quality, soft studio lighting and friendly warm styling; do not copy its animals, faces or characters. Show exactly twelve independent objects in a precise three-column by four-row arrangement on one pure uniform white background. Row 1 left to right: one lower burger bun half, cut side facing upwards; one single cooked brown beef patty with a visible upper surface; one thin square slice of yellow cheese lying flat. Row 2: one broad curled green lettuce leaf lying flat; one single round red tomato slice with visible seed chambers, lying flat; one single round cucumber slice, lying flat. Row 3: one flat red tomato-sauce swirl shaped as a shallow spread disc without container; one flat creamy white sauce swirl as a shallow spread disc without container; one golden upper burger bun half with sesame seeds, domed side up. Row 4: one filled orange paper carton of golden fries; one generic teal-and-orange takeaway cup of dark cola with lid and straw, no branding; one empty compact serving tray. Preserve a consistent camera gently looking down at about thirty-five degrees onto the SAME horizontal serving plane. Burger ingredient surfaces share the same ellipse direction and centred alignment so the extracted bun, sauces, patty, cheese and vegetables can actually be layered into one burger. The bun halves, patty, cheese and lettuce have compatible burger-size footprints; tomato and cucumber are individual slices, not whole vegetables. Keep each object entirely within its own cell with generous white separation, no touching or overlap between cells. Appetizing softly sculpted food textures, clear silhouettes, readable thickness at thumbnail size, restrained highlights, warm bread and meat colours with fresh green vegetables. No assembled burgers, no extra objects, no plates under ingredients, no hands, people, faces or eyes on food, no animals, no bottles or bowls around sauce, no text, logos, labels, cell dividers or watermark. Do not add a scene or tabletop."
+}

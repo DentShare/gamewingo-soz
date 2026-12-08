@@ -1,0 +1,16 @@
+{
+  "reference": {
+    "slot": "image_1",
+    "path": "output/food-truck-burger-2026-11-29/burger-ingredients-original.png",
+    "role": "approved food rendering style, materials and lighting only"
+  },
+  "prompt": "Create a finished-food art sheet for a friendly mobile food-truck game. Use 图片1 ONLY for warm rounded stylized 3D materials, food texture quality and soft lighting, not its objects or grid. Exactly six complete appetizing dishes arranged in two columns and three rows on plain white, generous clear margins, no cell divider lines, text, faces, hands or extra props. Unified camera looking down at about 35 degrees. Row 1 left: one complete round cheese pizza, golden raised crust rim, red tomato sauce subtly visible beneath an evenly melted mozzarella layer reaching almost to the rim. Row 1 right: one complete mushroom pizza with sauce and melted cheese, mushroom slices distributed evenly across the WHOLE topping surface, including near its edges, no central pile. Row 2 left: one complete chicken pizza with sauce, melted cheese and small cooked chicken pieces evenly distributed across the whole topping surface. Row 2 right: one complete vegetable pizza with sauce, melted cheese, red tomato slices and red/yellow pepper strips evenly distributed across the whole topping surface. All four pizzas have identical base size, crust geometry, camera and footprint, without boards or plates; no separate cheese discs, no stacked ingredients, no bare outer expanse. Row 3 left: a finished Uzbek lagman served INSIDE a deep blue-and-white patterned ceramic kosa, thick cooked noodles naturally settled in the bowl with reddish meat-and-vegetable gravy covering them. Food rests below the bowl rim and is correctly occluded by the FRONT inner wall and rim, with contact shading; no white empty gap under the noodles, no hovering nest, no separate floating sauce disc, no second bowl. Row 3 right: the SAME lagman bowl, portion, camera and ingredients with only a small fresh chopped green herb garnish added. These are coherent finished food illustrations, not exploded views or ingredient sprite layers. No duplicate portions within a cell, no soup bowl beside another bowl, no full kitchen scene. Preserve culinary readability at small mobile size.",
+  "approvedDate": "2026-11-30",
+  "settings": {
+    "img_resolution": "2k",
+    "aspect_ratio": "1:1",
+    "imageCount": "1",
+    "story_mode": "false"
+  },
+  "approved": true
+}

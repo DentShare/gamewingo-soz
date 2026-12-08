@@ -1,0 +1,205 @@
+[
+  {
+    "id": "shadow-match",
+    "assets": [
+      "./assets/index-CZCNnoQi.js",
+      "./assets/phaser-BsmXasWO.js"
+    ]
+  },
+  {
+    "id": "animal-homes",
+    "assets": [
+      "./assets/index-MtWyHVDl.js",
+      "./assets/phaser-BsmXasWO.js"
+    ]
+  },
+  {
+    "id": "shape-builder",
+    "assets": [
+      "./assets/index-C5xQkEyv.js",
+      "./assets/phaser-BsmXasWO.js"
+    ]
+  },
+  {
+    "id": "paths",
+    "assets": [
+      "./assets/index-BMAlnNQC.js",
+      "./assets/phaser-DYxUAZZv.js"
+    ]
+  },
+  {
+    "id": "penalties",
+    "assets": [
+      "./assets/index-Bfao6Qoc.js",
+      "./assets/phaser-DYxUAZZv.js"
+    ]
+  },
+  {
+    "id": "spiral",
+    "assets": [
+      "./assets/index-Dr0jKYtC.js",
+      "./assets/phaser-DYxUAZZv.js"
+    ]
+  },
+  {
+    "id": "knife-throw",
+    "assets": [
+      "./assets/index-8hfdyjc2.js",
+      "./assets/phaser-DYxUAZZv.js"
+    ]
+  },
+  {
+    "id": "meteor-cannon",
+    "assets": [
+      "./assets/index-BlXpKgM6.js",
+      "./assets/phaser-BLC04Oiy.js"
+    ]
+  },
+  {
+    "id": "token-football",
+    "assets": [
+      "./assets/index-BWgOX2gD.js",
+      "./assets/phaser-BLC04Oiy.js"
+    ]
+  },
+  {
+    "id": "sheep-lanes",
+    "assets": [
+      "./assets/index-Bd-rCXe1.js",
+      "./assets/phaser-BLC04Oiy.js"
+    ]
+  },
+  {
+    "id": "rope-swing",
+    "assets": [
+      "./assets/index-DXixLgf_.js",
+      "./assets/phaser-CMvqLcr5.js"
+    ]
+  },
+  {
+    "id": "tap-hoops",
+    "assets": [
+      "./assets/index-g0882rD9.js",
+      "./assets/phaser-DYxUAZZv.js"
+    ]
+  },
+  {
+    "id": "tanks",
+    "assets": [
+      "./assets/index-CRsFDaVN.js",
+      "./assets/phaser-Cy2zHb0a.js"
+    ]
+  },
+  {
+    "id": "soz",
+    "assets": [
+      "./assets/index-D8pLmsNe.js",
+      "./assets/phaser-Byfjd-jA.js"
+    ]
+  },
+  {
+    "id": "pairs",
+    "assets": [
+      "./assets/index-BclXvdD5.js",
+      "./assets/phaser-Byfjd-jA.js"
+    ]
+  },
+  {
+    "id": "fifteen",
+    "assets": [
+      "./assets/index-Cm_YW4sW.js",
+      "./assets/phaser-Byfjd-jA.js"
+    ]
+  },
+  {
+    "id": "2048",
+    "assets": [
+      "./assets/index-fn3YdKuh.js",
+      "./assets/phaser-Byfjd-jA.js"
+    ]
+  },
+  {
+    "id": "sudoku-kids",
+    "assets": [
+      "./assets/index-B5xONXpO.js",
+      "./assets/phaser-Byfjd-jA.js"
+    ]
+  },
+  {
+    "id": "stack",
+    "assets": [
+      "./assets/index-CHwep7vo.js",
+      "./assets/phaser-Byfjd-jA.js"
+    ]
+  },
+  {
+    "id": "flyer",
+    "assets": [
+      "./assets/index-Bwukb0Gt.js",
+      "./assets/phaser-Byfjd-jA.js"
+    ]
+  },
+  {
+    "id": "targets",
+    "assets": [
+      "./assets/index-BWQvwoVp.js",
+      "./assets/phaser-q62koIIk.js"
+    ]
+  },
+  {
+    "id": "snake",
+    "assets": [
+      "./assets/index-CPzlVPR-.js",
+      "./assets/phaser-q62koIIk.js"
+    ]
+  },
+  {
+    "id": "sorting",
+    "assets": [
+      "./assets/index-CGKDquuB.js",
+      "./assets/phaser-q62koIIk.js"
+    ]
+  },
+  {
+    "id": "color-sort",
+    "assets": [
+      "./assets/index-C02un7Dn.js",
+      "./assets/phaser-Byfjd-jA.js"
+    ]
+  },
+  {
+    "id": "block-drop",
+    "assets": [
+      "./assets/index-jgKNrfRx.js",
+      "./assets/phaser-Byfjd-jA.js"
+    ]
+  },
+  {
+    "id": "counting",
+    "assets": [
+      "./assets/index--JzY0ttj.js",
+      "./assets/phaser-Byfjd-jA.js"
+    ]
+  },
+  {
+    "id": "quiz",
+    "assets": [
+      "./assets/index-Crmu0fAl.js",
+      "./assets/phaser-Byfjd-jA.js"
+    ]
+  },
+  {
+    "id": "jigsaw",
+    "assets": [
+      "./assets/index-D8V_EJSF.js",
+      "./assets/phaser-Byfjd-jA.js"
+    ]
+  },
+  {
+    "id": "sums",
+    "assets": [
+      "./assets/index-C7T8DJy2.js",
+      "./assets/phaser-Byfjd-jA.js"
+    ]
+  }
+]

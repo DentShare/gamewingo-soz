@@ -3,6 +3,7 @@ import { Boot } from './scenes/Boot';
 import { MainMenu } from './scenes/MainMenu';
 import { Game } from './scenes/Game';
 import { GameOver } from './scenes/GameOver';
+import {Learn,PictureAlbum} from './scenes/Learn';
 import { DPR, LOGICAL_W, VIEW_H } from './dpr';
 import { setKidsMode } from './ui';
 
@@ -23,7 +24,7 @@ const config: Phaser.Types.Core.GameConfig = {
     autoRound: true,
   },
   render: { antialias: true, roundPixels: true },
-  scene: [Boot, MainMenu, Game, GameOver],
+  scene: [Boot, MainMenu, Game, GameOver, Learn, PictureAlbum],
 };
 
 const StartGame = (parent: string) => {

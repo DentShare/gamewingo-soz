@@ -1,0 +1,165 @@
+{
+  "gameId": "snake",
+  "version": 1,
+  "scoring": [
+    {
+      "event": "food_eaten",
+      "base": 10,
+      "modifiers": [
+        {
+          "source": "length",
+          "type": "linear",
+          "factor": 0.05,
+          "cap": 3
+        }
+      ]
+    },
+    {
+      "event": "special_food",
+      "base": 50
+    }
+  ],
+  "starMetric": "score",
+  "starsFallback": [
+    {
+      "stars": 1,
+      "metric": "length",
+      "op": "gte",
+      "value": 15
+    },
+    {
+      "stars": 2,
+      "metric": "length",
+      "op": "gte",
+      "value": 30
+    },
+    {
+      "stars": 3,
+      "metric": "length",
+      "op": "gte",
+      "value": 50
+    }
+  ],
+  "dailyQuests": [
+    {
+      "id": "snake_q_len25",
+      "title": {
+        "ru": "Длина 25",
+        "uz": "25 uzunlikka yet"
+      },
+      "metric": "length",
+      "target": 25,
+      "reward": 50
+    }
+  ],
+  "achievements": [
+    {
+      "id": "snake_giant",
+      "title": {
+        "ru": "Гигант",
+        "uz": "Ulkan ilon"
+      },
+      "metric": "bestLength",
+      "op": "gte",
+      "value": 100,
+      "reward": 300
+    }
+  ],
+  "antiFraud": {
+    "maxScorePerSession": 100000,
+    "maxSessionMs": 900000,
+    "maxEventsPerMinute": 500
+  },
+  "challenges": [
+    {
+      "n": 1,
+      "id": "eat5",
+      "metric": "eaten",
+      "target": 5
+    },
+    {
+      "n": 2,
+      "id": "len12",
+      "metric": "lengthMax",
+      "target": 12
+    },
+    {
+      "n": 3,
+      "id": "survive45",
+      "metric": "survivedSec",
+      "target": 45
+    },
+    {
+      "n": 4,
+      "id": "eat12",
+      "metric": "eaten",
+      "target": 12
+    },
+    {
+      "n": 5,
+      "id": "feast3",
+      "metric": "feast12",
+      "target": 3
+    },
+    {
+      "n": 6,
+      "id": "len20",
+      "metric": "lengthMax",
+      "target": 20
+    },
+    {
+      "n": 7,
+      "id": "survive90",
+      "metric": "survivedSec",
+      "target": 90
+    },
+    {
+      "n": 8,
+      "id": "speedcap",
+      "metric": "eaten",
+      "target": 20
+    },
+    {
+      "n": 9,
+      "id": "feast4",
+      "metric": "feast12",
+      "target": 4
+    },
+    {
+      "n": 10,
+      "id": "len28",
+      "metric": "lengthMax",
+      "target": 28
+    },
+    {
+      "n": 11,
+      "id": "eat30",
+      "metric": "eaten",
+      "target": 30
+    },
+    {
+      "n": 12,
+      "id": "survive150",
+      "metric": "survivedSec",
+      "target": 150
+    },
+    {
+      "n": 13,
+      "id": "feast5",
+      "metric": "feast12",
+      "target": 5
+    },
+    {
+      "n": 14,
+      "id": "len38",
+      "metric": "lengthMax",
+      "target": 38
+    },
+    {
+      "n": 15,
+      "id": "eat45",
+      "metric": "eaten",
+      "target": 45
+    }
+  ]
+}

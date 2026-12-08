@@ -1,5 +1,11 @@
 {
   "app.title": "Rasm yigʻish",
+  "learn.album": "Mening albomim",
+  "learn.play": "Rasm bilan oʻynaymiz",
+  "learn.listen": "Tinglash",
+  "learn.back": "Orqaga",
+  "learn.help": "Koʻrsatish",
+  "learn.voice": "Ovoz mavjud emas — birga oʻqing",
   "sound.on": "Ovoz: yoqilgan",
   "sound.off": "Ovoz: oʻchirilgan",
   "game.progress": "{total} dan {n}",

@@ -1,0 +1,189 @@
+{
+  "gameId": "2048",
+  "version": 1,
+  "scoring": [
+    {
+      "event": "tile_merged",
+      "base": 1,
+      "perItemKey": "value",
+      "modifiers": [
+        {
+          "source": "combo",
+          "type": "linear",
+          "factor": 0.2,
+          "cap": 2
+        }
+      ]
+    },
+    {
+      "event": "new_high_tile",
+      "base": 1,
+      "perItemKey": "value",
+      "modifiers": [
+        {
+          "source": "value",
+          "type": "threshold",
+          "threshold": 128,
+          "multiplier": 2
+        }
+      ]
+    },
+    {
+      "event": "game_won",
+      "base": 200
+    }
+  ],
+  "starMetric": "score",
+  "starsFallback": [
+    {
+      "stars": 1,
+      "metric": "maxTile",
+      "op": "gte",
+      "value": 512
+    },
+    {
+      "stars": 2,
+      "metric": "maxTile",
+      "op": "gte",
+      "value": 1024
+    },
+    {
+      "stars": 3,
+      "metric": "maxTile",
+      "op": "gte",
+      "value": 2048
+    }
+  ],
+  "dailyQuests": [
+    {
+      "id": "g2048_q_tile512",
+      "title": {
+        "ru": "Собери плитку 512",
+        "uz": "512 plitka yigʻ"
+      },
+      "metric": "maxTile",
+      "target": 512,
+      "reward": 50
+    },
+    {
+      "id": "g2048_q_wins3",
+      "title": {
+        "ru": "Выиграй 3 партии",
+        "uz": "3 ta oʻyinda yut"
+      },
+      "metric": "wins",
+      "target": 3,
+      "reward": 80
+    }
+  ],
+  "achievements": [
+    {
+      "id": "g2048_master",
+      "title": {
+        "ru": "Мастер 2048",
+        "uz": "2048 ustasi"
+      },
+      "metric": "maxTile",
+      "op": "gte",
+      "value": 2048,
+      "reward": 300
+    }
+  ],
+  "antiFraud": {
+    "maxScorePerSession": 50000,
+    "maxSessionMs": 900000,
+    "maxEventsPerMinute": 400
+  },
+  "challenges": [
+    {
+      "n": 1,
+      "id": "tile64",
+      "metric": "maxTile",
+      "target": 64
+    },
+    {
+      "n": 2,
+      "id": "tile128",
+      "metric": "maxTile",
+      "target": 128
+    },
+    {
+      "n": 3,
+      "id": "score1800",
+      "metric": "score",
+      "target": 1800
+    },
+    {
+      "n": 4,
+      "id": "tile256",
+      "metric": "maxTile",
+      "target": 256
+    },
+    {
+      "n": 5,
+      "id": "score3600",
+      "metric": "score",
+      "target": 3600
+    },
+    {
+      "n": 6,
+      "id": "fast256",
+      "metric": "tile256in220",
+      "target": 1
+    },
+    {
+      "n": 7,
+      "id": "tile512",
+      "metric": "maxTile",
+      "target": 512
+    },
+    {
+      "n": 8,
+      "id": "score7500",
+      "metric": "score",
+      "target": 7500
+    },
+    {
+      "n": 9,
+      "id": "fast512",
+      "metric": "tile512in400",
+      "target": 1
+    },
+    {
+      "n": 10,
+      "id": "tile1024",
+      "metric": "maxTile",
+      "target": 1024
+    },
+    {
+      "n": 11,
+      "id": "score15000",
+      "metric": "score",
+      "target": 15000
+    },
+    {
+      "n": 12,
+      "id": "fast1024",
+      "metric": "tile1024in800",
+      "target": 1
+    },
+    {
+      "n": 13,
+      "id": "score22000",
+      "metric": "score",
+      "target": 22000
+    },
+    {
+      "n": 14,
+      "id": "tile2048",
+      "metric": "maxTile",
+      "target": 2048
+    },
+    {
+      "n": 15,
+      "id": "score30000",
+      "metric": "score",
+      "target": 30000
+    }
+  ]
+}

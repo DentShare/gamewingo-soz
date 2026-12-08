@@ -1,0 +1,311 @@
+{
+  "gameId": "jigsaw",
+  "version": 1,
+  "scoring": [
+    {
+      "event": "piece_placed",
+      "base": 50
+    },
+    {
+      "event": "session_complete",
+      "base": 100
+    },
+    {
+      "event": "flawless_picture",
+      "base": 200
+    }
+  ],
+  "starMetric": "wrongDrops",
+  "starsFallback": [
+    {
+      "stars": 1,
+      "metric": "wrongDrops",
+      "op": "lte",
+      "value": 8
+    },
+    {
+      "stars": 2,
+      "metric": "wrongDrops",
+      "op": "lte",
+      "value": 4
+    },
+    {
+      "stars": 3,
+      "metric": "wrongDrops",
+      "op": "lte",
+      "value": 0
+    }
+  ],
+  "dailyQuests": [
+    {
+      "id": "jigsaw_q_pictures2",
+      "title": {
+        "ru": "Собери 2 картинки",
+        "uz": "2 ta rasm yigʻ"
+      },
+      "metric": "pictures",
+      "target": 2,
+      "reward": 40
+    }
+  ],
+  "achievements": [
+    {
+      "id": "jigsaw_collector",
+      "title": {
+        "ru": "Собиратель картинок",
+        "uz": "Rasm toʻplovchi"
+      },
+      "metric": "pictures",
+      "op": "gte",
+      "value": 30,
+      "reward": 200
+    }
+  ],
+  "antiFraud": {
+    "maxScorePerSession": 1300,
+    "maxSessionMs": 900000,
+    "maxEventsPerMinute": 240
+  },
+  "levels": [
+    {
+      "n": 1,
+      "params": {
+        "pieces": 4,
+        "cols": 2,
+        "rows": 2,
+        "picture": "sunny-day",
+        "hint": 3,
+        "ghost": true,
+        "tray": 3
+      },
+      "goals": {
+        "gold": 0,
+        "silver": 2
+      }
+    },
+    {
+      "n": 2,
+      "params": {
+        "pieces": 6,
+        "cols": 2,
+        "rows": 3,
+        "picture": "cosy-house",
+        "hint": 3,
+        "ghost": true,
+        "tray": 3
+      },
+      "goals": {
+        "gold": 0,
+        "silver": 2
+      }
+    },
+    {
+      "n": 3,
+      "params": {
+        "pieces": 8,
+        "cols": 4,
+        "rows": 2,
+        "picture": "little-boat",
+        "hint": 3,
+        "ghost": true,
+        "tray": 3
+      },
+      "goals": {
+        "gold": 1,
+        "silver": 3
+      }
+    },
+    {
+      "n": 4,
+      "params": {
+        "pieces": 9,
+        "cols": 3,
+        "rows": 3,
+        "picture": "rocket",
+        "hint": 3,
+        "ghost": true,
+        "tray": 3
+      },
+      "goals": {
+        "gold": 1,
+        "silver": 3
+      }
+    },
+    {
+      "n": 5,
+      "params": {
+        "pieces": 12,
+        "cols": 3,
+        "rows": 4,
+        "picture": "apple-tree",
+        "hint": 3,
+        "ghost": true,
+        "tray": 3
+      },
+      "goals": {
+        "gold": 1,
+        "silver": 4
+      }
+    },
+    {
+      "n": 6,
+      "params": {
+        "pieces": 12,
+        "cols": 3,
+        "rows": 4,
+        "picture": "kitten",
+        "hint": 2,
+        "ghost": true,
+        "tray": 3
+      },
+      "goals": {
+        "gold": 2,
+        "silver": 4
+      }
+    },
+    {
+      "n": 7,
+      "params": {
+        "pieces": 12,
+        "cols": 3,
+        "rows": 4,
+        "picture": "aquarium",
+        "hint": 1,
+        "ghost": true,
+        "tray": 3
+      },
+      "goals": {
+        "gold": 2,
+        "silver": 4
+      }
+    },
+    {
+      "n": 8,
+      "params": {
+        "pieces": 15,
+        "cols": 3,
+        "rows": 5,
+        "picture": "train",
+        "hint": 2,
+        "ghost": true,
+        "tray": 3
+      },
+      "goals": {
+        "gold": 2,
+        "silver": 5
+      }
+    },
+    {
+      "n": 9,
+      "params": {
+        "pieces": 15,
+        "cols": 3,
+        "rows": 5,
+        "picture": "butterfly",
+        "hint": 1,
+        "ghost": true,
+        "tray": 3
+      },
+      "goals": {
+        "gold": 2,
+        "silver": 5
+      }
+    },
+    {
+      "n": 10,
+      "params": {
+        "pieces": 15,
+        "cols": 3,
+        "rows": 5,
+        "picture": "snowman",
+        "hint": 0,
+        "ghost": false,
+        "tray": 3
+      },
+      "goals": {
+        "gold": 3,
+        "silver": 6
+      }
+    },
+    {
+      "n": 11,
+      "params": {
+        "pieces": 15,
+        "cols": 3,
+        "rows": 5,
+        "picture": "balloon",
+        "hint": 0,
+        "ghost": false,
+        "tray": 4
+      },
+      "goals": {
+        "gold": 3,
+        "silver": 6
+      }
+    },
+    {
+      "n": 12,
+      "params": {
+        "pieces": 16,
+        "cols": 4,
+        "rows": 4,
+        "picture": "bee-meadow",
+        "hint": 1,
+        "ghost": true,
+        "tray": 4
+      },
+      "goals": {
+        "gold": 3,
+        "silver": 6
+      }
+    },
+    {
+      "n": 13,
+      "params": {
+        "pieces": 16,
+        "cols": 4,
+        "rows": 4,
+        "picture": "little-car",
+        "hint": 0,
+        "ghost": false,
+        "tray": 4
+      },
+      "goals": {
+        "gold": 3,
+        "silver": 7
+      }
+    },
+    {
+      "n": 14,
+      "params": {
+        "pieces": 20,
+        "cols": 4,
+        "rows": 5,
+        "picture": "rainbow",
+        "hint": 1,
+        "ghost": true,
+        "tray": 4
+      },
+      "goals": {
+        "gold": 4,
+        "silver": 8
+      }
+    },
+    {
+      "n": 15,
+      "params": {
+        "pieces": 20,
+        "cols": 4,
+        "rows": 5,
+        "picture": "good-night",
+        "hint": 0,
+        "ghost": false,
+        "tray": 4
+      },
+      "goals": {
+        "gold": 4,
+        "silver": 8
+      }
+    }
+  ]
+}

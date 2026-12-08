@@ -5,6 +5,8 @@
  * трогает только localStorage, и то через безопасную обёртку.
  */
 export * from './ladder.js';
+export * from './local-football.js';
+export * from './sheep-coins.js';
 export * from './arcade.js';
 export * from './progress.js';
 export * from './day.js';

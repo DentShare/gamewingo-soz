@@ -1,6 +1,7 @@
 import type { Scene } from 'phaser';
 import { makeBrush, PAINTERS, SIZE } from './painters';
 import { pictureById } from '../core/pictures';
+import {isPlainFragment,drawPieceLandmark} from './pieceGuides';
 
 /**
  * Готовит текстуру картинки и нарезает её на кусочки.
@@ -76,7 +77,20 @@ export function sliceIntoPieces(scene: Scene, key: string, cols: number, rows: n
 
 /** Текстура картинки, нарезанная на кусочки под сетку уровня. */
 export function buildPictureTexture(scene: Scene, id: string, cols: number, rows: number): string {
-  const key = ensurePictureTexture(scene, id);
+  const base = ensurePictureTexture(scene, id);
+  const key = `${base}-${cols}x${rows}-readable`;
+  if(scene.textures.exists(key))return key;
+  const canvas=scene.textures.createCanvas(key,PICTURE_SIZE,PICTURE_SIZE);
+  if(!canvas)throw new Error('Could not prepare readable puzzle');
+  const ctx=canvas.context;
+  ctx.drawImage(scene.textures.get(base).getSourceImage() as CanvasImageSource,0,0,PICTURE_SIZE,PICTURE_SIZE);
+  const w=PICTURE_SIZE/cols,h=PICTURE_SIZE/rows;
+  for(let slot=0;slot<cols*rows;slot++){
+    const x=(slot%cols)*w,y=Math.floor(slot/cols)*h;
+    const pixels=ctx.getImageData(Math.floor(x+2),Math.floor(y+2),Math.max(1,Math.floor(w-4)),Math.max(1,Math.floor(h-4))).data;
+    if(isPlainFragment(pixels))drawPieceLandmark(ctx,slot,x+w*.65,y+h*.65,Math.min(w,h)*.36);
+  }
+  canvas.refresh();
   sliceIntoPieces(scene, key, cols, rows);
   return key;
 }

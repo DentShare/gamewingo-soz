@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict';
+import {mkdirSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {launchQaBrowser} from './qa-runtime.mjs';
+const output=fileURLToPath(new URL('../output/playwright/rope-swing/',import.meta.url));mkdirSync(output,{recursive:true});
+const run=await launchQaBrowser(process.env.CHROMIUM_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'),errors=[],checks=[];
+try {
+ for(const width of [390,360]){
+  const context=await run.browser.newContext({viewport:{width,height:width===390?844:740},deviceScaleFactor:2,isMobile:true,hasTouch:true});
+  await context.addInitScript(()=>{window.__events=[];window.addEventListener('wingo:bridge-event',e=>window.__events.push(e.detail));});
+  const page=await context.newPage();page.on('pageerror',e=>{errors.push(e.message);console.error(e.message);});page.on('console',m=>{if(m.type()==='error'){errors.push(m.text());console.error(m.text());}});
+  await page.route('**/*',route=>{const u=new URL(route.request().url());if(u.hostname==='127.0.0.1'||u.protocol==='data:')return route.continue();errors.push('External request '+u.origin);return route.abort();});
+  await page.goto('http://127.0.0.1:4194/?lang=ru',{waitUntil:'networkidle'});await page.waitForFunction(()=>window.__ropeSwing?.scene.isActive('MainMenu'));
+  const state=()=>page.evaluate(()=>JSON.parse(JSON.stringify(window.__ropeSwing.scene.getScene('Game').world)));
+  const point=(x,y)=>page.evaluate(({x,y})=>{const g=window.__ropeSwing,s=g.scene.getScenes(true)[0],cam=s.cameras.main,r=g.canvas.getBoundingClientRect();return{x:r.left+(x-cam.worldView.x)*cam.zoom/g.scale.displayScale.x,y:r.top+(y-cam.worldView.y)*cam.zoom/g.scale.displayScale.y};},{x,y});
+  const tap=async(x,y)=>{const p=await point(x,y);await page.touchscreen.tap(p.x,p.y);};
+  const button=async value=>{await page.waitForTimeout(300);const p=await page.evaluate(value=>{const g=window.__ropeSwing,s=g.scene.getScenes(true)[0];function find(list){for(const o of list){if(!o.visible||!o.list)continue;if(o.list.some(c=>c.type==='Text'&&c.text===value)&&o.list.some(c=>c.input?.enabled)){const m=o.getWorldTransformMatrix(),r=g.canvas.getBoundingClientRect(),cam=s.cameras.main;return{x:r.left+(m.tx-cam.worldView.x)*cam.zoom/g.scale.displayScale.x,y:r.top+(m.ty-cam.worldView.y)*cam.zoom/g.scale.displayScale.y};}const p=find(o.list);if(p)return p;}}return find(s.children.list);},value);assert.ok(p,'Button '+value);await page.touchscreen.tap(p.x,p.y);await page.waitForTimeout(40);};
+  const client=await context.newCDPSession(page),touch=(type,p)=>client.send('Input.dispatchTouchEvent',{type,touchPoints:p?[{...p,id:1}]:[]});
+  await page.screenshot({path:output+`menu-${width}.png`});await button('Играть');await page.waitForTimeout(250);
+  assert.equal((await state()).training,true);const before=await state();await page.waitForTimeout(180);assert.deepEqual(await state(),before);await page.screenshot({path:output+`training-${width}.png`});
+  const finger=await point(200,435);await touch('touchStart',finger);await page.waitForTimeout(350);assert.ok((await state()).rope);assert.equal((await state()).elapsedMs,0);await touch('touchEnd');await page.waitForFunction(()=>!window.__ropeSwing.scene.getScene('Game').world.training);assert.equal((await state()).score,0);checks.push(`${width}: real hold/release tutorial, no study time or score`);
+  await page.evaluate(()=>{for(const k of ['wingo:bonus','wingo:day','wingo:stats'])localStorage.setItem(k,'unchanged');});
+  await touch('touchStart',finger);await page.waitForTimeout(120);assert.ok((await state()).rope);await touch('touchCancel');await page.waitForTimeout(50);assert.equal((await state()).held,false);assert.equal((await state()).rope,null);checks.push(`${width}: touch cancellation releases rope and pending grab`);
+  await page.evaluate(()=>window.postMessage({type:'PAUSE'},'*'));await page.waitForTimeout(320);const frozen=await state(),visual=await page.evaluate(()=>JSON.stringify(window.__ropeSwing.scene.getScene('Game').visual));assert.equal(frozen.paused,true);await page.waitForTimeout(220);assert.deepEqual(await state(),frozen);assert.equal(await page.evaluate(()=>JSON.stringify(window.__ropeSwing.scene.getScene('Game').visual)),visual);await button('Продолжить');assert.equal((await state()).paused,true);
+  await button('Начать уровень заново');assert.equal((await state()).paused,true);assert.equal((await state()).elapsedMs,0);await page.evaluate(()=>window.postMessage({type:'RESUME'},'*'));await page.waitForTimeout(60);assert.equal((await state()).paused,true);await button('Продолжить');assert.equal((await state()).paused,false);checks.push(`${width}: host pause freezes physics/camera/clock and survives restart`);
+  // Read geometry, but drive every grab/release through real touch events.
+  let held=false,notBefore=0,screenshot=false;
+  for(let i=0;i<1500;i++){
+   if(await page.evaluate(()=>window.__ropeSwing.scene.isActive('GameOver')))break;
+   const s=await state();if(s.ended){await page.waitForTimeout(25);continue;}
+   if(held&&s.rope&&s.x>s.anchors[s.rope.id].x+s.rope.length*.4){await touch('touchEnd');held=false;notBefore=Date.now()+200;}
+   else if(!held&&Date.now()>=notBefore){const reachable=s.anchors.some(a=>a.x>=s.x-28&&a.y<s.y-35&&Math.hypot(a.x-s.x,a.y-s.y)<=300);if(reachable){await touch('touchStart',finger);held=true;}}
+   if(!screenshot&&s.passed>=1&&s.rope){await page.screenshot({path:output+`flight-${width}.png`});screenshot=true;}
+   await page.waitForTimeout(14);
+  }
+  if(held)await touch('touchEnd');await page.waitForFunction(()=>window.__ropeSwing.scene.isActive('GameOver'),undefined,{timeout:5000});let s=await state();assert.equal(s.ended,'win');assert.equal(s.errors,0);assert.ok(s.gems.some(g=>g.collected));assert.equal(s.passed,s.anchors.length);assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('rope-swing:ladder')).stars[0]),3);await page.screenshot({path:output+`result-${width}.png`});checks.push(`${width}: complete course via touch, collect crystals; gold stars saved`);
+  for(const k of ['wingo:bonus','wingo:day','wingo:stats'])assert.equal(await page.evaluate(k=>localStorage.getItem(k),k),'unchanged');const events=await page.evaluate(()=>window.__events);assert.equal(events.filter(e=>e.type==='GAME_READY').length,1);assert.equal(events.filter(e=>e.type==='GAME_OVER').length,1);const over=events.find(e=>e.type==='GAME_OVER');assert.ok(over.durationMs>0&&over.durationMs<=120000);assert.ok(over.score<=1000);checks.push(`${width}: READY/OVER once, active duration, no rewards/day/stats mutation`);
+  await button('Трасса 2');s=await state();assert.equal(s.level,2);assert.equal(s.score,0);assert.equal(s.errors,0);assert.equal(s.lives,3);await page.evaluate(()=>history.back());await page.waitForTimeout(300);assert.equal((await state()).paused,true);await page.evaluate(()=>history.back());await page.waitForFunction(()=>window.__ropeSwing.scene.isActive('MainMenu'));checks.push(`${width}: clean next course and back → pause → menu`);
+  await page.goto('http://127.0.0.1:4194/?lang=uz',{waitUntil:'networkidle'});await page.waitForFunction(()=>window.__ropeSwing?.scene.isActive('MainMenu'));await button('Oʻynash');await page.waitForTimeout(220);await page.screenshot({path:output+`uz-${width}.png`});assert.equal(await page.evaluate(()=>scrollY),0);checks.push(`${width}: Uzbek UI, portrait, no scroll`);await context.close();
+ }
+ const context=await run.browser.newContext({viewport:{width:360,height:740},isMobile:true,hasTouch:true,reducedMotion:'reduce'}),page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
+ await page.addInitScript(()=>{window.__events=[];window.addEventListener('wingo:bridge-event',e=>{window.__events.push(e.detail);if(e.detail.type==='GAME_READY')window.postMessage({type:'INIT',sessionId:'qa-rope',locale:'uz',authToken:'qa-local',apiBaseUrl:'http://127.0.0.1:4194/',theme:{primary:'#f76624',background:'#f0f4f6'}},'*');});});
+ await page.goto('http://127.0.0.1:4194/',{waitUntil:'networkidle'});await page.waitForFunction(()=>window.__ropeSwing?.scene.isActive('MainMenu'));assert.equal(await page.evaluate(()=>window.__ropeSwing.registry.get('locale')),'uz');await page.evaluate(()=>{const g=window.__ropeSwing;g.registry.set('ropeTaught',true);g.registry.set('level',15);g.scene.getScenes(true)[0].scene.start('Game');});await page.waitForTimeout(250);assert.equal(await page.evaluate(()=>window.__ropeSwing.scene.getScene('Game').visual.trail.length),0);assert.equal(await page.evaluate(()=>window.__ropeSwing.scene.getScene('Game').cameras.main.backgroundColor.color),0xf0f4f6);assert.equal(await page.evaluate(()=>window.__events.find(e=>e.type==='GAME_START').sessionId),'qa-rope');await page.screenshot({path:output+'reduced-motion-level-15.png'});checks.push('INIT locale/theme/session applied; level 15 and reduced-motion render');await context.close();
+ assert.deepEqual(errors,[]);checks.forEach(c=>console.log('PASS '+c));console.log(`${checks.length} checks passed; no page errors or external requests`);
+} finally {await run.close();}

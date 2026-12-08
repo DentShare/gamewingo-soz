@@ -1,0 +1,13 @@
+{
+  "app.title": "Счёт",
+  "game.question": "Сколько?",
+  "game.progress": "{n} из {total}",
+  "game.praise": "Молодец!",
+  "game.help": "Посчитаем вместе!",
+  "sound.on": "Звук: вкл",
+  "sound.off": "Звук: выкл",
+  "pause.progress": "вопрос {n} из {total}",
+  "pause.mistakes": "ошибок: {n}",
+  "tutorial.firstMove": "Нажми на число {n} — столько здесь картинок",
+  "rule.mistake": "Не страшно! Посчитаем вместе — и нажми ещё раз"
+}

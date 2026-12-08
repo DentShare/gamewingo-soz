@@ -1,0 +1,40 @@
+{
+  "checkedAt": "2026-11-28T07:51:34.759Z",
+  "baseline": [
+    "shadow-match",
+    "animal-homes",
+    "shape-builder",
+    "paths",
+    "penalties",
+    "spiral",
+    "knife-throw",
+    "meteor-cannon",
+    "token-football",
+    "sheep-lanes",
+    "rope-swing",
+    "tap-hoops",
+    "tanks",
+    "soz",
+    "pairs",
+    "fifteen",
+    "2048",
+    "sudoku-kids",
+    "stack",
+    "flyer",
+    "targets",
+    "snake",
+    "sorting",
+    "color-sort",
+    "block-drop",
+    "counting",
+    "quiz",
+    "jigsaw",
+    "sums"
+  ],
+  "changed": [
+    "shape-builder",
+    "sorting",
+    "counting"
+  ],
+  "added": []
+}

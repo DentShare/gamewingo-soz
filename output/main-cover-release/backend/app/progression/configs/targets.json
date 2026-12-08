@@ -1,0 +1,169 @@
+{
+  "gameId": "targets",
+  "version": 1,
+  "scoring": [
+    {
+      "event": "target_hit",
+      "base": 20,
+      "modifiers": [
+        {
+          "source": "accuracy",
+          "type": "linear",
+          "factor": 1,
+          "cap": 2
+        }
+      ]
+    },
+    {
+      "event": "bullseye",
+      "base": 30
+    },
+    {
+      "event": "combo_hit",
+      "base": 50
+    }
+  ],
+  "starMetric": "score",
+  "starsFallback": [
+    {
+      "stars": 1,
+      "metric": "score",
+      "op": "gte",
+      "value": 500
+    },
+    {
+      "stars": 2,
+      "metric": "score",
+      "op": "gte",
+      "value": 1000
+    },
+    {
+      "stars": 3,
+      "metric": "score",
+      "op": "gte",
+      "value": 1500
+    }
+  ],
+  "dailyQuests": [
+    {
+      "id": "targets_q_score800",
+      "title": {
+        "ru": "Набери 800 очков",
+        "uz": "800 ball toʻpla"
+      },
+      "metric": "score",
+      "target": 800,
+      "reward": 40
+    }
+  ],
+  "achievements": [
+    {
+      "id": "targets_sniper",
+      "title": {
+        "ru": "Снайпер",
+        "uz": "Snayper"
+      },
+      "metric": "bullseyes",
+      "op": "gte",
+      "value": 200,
+      "reward": 250
+    }
+  ],
+  "antiFraud": {
+    "maxScorePerSession": 50000,
+    "maxSessionMs": 900000,
+    "maxEventsPerMinute": 500
+  },
+  "challenges": [
+    {
+      "n": 1,
+      "id": "hits10",
+      "metric": "hits",
+      "target": 10
+    },
+    {
+      "n": 2,
+      "id": "score1200",
+      "metric": "score",
+      "target": 1200
+    },
+    {
+      "n": 3,
+      "id": "combo5",
+      "metric": "maxCombo",
+      "target": 5
+    },
+    {
+      "n": 4,
+      "id": "hits20",
+      "metric": "hits",
+      "target": 20
+    },
+    {
+      "n": 5,
+      "id": "score2500",
+      "metric": "score",
+      "target": 2500
+    },
+    {
+      "n": 6,
+      "id": "combo10",
+      "metric": "maxCombo",
+      "target": 10
+    },
+    {
+      "n": 7,
+      "id": "hits30",
+      "metric": "hits",
+      "target": 30
+    },
+    {
+      "n": 8,
+      "id": "score4000",
+      "metric": "score",
+      "target": 4000
+    },
+    {
+      "n": 9,
+      "id": "combo15",
+      "metric": "maxCombo",
+      "target": 15
+    },
+    {
+      "n": 10,
+      "id": "hits42",
+      "metric": "hits",
+      "target": 42
+    },
+    {
+      "n": 11,
+      "id": "score5500",
+      "metric": "score",
+      "target": 5500
+    },
+    {
+      "n": 12,
+      "id": "combo20",
+      "metric": "maxCombo",
+      "target": 20
+    },
+    {
+      "n": 13,
+      "id": "hits55",
+      "metric": "hits",
+      "target": 55
+    },
+    {
+      "n": 14,
+      "id": "score7000",
+      "metric": "score",
+      "target": 7000
+    },
+    {
+      "n": 15,
+      "id": "score9000",
+      "metric": "score",
+      "target": 9000
+    }
+  ]
+}

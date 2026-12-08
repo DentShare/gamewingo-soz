@@ -1,0 +1,62 @@
+import assert from 'node:assert/strict';
+import { mkdirSync } from 'node:fs';import { fileURLToPath } from 'node:url';
+import { launchQaBrowser } from './qa-runtime.mjs';
+export async function runPilot(slug,port){
+ const root=fileURLToPath(new URL(`../output/playwright/${slug}/`,import.meta.url));mkdirSync(root,{recursive:true});
+ const run=await launchQaBrowser(process.env.CHROMIUM_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'),checks=[],errors=[];
+ try{for(const viewport of [{width:390,height:844},{width:360,height:740}]){
+  const context=await run.browser.newContext({viewport,deviceScaleFactor:2,isMobile:true,hasTouch:true});
+  await context.addInitScript(()=>{window.__events=[];window.addEventListener('wingo:bridge-event',e=>window.__events.push(e.detail));});
+  const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+  await page.route('**/*',route=>{const url=new URL(route.request().url());if(url.hostname==='127.0.0.1'||url.protocol==='data:')return route.continue();errors.push('Unexpected network '+url.origin);return route.abort();});
+  await page.goto(`http://127.0.0.1:${port}/?lang=ru`,{waitUntil:'networkidle'});
+  const handle='__'+slug;await page.waitForFunction(h=>window[h]?.scene.isActive('MainMenu'),handle);
+  const state=()=>page.evaluate(h=>JSON.parse(JSON.stringify(window[h].scene.getScene('Game').world)),handle);
+  const point=(x,y)=>page.evaluate(({h,x,y})=>{const g=window[h],s=g.scene.getScenes(true)[0],r=g.canvas.getBoundingClientRect(),cam=s.cameras.main;return{x:r.left+(x-cam.worldView.x)*cam.zoom/g.scale.displayScale.x,y:r.top+(y-cam.worldView.y)*cam.zoom/g.scale.displayScale.y};},{h:handle,x,y});
+  const clickText=async value=>{await page.waitForTimeout(250);const p=await page.evaluate(({h,value})=>{const g=window[h],s=g.scene.getScenes(true)[0];function find(list){for(const o of list){if(!o.visible||!o.list)continue;if(o.list.some(c=>c.type==='Text'&&c.text===value)&&o.list.some(c=>c.input?.enabled)){const m=o.getWorldTransformMatrix(),r=g.canvas.getBoundingClientRect(),cam=s.cameras.main;return{x:r.left+(m.tx-cam.worldView.x)*cam.zoom/g.scale.displayScale.x,y:r.top+(m.ty-cam.worldView.y)*cam.zoom/g.scale.displayScale.y};}const p=find(o.list);if(p)return p;}}return find(s.children.list);},{h:handle,value});assert.ok(p,'Button '+value);await page.touchscreen.tap(p.x,p.y);await page.waitForTimeout(120);};
+  const shot=async(x,y)=>{const p=await point(x,y);await page.touchscreen.tap(p.x,p.y);};
+  const client=await context.newCDPSession(page);
+  const touch=async(type,p)=>client.send('Input.dispatchTouchEvent',{type,touchPoints:p?[{x:p.x,y:p.y,id:1}]:[]});
+  const path=async(cells,size)=>{const points=await Promise.all(cells.map(c=>point(24+(c.x+.5)*352/size,144+(c.y+.5)*352/size)));await touch('touchStart',points[0]);for(const p of points.slice(1)){await touch('touchMove',p);await page.waitForTimeout(18);}await touch('touchEnd');await page.waitForTimeout(90);};
+  await page.screenshot({path:root+`/menu-${viewport.width}.png`});await clickText('Играть');assert.equal((await state()).training,true);await page.waitForTimeout(250);assert.equal((await state()).elapsedMs,0);await page.screenshot({path:root+`/training-${viewport.width}.png`});
+  if(slug==='paths'){let s=await state();await path(s.pairs[0].solution,s.size);}else await shot(70,175);
+  await page.waitForFunction(h=>!window[h].scene.getScene('Game').world.training,handle);let s=await state();assert.equal(s.score,0);assert.equal(s.moves??s.shots,0);checks.push(`${viewport.width}: actual tutorial action, fresh round without training score/time`);
+  await page.evaluate(()=>{localStorage.setItem('wingo:bonus','{"balance":123}');localStorage.setItem('wingo:day','unchanged');});
+  if(slug==='paths'){
+   s=await state();const start=s.pairs[0].solution[0],neighbor=s.pairs[0].solution[1],unit=352/s.size;
+   const firstPoint=await point(24+(start.x+.5)*unit,144+(start.y+.5)*unit),partialPoint=await point(24+(start.x+.5+(neighbor.x-start.x)*.28)*unit,144+(start.y+.5+(neighbor.y-start.y)*.28)*unit);
+   await touch('touchStart',firstPoint);await touch('touchMove',partialPoint);await page.waitForTimeout(65);assert.equal((await state()).gesture.draft.length,1);assert.equal((await state()).moves,0);
+   const ink=await page.evaluate(h=>window[h].scene.getScene('Game').ink.lines[0],handle);assert.ok(ink.length>1&&ink.length<unit*.5);assert.ok(ink.alpha>0);await page.screenshot({path:root+`/flowing-tip-${viewport.width}.png`});await touch('touchCancel');
+   checks.push(`${viewport.width}: continuous sub-cell ink follows touch before a grid step`);
+   s=await state();await path(s.pairs[0].solution,s.size);assert.equal((await state()).moves,1);await clickText('Отменить');assert.equal((await state()).moves,0);
+   await clickText('Подсказка · 2 / 2');assert.equal((await state()).hintsUsed,1);assert.equal((await state()).moves,1);await clickText('Отменить');assert.equal((await state()).moves,0);assert.equal((await state()).hintsUsed,1);checks.push(`${viewport.width}: real drag connects; undo restores; hint budget not refunded`);
+   s=await state();const cells=s.pairs[0].solution,a=await point(24+(cells[0].x+.5)*352/s.size,144+(cells[0].y+.5)*352/s.size),b=await point(24+(cells[1].x+.5)*352/s.size,144+(cells[1].y+.5)*352/s.size);
+   await touch('touchStart',a);await touch('touchMove',b);assert.ok((await state()).gesture);await page.evaluate(()=>window.dispatchEvent(new Event('blur')));await touch('touchEnd');await page.waitForTimeout(300);const frozen=await state();assert.equal(frozen.paused,true);assert.equal(frozen.moves,0);assert.equal(frozen.gesture,null);await page.waitForTimeout(200);assert.deepEqual(await state(),frozen);
+   await page.screenshot({path:root+`/pause-${viewport.width}.png`});await page.evaluate(()=>window.postMessage({type:'RESUME'},'*'));await page.waitForTimeout(50);assert.equal((await state()).paused,true);await clickText('Продолжить');assert.equal((await state()).moves,0);
+   await touch('touchStart',a);await touch('touchMove',b);await touch('touchCancel');await page.waitForTimeout(80);assert.equal((await state()).gesture,null);assert.equal((await state()).moves,0);checks.push(`${viewport.width}: pause cancels draft and freezes time; RESUME/cancel cannot commit stale input`);
+   await clickText('Заново');await page.waitForTimeout(100);s=await state();assert.equal(s.hintsUsed,0);assert.equal(s.training,false);await page.screenshot({path:root+`/game-${viewport.width}.png`});
+   for(const pair of s.pairs)await path(pair.solution,s.size);
+   await page.waitForFunction(h=>window[h].scene.isActive('GameOver'),handle);assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('paths:ladder')).stars[0]),3);await page.screenshot({path:root+`/result-${viewport.width}.png`});await clickText('Уровень 2');assert.equal((await state()).level,2);assert.equal((await state()).moves,0);checks.push(`${viewport.width}: complete board wins, stars saved, next level clean`);
+  }else{
+   // Real input initiates the shot; freeze midway to verify animation and clock.
+   const a=await point(70,175);await touch('touchStart',a);await page.waitForTimeout(40);assert.equal((await state()).shots,0);await touch('touchCancel');await page.waitForTimeout(80);assert.equal((await state()).shots,0);
+   await page.evaluate(h=>{window[h].scene.getScene('Game').world.phaseMs=125;},handle);await shot(70,175);assert.equal((await state()).shots,1);assert.equal((await state()).phase,'playerFlight');await page.waitForTimeout(150);await page.evaluate(()=>history.back());await page.waitForTimeout(300);const frozen=await state();assert.equal(frozen.paused,true);await page.waitForTimeout(200);assert.deepEqual(await state(),frozen);await page.screenshot({path:root+`/pause-${viewport.width}.png`});
+   await page.evaluate(()=>window.postMessage({type:'RESUME'},'*'));assert.equal((await state()).paused,true);await clickText('Продолжить');await page.waitForFunction(h=>window[h].scene.getScene('Game').world.phase==='defend',handle);
+   s=await state();const before={...s.keeper},defensePoint=await point(s.botShot.x,s.botShot.y);await touch('touchStart',defensePoint);await page.waitForTimeout(40);s=await state();assert.ok(Math.hypot(s.keeper.x-before.x,s.keeper.y-before.y)<Math.hypot(s.botShot.x-before.x,s.botShot.y-before.y));await page.waitForFunction(h=>window[h].scene.getScene('Game').world.phase==='botFeedback',handle);assert.equal((await state()).saves,1);await page.screenshot({path:root+`/save-${viewport.width}.png`});await page.waitForFunction(h=>window[h].scene.getScene('Game').world.phase==='aim',handle);await touch('touchEnd');assert.equal((await state()).shots,1);checks.push(`${viewport.width}: bounded-speed touch save; held defense cannot fire next round`);
+   // Finish all remaining regulation shots with touch, no direct score/result mutation.
+   for(let guard=0;guard<60;guard++){
+    if(await page.evaluate(h=>window[h].scene.isActive('GameOver'),handle))break;
+    s=await state();if(s.phase==='aim'){await page.evaluate(h=>{window[h].scene.getScene('Game').world.phaseMs=125;},handle);await shot(s.botDive.x<200?330:70,170);}
+    else if(s.phase==='defend'||s.phase==='botFlight')await shot(s.botShot.x,s.botShot.y);
+    await page.waitForTimeout(350);
+   }
+   await page.waitForFunction(h=>window[h].scene.isActive('GameOver'),handle);const final=await state();assert.equal(final.ended,'win');assert.equal(final.saves,5);assert.ok(final.own>=4);assert.ok(final.score<=2200);await page.screenshot({path:root+`/result-${viewport.width}.png`});await clickText('Ещё матч');assert.equal((await state()).shots,0);assert.equal((await state()).round,1);checks.push(`${viewport.width}: complete real-touch shootout, result once, fresh replay`);
+   await page.screenshot({path:root+`/game-${viewport.width}.png`});
+  }
+  assert.equal(await page.evaluate(()=>localStorage.getItem('wingo:bonus')),'{"balance":123}');assert.equal(await page.evaluate(()=>localStorage.getItem('wingo:day')),'unchanged');const messages=await page.evaluate(()=>window.__events.map(e=>e.type));assert.equal(messages.filter(v=>v==='GAME_READY').length,1);assert.equal(messages.filter(v=>v==='GAME_OVER').length,1);checks.push(`${viewport.width}: wallet/day unchanged; READY/OVER sent once`);
+  await page.evaluate(()=>window.postMessage({type:'PAUSE'},'*'));await page.waitForTimeout(300);await clickText('Продолжить');assert.equal((await state()).paused,true);await clickText(slug==='paths'?'Начать уровень заново':'Начать заново');assert.equal((await state()).paused,true);assert.equal((await state()).elapsedMs,0);await page.evaluate(()=>window.postMessage({type:'RESUME'},'*'));await page.waitForTimeout(100);await clickText('Продолжить');assert.equal((await state()).paused,false);await page.evaluate(()=>history.back());await page.waitForTimeout(300);await page.evaluate(()=>history.back());await page.waitForFunction(h=>window[h].scene.isActive('MainMenu'),handle);checks.push(`${viewport.width}: host pause survives restart; double-back to menu`);
+  await page.goto(`http://127.0.0.1:${port}/?lang=uz`,{waitUntil:'networkidle'});await page.waitForFunction(h=>window[h]?.scene.isActive('MainMenu'),handle);await clickText('O‘ynash');await page.waitForTimeout(200);await page.screenshot({path:root+`/uz-${viewport.width}.png`});assert.equal(await page.evaluate(()=>scrollY),0);checks.push(`${viewport.width}: Uzbek layout and no scroll`);await context.close();
+ }
+ const context=await run.browser.newContext({viewport:{width:360,height:740},isMobile:true,hasTouch:true,reducedMotion:'reduce'}),page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));await page.goto(`http://127.0.0.1:${port}/`,{waitUntil:'networkidle'});await page.waitForFunction(h=>window[h]?.scene.isActive('MainMenu'),'__'+slug);await page.evaluate(slug=>{const g=window['__'+slug];g.registry.set(slug==='paths'?'pathsTaught':'penaltiesTaught',true);g.registry.set('level',15);g.scene.getScenes(true)[0].scene.start('Game');},slug);await page.waitForTimeout(250);await page.screenshot({path:root+'/reduced-motion.png'});checks.push('Reduced-motion maximum board renders');await context.close();assert.deepEqual(errors,[]);for(const c of checks)console.log('PASS '+c);console.log(`${checks.length} checks passed; no page errors or external requests`);
+ }finally{await run.close();}
+}

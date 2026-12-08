@@ -3,14 +3,18 @@ import type { Locale } from '../../core/locale';
 import {
   setBackHandler, applyTheme, setupCamera, makeBonusChip, playSound, motionAllowed,
   makePhoenix, makeStarRow, makeKidsPlayButton, C, TYPE,
+  makeButton,
 } from '../ui';
 import { COLORS, FONT } from '../palette';
 import { DPR } from '../dpr';
 import { levelAt, LADDER_SIZE } from '../../core/levels';
 import { pictureById } from '../../core/pictures';
-import { BASE_FRAME, ensurePictureTexture } from '../picture';
+import { BASE_FRAME, buildPictureTexture } from '../picture';
 import { settleLadderRound, starsFor, loadProgress, isUnlocked } from '@gamewingo/game-progress';
 import confetti from 'canvas-confetti';
+import {STORIES} from '../../core/stories';
+import {speak,stopVoice} from '@gamewingo/kids-discovery/voice';
+import {t} from '../../i18n';
 
 interface LastGame {
   locale: Locale;
@@ -75,7 +79,7 @@ export class GameOver extends Scene {
     confetti({ disableForReducedMotion: true, particleCount: 90, spread: 70, origin: { y: 0.35 } });
 
     // Картинка целиком — награда за сборку.
-    const key = ensurePictureTexture(this, last.picture);
+    const key = buildPictureTexture(this, last.picture, level.params.cols, level.params.rows);
     const frame = this.add.graphics();
     const half = PIC / 2 + 6;
     frame.fillStyle(C.surface, 1).fillRoundedRect(CX - half, PIC_Y - half, half * 2, half * 2, 18);
@@ -111,6 +115,9 @@ export class GameOver extends Scene {
     const nextN = last.level + 1;
     const hasNext = !last.daily && nextN <= LADDER_SIZE && isUnlocked(loadProgress(SLUG), nextN);
     const nextY = starsY + 110;
+    if(STORIES[last.picture])makeButton(this,CX,655,t(loc,'learn.play'),()=>{this.registry.set('learnPicture',last.picture);this.registry.set('learnReturn','MainMenu');this.scene.start('Learn')},{width:300,height:44});
+    image.setInteractive().on('pointerup',()=>speak(picture.title[loc]+'. '+picture.story[loc],loc));
+    this.events.once('shutdown',stopVoice);
     makeKidsPlayButton(this, CX, nextY, () => (hasNext ? this.play(nextN) : this.scene.start('MainMenu')), 'next');
     const phoenix = makePhoenix(this, CX + 118, nextY + 8, PHOENIX, { facing: 'left' });
     this.time.delayedCall(300, () => phoenix.celebrate());

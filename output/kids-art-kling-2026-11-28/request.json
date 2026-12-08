@@ -1,0 +1,14 @@
+{
+  "status": "prepared_awaiting_settings_approval",
+  "tool": "text_to_image",
+  "model": "kling-image-v4_0",
+  "arguments": {
+    "img_resolution": "2k",
+    "aspect_ratio": "1:1",
+    "imageCount": "1",
+    "story_mode": "false"
+  },
+  "references": [],
+  "billing": "Paid from connected Kling credits; exact estimate not returned by discovery. One submission only after approval of these settings.",
+  "prompt": "A production game character sprite sheet for a preschool educational mobile game, six individual toy-like animal characters arranged in an exact three-column by two-row grid on a uniform pure white background. Top row, left to right: a friendly small dog with floppy ears, a rabbit with two long upright ears, a round little songbird with a clear beak and visible feet. Bottom row, left to right: a single ornamental fish with clear tail and fins, a honeybee with striped abdomen and translucent wings, a cheerful frog with large eyes and folded hind legs. Each character occupies its own cell, centered, entirely visible, with generous empty white margins and no overlap with another cell. Consistent slightly elevated three-quarter front view, rounded chunky proportions, expressive kind eyes, tactile matte vinyl and soft clay materials, subtle sculpted details, warm soft studio lighting that describes the volume. Coordinated warm orange, honey yellow, teal and gentle natural animal colours, suitable for children aged three to five. Distinct immediately recognizable silhouettes, uncluttered readable shapes, visible separation between ears, feet, wings and body. All six characters share the same illustration style and comparable visual scale. No scenery, no floor, no ground shadow, no cell borders, no text, no letters, no numbers, no watermark."
+}

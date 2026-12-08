@@ -1,0 +1,23 @@
+{
+  "app.title": "Кирпичики", "prototype": "ПРОТОТИП · БЕЗ НАГРАД",
+  "menu.subtitle": "Разбей всю стену", "menu.description": "Двигай платформу пальцем.\nЛови мяч и падающие усиления.",
+  "menu.play": "Играть", "menu.record": "Личный рекорд", "menu.challenges": "Испытания · {k} / {n}",
+  "sound.on": "Звук: вкл", "sound.off": "Звук: выкл",
+  "game.target": "Испытание {n}: {text}", "game.allDone": "Все испытания пройдены",
+  "game.wave": "Волна {n}", "game.ready": "Коснись поля, чтобы запустить мяч",
+  "game.hint": "Двигай платформу пальцем · ← → или A / D",
+  "game.life": "Мяч потерян. Осталось жизней: {n}", "game.next": "Новая волна: {n}",
+  "game.armor": "Кирпич с полоской выдерживает два удара",
+  "power.wide": "Широкая платформа", "power.slow": "Замедление", "power.multi": "Несколько мячей",
+  "power.active": "{name}: {n} с", "power.caught": "Усиление: {name}",
+  "tutorial.firstMove": "Коснись поля — мяч разобьёт первый кирпичик",
+  "tutorial.note": "Обучение: время и рекорд пока не считаются",
+  "pause.summary": "Волна {wave} · жизни {lives} · таймер остановлен",
+  "challenge.bricks": "Разбей {n} кирпичиков", "challenge.waves": "Пройди волн: {n}",
+  "challenge.rally": "Разбей {n} кирпичиков без потери жизни", "challenge.powerups": "Поймай усилений: {n}",
+  "result.score": "{n} очков", "result.stats": "Кирпичики: {bricks} · волны: {waves}",
+  "result.lives": "Все мячи потеряны", "result.time": "Время забега вышло", "result.won": "Все 15 волн пройдены!",
+  "result.record": "Новый личный рекорд", "result.closed": "Испытаний пройдено: {n}",
+  "result.near": "{text}\nВ этом забеге: {value} / {target}", "result.retry": "Ещё забег", "result.menu": "В меню",
+  "result.notice": "Игровые очки — не баллы лояльности."
+}

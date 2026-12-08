@@ -1,0 +1,22 @@
+{
+  "app.title": "Сортировка",
+  "mode.color": "Раскладываем по цвету",
+  "mode.shape": "Раскладываем по форме",
+  "game.progress": "{n} из {total}",
+  "sound.on": "Звук: вкл",
+  "sound.off": "Звук: выкл",
+  "chapter.1": "Цвета",
+  "chapter.2": "Формы",
+  "chapter.3": "Ещё корзина",
+  "intro.field": "больше фигурок",
+  "intro.modeShape": "теперь по форме",
+  "intro.modeColor": "снова по цвету",
+  "intro.bins": "{n}-я корзина",
+  "level.goldHint": "3 звезды — ошибок не больше {n}",
+  "level.goldHintClean": "3 звезды — без ошибок",
+  "pause.progress": "разложено {n} из {total}",
+  "pause.mistakes": "ошибок: {n}",
+  "tutorial.firstMove": "Перетащи фигурку в корзину такого же цвета",
+  "tutorial.firstMoveShape": "Перетащи фигурку в корзину такой же формы",
+  "rule.mistake": "Не та корзина! Нужная мигает — попробуй ещё раз"
+}

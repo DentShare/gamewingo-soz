@@ -1,69 +1,28 @@
-import type { Shape } from '../core/sorting';
-import { COLORS } from './palette';
-import { darken } from './ui';
+import type {Shape} from '../core/sorting';
+import {COLORS} from './palette';
+import {C} from './ui';
+import {paintToyShape,toyMix} from '@gamewingo/kids-discovery/toys';
 
-/**
- * Векторные примитивы игры: фигурки (круг/квадрат/треугольник) и корзины.
- * Ничего не грузим — всё рисуется Graphics, вес билда не растёт.
- */
-
-/** Фигурка, вписанная в квадрат size×size с центром в (cx, cy). */
-export function drawFigure(
-  g: Phaser.GameObjects.Graphics,
-  shape: Shape,
-  size: number,
-  color: number,
-  cx = 0,
-  cy = 0,
-  alpha = 1,
-): void {
-  const h = size / 2;
-  g.fillStyle(color, alpha);
-  if (shape === 'circle') {
-    g.fillCircle(cx, cy, h);
-  } else if (shape === 'square') {
-    g.fillRoundedRect(cx - h, cy - h, size, size, Math.round(size * 0.18));
-  } else if (shape === 'star') {
-    fillStar(g, cx, cy, h, h * 0.44);
-  } else {
-    // Треугольник чуть приподнят, чтобы визуально совпадать по «весу» с кругом.
-    g.fillTriangle(cx, cy - h, cx + h * 0.96, cy + h * 0.82, cx - h * 0.96, cy + h * 0.82);
-  }
+/** Exact matching shapes, rendered as raised toy pieces. */
+export function drawFigure(g:Phaser.GameObjects.Graphics,shape:Shape,size:number,color:number,cx=0,cy=0,alpha=1){
+  paintToyShape(g,shape,size,color,cx,cy,alpha);
 }
 
-/** Пятиконечная звезда — четвёртая форма, появляется на поздних уровнях. */
-function fillStar(g: Phaser.GameObjects.Graphics, cx: number, cy: number, outer: number, inner: number): void {
-  g.beginPath();
-  for (let i = 0; i < 10; i++) {
-    const r = i % 2 === 0 ? outer : inner;
-    const a = -Math.PI / 2 + (i * Math.PI) / 5;
-    const x = cx + Math.cos(a) * r;
-    const y = cy + Math.sin(a) * r;
-    if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
-  }
-  g.closePath();
-  g.fillPath();
-}
-
-/**
- * Корзина: начало координат — в ОСНОВАНИИ (0, 0), тело уходит вверх до −h.
- * Так подпрыгивание (scaleY) и качание (angle) выглядят естественно.
- */
-export function drawBin(
-  g: Phaser.GameObjects.Graphics,
-  w: number,
-  h: number,
-  face: number,
-  neutral = false,
-): void {
-  const rim = 22;
-  const r = 16;
-  // Тело.
-  g.fillStyle(face, 1).fillRoundedRect(-w / 2, -h + rim - 4, w, h - rim + 4, r);
-  // Верхний бортик — шире тела, темнее: читается как «ящик, куда кладут».
-  g.fillStyle(darken(face, neutral ? 0.1 : 0.22), 1)
-    .fillRoundedRect(-w / 2 - 7, -h, w + 14, rim + 4, 11);
-  if (neutral) {
-    g.lineStyle(2, COLORS.panelBorder, 1).strokeRoundedRect(-w / 2, -h + rim - 4, w, h - rim + 4, r);
-  }
+/** Front-mounted label stays clear; the open rim and weave give the basket depth. */
+export function drawBin(g:Phaser.GameObjects.Graphics,w:number,h:number,face:number,neutral=false){
+  const body=neutral?toyMix(face,C.gold,.055):face,top=-h+16,bh=h-16;
+  g.fillStyle(C.ink,.09).fillEllipse(0,4,w*.98,13);
+  g.fillStyle(toyMix(body,C.ink,.20)).fillRoundedRect(-w/2,top+4,w,bh-3,15);
+  g.fillStyle(body).fillRoundedRect(-w/2,top,w,bh-5,15);
+  g.fillStyle(toyMix(body,C.surface,.16)).fillRoundedRect(-w/2+4,top+5,w*.30,bh-16,11);
+  g.fillStyle(toyMix(body,C.ink,.10),.4).fillRoundedRect(w*.28,top+8,w*.17,bh-20,8);
+  g.lineStyle(2,toyMix(body,C.ink,.22),.23);
+  for(let y=top+30;y<-12;y+=14)g.lineBetween(-w/2+9,y,w/2-9,y);
+  g.lineStyle(2,C.surface,.18);
+  for(let x=-w/2+16;x<w/2-7;x+=16)g.lineBetween(x,top+24,x,-13);
+  g.fillStyle(toyMix(body,C.ink,.22)).fillEllipse(0,-h+11,w+14,27);
+  g.fillStyle(toyMix(body,C.surface,.22)).fillEllipse(0,-h+7,w+14,23);
+  g.fillStyle(toyMix(body,C.ink,.48)).fillEllipse(0,-h+7,w-3,12);
+  g.fillStyle(C.surface,.20).fillRoundedRect(-w/2+10,-13,w-20,5,2);
+  if(neutral)g.lineStyle(1,COLORS.panelBorder,.65).strokeRoundedRect(-w/2,top,w,bh-5,15);
 }

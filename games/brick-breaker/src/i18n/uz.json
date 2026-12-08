@@ -1,0 +1,23 @@
+{
+  "app.title": "Gʻishtchalar", "prototype": "PROTOTIP · MUKOFOTSIZ",
+  "menu.subtitle": "Devorni buz", "menu.description": "Platformani barmoq bilan sur.\nToʻp va kuchaytirgichlarni tut.",
+  "menu.play": "Oʻynash", "menu.record": "Shaxsiy rekord", "menu.challenges": "Sinovlar · {k} / {n}",
+  "sound.on": "Ovoz: yoqilgan", "sound.off": "Ovoz: oʻchirilgan",
+  "game.target": "{n}-sinov: {text}", "game.allDone": "Barcha sinovlar bajarildi",
+  "game.wave": "{n}-toʻlqin", "game.ready": "Toʻpni uchirish uchun maydonga teg",
+  "game.hint": "Platformani barmoq bilan sur · ← → yoki A / D",
+  "game.life": "Toʻp yoʻqotildi. Qolgan jonlar: {n}", "game.next": "Yangi toʻlqin: {n}",
+  "game.armor": "Chiziqli gʻisht ikki zarbaga chidaydi",
+  "power.wide": "Keng platforma", "power.slow": "Sekinlashish", "power.multi": "Koʻp toʻp",
+  "power.active": "{name}: {n} s", "power.caught": "Kuchaytirgich: {name}",
+  "tutorial.firstMove": "Maydonga teg — toʻp birinchi gʻishtni buzadi",
+  "tutorial.note": "Mashq: vaqt va rekord hali hisoblanmaydi",
+  "pause.summary": "{wave}-toʻlqin · jonlar {lives} · vaqt toʻxtadi",
+  "challenge.bricks": "{n} ta gʻishtni buz", "challenge.waves": "{n} ta toʻlqindan oʻt",
+  "challenge.rally": "Jon yoʻqotmay {n} ta gʻishtni buz", "challenge.powerups": "{n} ta kuchaytirgich tut",
+  "result.score": "{n} ochko", "result.stats": "Gʻishtlar: {bricks} · toʻlqinlar: {waves}",
+  "result.lives": "Barcha toʻplar yoʻqotildi", "result.time": "Oʻyin vaqti tugadi", "result.won": "15 ta toʻlqin bajarildi!",
+  "result.record": "Yangi shaxsiy rekord", "result.closed": "Bajarilgan sinovlar: {n}",
+  "result.near": "{text}\nBu oʻyinda: {value} / {target}", "result.retry": "Yana oʻynash", "result.menu": "Menyuga",
+  "result.notice": "Oʻyin ochkolari sodiqlik ballari emas."
+}

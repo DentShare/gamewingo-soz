@@ -1,5 +1,11 @@
 {
   "app.title": "Пазл",
+  "learn.album": "Мой альбом",
+  "learn.play": "Поиграем с картинкой",
+  "learn.listen": "Послушать",
+  "learn.back": "Назад",
+  "learn.help": "Показать",
+  "learn.voice": "Голос недоступен — почитайте вместе",
   "sound.on": "Звук: вкл",
   "sound.off": "Звук: выкл",
   "game.progress": "{n} из {total}",

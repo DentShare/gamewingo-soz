@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "rounds": 6,
+  "checks": [
+    "real-touch complete shift",
+    "wrong ingredient",
+    "undo",
+    "pause blocks input",
+    "double burger quantities",
+    "fries and cola",
+    "RU/UZ",
+    "320px canvas"
+  ],
+  "errors": []
+}

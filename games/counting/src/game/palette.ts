@@ -26,5 +26,6 @@ export const COLORS = {
   helpText: S.primary,     // «Посчитаем вместе!»
   countGlow: C.tint,       // подсветка предмета при пересчёте
   countNumber: S.primary,  // всплывающая цифра
+  countOutline:S.surface,
   sparkle: C.gold,         // искорки при верном ответе
 };

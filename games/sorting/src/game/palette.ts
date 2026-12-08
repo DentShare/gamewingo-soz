@@ -13,7 +13,7 @@ export const COLORS = {
   primary: C.primary,
   iconDark: C.ink,
   /** Силуэт формы на нейтральной корзине — мягче чёрного. */
-  binGlyph: C.muted,
+  binGlyph: C.accentDark,
   toastBg: S.ink,
   toastText: S.white,
   /** Фон камеры для fade (RGB, совпадает с bg). */

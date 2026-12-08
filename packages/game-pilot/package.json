@@ -1,0 +1,1 @@
+{"name":"@gamewingo/game-pilot","version":"0.1.0","private":true,"type":"module","exports":{".":"./src/index.ts","./core":"./src/core.ts","./art":"./src/art.ts"},"scripts":{"typecheck":"tsc --noEmit","test":"vitest run"},"dependencies":{"@gamewingo/game-ui":"*","@gamewingo/game-progress":"*","@gamewingo/game-bridge":"*","phaser":"4.0.0"}}

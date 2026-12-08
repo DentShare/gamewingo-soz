@@ -295,13 +295,15 @@ const butterfly: Painter = (b) => {
 
 /** 10. Снеговик. */
 const snowman: Painter = (b) => {
-  b.bg(0xdfeef7);
-  ground(b, 74, P.snow);
+  b.bg(0x91c4df);
+  ground(b, 74, 0xc8dfec);
   b.poly([[84, 74], [74, 74], [79, 52]], P.leafDark);
   b.poly([[86, 62], [72, 62], [79, 44]], P.leafDark);
-  b.circle(42, 66, 18, P.snow);
-  b.circle(42, 44, 13, P.snow);
-  b.circle(42, 28, 9, P.snow);
+  b.circle(42, 66, 19, 0x699fbc); b.circle(42, 66, 18, P.snow);
+  b.circle(42, 44, 14, 0x699fbc); b.circle(42, 44, 13, P.snow);
+  b.circle(42, 28, 10, 0x699fbc); b.circle(42, 28, 9, P.snow);
+  b.rect(31, 36, 23, 4, P.roof); b.rect(48, 39, 4, 14, P.roof);
+  for(const y of [47,56,66])b.circle(42,y,1.7,P.ink);
   b.circle(39, 26, 1.8, P.ink);
   b.circle(45, 26, 1.8, P.ink);
   b.rect(32, 18, 20, 3, P.ink);

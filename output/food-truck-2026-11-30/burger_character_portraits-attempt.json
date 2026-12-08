@@ -1,0 +1,33 @@
+{
+  "settings": {
+    "img_resolution": "2k",
+    "imageCount": "1",
+    "story_mode": "false"
+  },
+  "approved": true,
+  "model": "kling-image-v4_0",
+  "approvedDate": "2026-11-30",
+  "task": {
+    "id": "burger_character_portraits",
+    "aspect_ratio": "1:1",
+    "references": [
+      {
+        "slot": "image_1",
+        "path": "output/food-truck-2026-11-30/burger-venue-original.png",
+        "role": "identity and fixed clothing of the three characters; not background or UI"
+      }
+    ],
+    "assetOrder": [
+      "chef_wait",
+      "anna_wait",
+      "max_wait",
+      "chef_attentive",
+      "anna_attentive",
+      "max_attentive",
+      "chef_happy",
+      "anna_happy",
+      "max_happy"
+    ],
+    "prompt": "Create a production CHARACTER PORTRAIT sheet using the THREE distinct characters from 图片1, NOT a game scene. Exactly NINE separate bust portraits arranged in THREE columns and THREE rows on a pure uniform white background, no divider lines or lettering. Each portrait includes the full head, all hair or cap, neck and shoulders, ending below upper chest, with generous white margins and no touching between portraits; no hands, dishes or props. Column 1 in ALL rows: the younger moustached CHEF at the lower right of 图片1, same orange cap, cream shirt and orange apron straps, same face and fixed outfit. Column 2 in ALL rows: the brown-haired WOMAN customer in teal at the left of 图片1, same face, hairstyle and teal clothing. Column 3 in ALL rows: the older bearded MAN customer in blue at the upper right of 图片1, same blue jacket and face but REMOVE his orange cap and show his short greying hair, to clearly distinguish him from the chef. The male customer must never get an apron or chef cap. Row 1: calm welcoming neutral expressions with closed relaxed mouths. Row 2: attentive interested expressions, slightly raised brows, mild pleasant smile. Row 3: joyful grateful smiles after a successful order, without extreme open mouths or caricature. Keep EACH character's head size, face geometry, camera, shoulders and costume consistent between rows so they can be swapped without jumping. Front-facing with a very slight natural three-quarter turn, all eyes directed toward viewer/player. High-quality friendly rounded 3D mobile game style, readable faces at 48px, soft warm light, clean silhouettes. NO background scenery, food, text, order bubbles, UI, whole bodies, hands, duplicate faces across different characters or missing heads. White background is for later alpha extraction, do not paint a checkerboard."
+  }
+}

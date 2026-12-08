@@ -7,7 +7,8 @@ describe('лестница «Пазл»', () => {
     for (const lv of LADDER) {
       const p = lv.params;
       expect(p.cols * p.rows, `уровень ${lv.n}`).toBe(p.pieces);
-      expect(p.ghost, `уровень ${lv.n}`).toBe(p.hint > 0);
+      expect(p.ghost, `уровень ${lv.n}`).toBe(true);
+      expect(GHOST_ALPHA[p.hint]).toBeGreaterThanOrEqual(.42);
       expect(GHOST_ALPHA[p.hint], `уровень ${lv.n}`).toBeTypeOf('number');
     }
   });
@@ -48,9 +49,9 @@ describe('лестница «Пазл»', () => {
     expect(c3.every((p) => p.hint < 3 && p.tray === 4)).toBe(true);
   });
 
-  it('финал не легче прежнего: 4×5 без подсказки', () => {
+  it('финал сохраняет 4×5, но не скрывает образец у малышей', () => {
     const last = LADDER[LADDER_SIZE - 1].params;
     expect([last.cols, last.rows]).toEqual([4, 5]);
-    expect(last.ghost).toBe(false);
+    expect(last.ghost).toBe(true);
   });
 });

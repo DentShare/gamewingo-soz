@@ -32,10 +32,10 @@ export interface JigsawParams {
   picture: string;
   /**
    * Яркость подсказки — бледной картинки под полем: 3 — яркая, 2 и 1 — бледнее,
-   * 0 — подсказки нет, собираем по памяти. Прозрачность — `GHOST_ALPHA`.
+   * 0 — самая мягкая, но всё ещё читаемая подсказка. Прозрачность — `GHOST_ALPHA`.
    */
   hint: number;
-  /** Показывать ли подсказку вообще — производно от `hint`. */
+  /** В детском режиме образец всегда доступен. */
   ghost: boolean;
   /** Сколько кусочков лежит в лотке одновременно: чем больше, тем дольше искать нужный. */
   tray: number;
@@ -50,7 +50,7 @@ export type JigsawLevel = LevelDef<JigsawParams>;
 export const LEVERS = { pieces: 'more', hint: 'less', tray: 'more' } as const;
 
 /** Прозрачность подсказки по её яркости `hint` (индекс). */
-export const GHOST_ALPHA = [0, 0.12, 0.2, 0.32] as const;
+export const GHOST_ALPHA = [0.42, 0.48, 0.54, 0.62] as const;
 
 /**
  * Сетки по числу кусочков — поле квадратное, поэтому ближе к квадрату; 8 —
@@ -94,7 +94,7 @@ export const LADDER: readonly JigsawLevel[] = TABLE.map(([pieces, hint, tray, go
   const [cols, rows] = GRID[pieces];
   // Картинка своя на каждом уровне — новая история как награда за сборку.
   const picture = PICTURES[i % PICTURES.length].id;
-  return { n: i + 1, params: { pieces, cols, rows, picture, hint, ghost: hint > 0, tray }, goals };
+  return { n: i + 1, params: { pieces, cols, rows, picture, hint, ghost: true, tray }, goals };
 });
 
 export const LADDER_SIZE = LADDER.length;

@@ -1,0 +1,96 @@
+{
+  "status": "prepared_for_layout_review",
+  "characters": [
+    {
+      "id": "chef_wait",
+      "width": 384,
+      "height": 384,
+      "scale": 0.8765743073047859,
+      "headTop": 16,
+      "transparent": 85846,
+      "webpBytes": 20016
+    },
+    {
+      "id": "anna_wait",
+      "width": 384,
+      "height": 384,
+      "scale": 0.883248730964467,
+      "headTop": 16,
+      "transparent": 74491,
+      "webpBytes": 20332
+    },
+    {
+      "id": "max_wait",
+      "width": 384,
+      "height": 384,
+      "scale": 0.8854961832061069,
+      "headTop": 16,
+      "transparent": 78477,
+      "webpBytes": 21942
+    },
+    {
+      "id": "chef_attentive",
+      "width": 384,
+      "height": 384,
+      "scale": 0.8765743073047859,
+      "headTop": 16,
+      "transparent": 85244,
+      "webpBytes": 20394
+    },
+    {
+      "id": "anna_attentive",
+      "width": 384,
+      "height": 384,
+      "scale": 0.883248730964467,
+      "headTop": 16,
+      "transparent": 74677,
+      "webpBytes": 20940
+    },
+    {
+      "id": "max_attentive",
+      "width": 384,
+      "height": 384,
+      "scale": 0.8854961832061069,
+      "headTop": 16,
+      "transparent": 78948,
+      "webpBytes": 21658
+    },
+    {
+      "id": "chef_happy",
+      "width": 384,
+      "height": 384,
+      "scale": 0.8765743073047859,
+      "headTop": 16,
+      "transparent": 84670,
+      "webpBytes": 19284
+    },
+    {
+      "id": "anna_happy",
+      "width": 384,
+      "height": 384,
+      "scale": 0.883248730964467,
+      "headTop": 16,
+      "transparent": 72608,
+      "webpBytes": 20852
+    },
+    {
+      "id": "max_happy",
+      "width": 384,
+      "height": 384,
+      "scale": 0.8854961832061069,
+      "headTop": 16,
+      "transparent": 78127,
+      "webpBytes": 21742
+    }
+  ],
+  "background": [
+    {
+      "id": "window",
+      "webpBytes": 12604
+    },
+    {
+      "id": "worktop",
+      "webpBytes": 6700
+    }
+  ]
+}

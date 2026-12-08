@@ -1,0 +1,17 @@
+{
+  "prompt": "Create an ingredient sprite sheet for the same mobile food-truck game series as reference 图片1. Match its appetizing rounded 3D sculpted materials, warm soft studio lighting, clear silhouettes and camera looking down about 35 degrees at a horizontal serving plane. Reference controls STYLE ONLY: do not copy its burgers or its visible grid lines. Each listed object is an independent complete cutout subject on pure white with ample margins and separation. No drawn cell borders, labels, text, branding, people, hands, food faces, extra props, cropping or overlaps. No plates or containers under ingredient portions unless explicitly requested. All food is prepared and ready to assemble. Compatible camera and footprints for layered food. Do not draw assembled dishes; show only the listed components. Leave substantial clearance around every subject, including straws and handles. Exactly ten independent subjects, two columns and five rows, read left to right. Row 1: a compact mound of cooked golden long-grain rice with thin orange carrot strips, no meat or plate; a separate compact portion of cooked brown meat chunks, no rice. Row 2: a small portion of cooked golden chickpeas; a small portion of thin sliced onion half-rings. Row 3: a small sprig of purple Uzbek rayhon basil; a small portion of fresh chopped green herbs. Row 4: an empty shallow Uzbek ceramic lagan plate with restrained blue and white traditional floral ornament and a clear open centre for food; an empty small blue and white ceramic salad bowl with visible interior. Row 5: a blue and white handleless Uzbek piyola filled with pale green tea, no saucer or teapot; one thin lemon slice. No assembled plov or salads.",
+  "approved": true,
+  "sheet": "plov",
+  "approvedDate": "2026-11-30",
+  "reference": {
+    "slot": "image_1",
+    "path": "output/food-truck-burger-2026-11-29/burger-ingredients-original.png",
+    "role": "approved food materials, lighting and camera only; do not copy food subjects, dividers or watermark"
+  },
+  "settings": {
+    "img_resolution": "2k",
+    "aspect_ratio": "1:1",
+    "imageCount": "1",
+    "story_mode": "false"
+  }
+}

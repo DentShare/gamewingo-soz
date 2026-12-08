@@ -1,0 +1,11 @@
+{
+  "app.title": "Rasm yigʻish",
+  "sound.on": "Ovoz: yoqilgan",
+  "sound.off": "Ovoz: oʻchirilgan",
+  "game.progress": "{total} dan {n}",
+  "game.take": "Boʻlakni ol va oʻz joyiga tort",
+  "game.almost": "Deyarli! Boshqa joyni sinab koʻr",
+  "pause.progress": "yigʻilgan: {progress}",
+  "tutorial.firstMove": "Boʻlakni yonib turgan joyga tort",
+  "rule.wrong": "Bu joy emas — boʻlak qaytadi. Boshqasini sinab koʻr"
+}

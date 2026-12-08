@@ -98,6 +98,9 @@ const START = (slug) => `(() => {
 const END = `(() => {
   const g = ${HANDLE};
   const s = g.scene.getScene('Game');
+  // Итоги проверяем у настоящего забега: учебные очки не должны попадать в прогресс.
+  if (s.world?.training && s.tutorial?.active && typeof s.tutorial.done === 'function') s.tutorial.done();
+  if (s.world?.training) return 'training-not-finished';
   for (const m of ['endGame', 'endRound']) {
     if (typeof s[m] === 'function') { s[m](); return m; }
   }

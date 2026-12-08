@@ -1,0 +1,13 @@
+{
+  "tool": "built-in image_gen",
+  "intent": "background-extraction",
+  "selected": "exec-9bb6ecda-0f08-4697-8f4e-b1704e77c12a.png",
+  "discarded": "exec-975e7460-2b6f-4a4f-82cf-b830280aa5f3.png",
+  "transparent_background": true,
+  "prompt": "Edit this existing six-character sprite sheet ONLY to extract its characters onto genuine transparent RGBA background. Preserve all six exact character identities, poses, expressions, proportions, colors, ears, eyes, collar and bell, fur/clay material details, feet, fins and wings. Do not redesign them. Preserve the three-column two-row arrangement: dog, rabbit, bird on top; fish, bee, frog on bottom. Remove the entire white backdrop, ground and all cast floor shadows and all remaining lettering in the blank lower margin. Keep white patches on animals, eye highlights and the bee's pale translucent wings intact; these belong to the subjects. Each of the six characters must remain whole and fully inside its own cell with generous transparent separation from neighbors and canvas edges, no touching. Return one square transparent PNG sprite sheet, six characters, no added objects or drawn checkerboard.",
+  "packing": "scripts/prepare-kids-sprites.mjs",
+  "pngMasters": "output/kids-art-kling-2026-11-28/sprites/",
+  "runtimeAssets": "packages/kids-discovery/assets/characters/",
+  "games": ["shadow-match", "animal-homes"],
+  "deployment": "dpl_GXYXLn3x63uTVfNAHj4f8jqWXMZu"
+}

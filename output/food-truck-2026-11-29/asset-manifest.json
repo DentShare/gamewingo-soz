@@ -1,0 +1,555 @@
+{
+  "version": 1,
+  "assetCount": 36,
+  "recipeCount": 24,
+  "assets": [
+    {
+      "id": "bun_bottom",
+      "name": {
+        "ru": "Нижняя булочка",
+        "uz": "Pastki bulochka"
+      },
+      "kind": "ingredient",
+      "asset": "bun_bottom.webp",
+      "themes": [
+        "burger"
+      ],
+      "firstBurgerSheet": true,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/bun_bottom.webp"
+    },
+    {
+      "id": "bun_top",
+      "name": {
+        "ru": "Верхняя булочка",
+        "uz": "Ustki bulochka"
+      },
+      "kind": "ingredient",
+      "asset": "bun_top.webp",
+      "themes": [
+        "burger"
+      ],
+      "firstBurgerSheet": true,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/bun_top.webp"
+    },
+    {
+      "id": "beef_patty",
+      "name": {
+        "ru": "Готовая котлета",
+        "uz": "Tayyor kotlet"
+      },
+      "kind": "ingredient",
+      "asset": "beef_patty.webp",
+      "themes": [
+        "burger"
+      ],
+      "firstBurgerSheet": true,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/beef_patty.webp"
+    },
+    {
+      "id": "cheese_slice",
+      "name": {
+        "ru": "Ломтик сыра",
+        "uz": "Pishloq boʻlagi"
+      },
+      "kind": "ingredient",
+      "asset": "cheese_slice.webp",
+      "themes": [
+        "burger"
+      ],
+      "firstBurgerSheet": true,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/cheese_slice.webp"
+    },
+    {
+      "id": "lettuce",
+      "name": {
+        "ru": "Лист салата",
+        "uz": "Salat bargi"
+      },
+      "kind": "ingredient",
+      "asset": "lettuce.webp",
+      "themes": [
+        "burger"
+      ],
+      "firstBurgerSheet": true,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/lettuce.webp"
+    },
+    {
+      "id": "tomato",
+      "name": {
+        "ru": "Ломтик помидора",
+        "uz": "Pomidor boʻlagi"
+      },
+      "kind": "ingredient",
+      "asset": "tomato.webp",
+      "themes": [
+        "burger",
+        "pizza",
+        "plov"
+      ],
+      "firstBurgerSheet": true,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/tomato.webp"
+    },
+    {
+      "id": "cucumber",
+      "name": {
+        "ru": "Ломтик огурца",
+        "uz": "Bodring boʻlagi"
+      },
+      "kind": "ingredient",
+      "asset": "cucumber.webp",
+      "themes": [
+        "burger",
+        "plov"
+      ],
+      "firstBurgerSheet": true,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/cucumber.webp"
+    },
+    {
+      "id": "tomato_sauce",
+      "name": {
+        "ru": "Томатный соус",
+        "uz": "Pomidor sousi"
+      },
+      "kind": "ingredient",
+      "asset": "tomato_sauce.webp",
+      "themes": [
+        "burger",
+        "pizza"
+      ],
+      "firstBurgerSheet": true,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/tomato_sauce.webp"
+    },
+    {
+      "id": "mayo",
+      "name": {
+        "ru": "Белый соус",
+        "uz": "Oq sous"
+      },
+      "kind": "ingredient",
+      "asset": "mayo.webp",
+      "themes": [
+        "burger"
+      ],
+      "firstBurgerSheet": true,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/mayo.webp"
+    },
+    {
+      "id": "fries_ready",
+      "name": {
+        "ru": "Порция фри",
+        "uz": "Fri kartoshka"
+      },
+      "kind": "prepared",
+      "asset": "fries_ready.webp",
+      "themes": [
+        "burger"
+      ],
+      "firstBurgerSheet": true,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/fries_ready.webp"
+    },
+    {
+      "id": "cola_ready",
+      "name": {
+        "ru": "Стакан колы",
+        "uz": "Bir stakan kola"
+      },
+      "kind": "prepared",
+      "asset": "cola_ready.webp",
+      "themes": [
+        "burger"
+      ],
+      "firstBurgerSheet": true,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/cola_ready.webp"
+    },
+    {
+      "id": "serving_tray",
+      "name": {
+        "ru": "Поднос",
+        "uz": "Patnis"
+      },
+      "kind": "vessel",
+      "asset": "serving_tray.webp",
+      "themes": [
+        "burger",
+        "pizza",
+        "plov",
+        "lagman"
+      ],
+      "firstBurgerSheet": true,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/serving_tray.webp"
+    },
+    {
+      "id": "pizza_base",
+      "name": {
+        "ru": "Основа пиццы",
+        "uz": "Pitsa asosi"
+      },
+      "kind": "ingredient",
+      "asset": "pizza_base.webp",
+      "themes": [
+        "pizza"
+      ],
+      "firstBurgerSheet": false,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/pizza_base.webp"
+    },
+    {
+      "id": "mozzarella",
+      "name": {
+        "ru": "Сыр для пиццы",
+        "uz": "Pitsa uchun pishloq"
+      },
+      "kind": "ingredient",
+      "asset": "mozzarella.webp",
+      "themes": [
+        "pizza"
+      ],
+      "firstBurgerSheet": false,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/mozzarella.webp"
+    },
+    {
+      "id": "mushrooms",
+      "name": {
+        "ru": "Готовые грибы",
+        "uz": "Tayyor qoʻziqorin"
+      },
+      "kind": "ingredient",
+      "asset": "mushrooms.webp",
+      "themes": [
+        "pizza"
+      ],
+      "firstBurgerSheet": false,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/mushrooms.webp"
+    },
+    {
+      "id": "chicken",
+      "name": {
+        "ru": "Готовая курица",
+        "uz": "Tayyor tovuq goʻshti"
+      },
+      "kind": "ingredient",
+      "asset": "chicken.webp",
+      "themes": [
+        "pizza"
+      ],
+      "firstBurgerSheet": false,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/chicken.webp"
+    },
+    {
+      "id": "pepper",
+      "name": {
+        "ru": "Сладкий перец",
+        "uz": "Shirin qalampir"
+      },
+      "kind": "ingredient",
+      "asset": "pepper.webp",
+      "themes": [
+        "pizza"
+      ],
+      "firstBurgerSheet": false,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/pepper.webp"
+    },
+    {
+      "id": "water_ready",
+      "name": {
+        "ru": "Вода",
+        "uz": "Suv"
+      },
+      "kind": "prepared",
+      "asset": "water_ready.webp",
+      "themes": [
+        "pizza"
+      ],
+      "firstBurgerSheet": false,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/water_ready.webp"
+    },
+    {
+      "id": "juice_ready",
+      "name": {
+        "ru": "Сок",
+        "uz": "Sharbat"
+      },
+      "kind": "prepared",
+      "asset": "juice_ready.webp",
+      "themes": [
+        "pizza"
+      ],
+      "firstBurgerSheet": false,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/juice_ready.webp"
+    },
+    {
+      "id": "pizza_board",
+      "name": {
+        "ru": "Доска для пиццы",
+        "uz": "Pitsa taxtasi"
+      },
+      "kind": "vessel",
+      "asset": "pizza_board.webp",
+      "themes": [
+        "pizza"
+      ],
+      "firstBurgerSheet": false,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/pizza_board.webp"
+    },
+    {
+      "id": "plov_rice",
+      "name": {
+        "ru": "Готовый рис с морковью",
+        "uz": "Sabzili tayyor guruch"
+      },
+      "kind": "ingredient",
+      "asset": "plov_rice.webp",
+      "themes": [
+        "plov"
+      ],
+      "firstBurgerSheet": false,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/plov_rice.webp"
+    },
+    {
+      "id": "plov_meat",
+      "name": {
+        "ru": "Готовое мясо",
+        "uz": "Tayyor goʻsht"
+      },
+      "kind": "ingredient",
+      "asset": "plov_meat.webp",
+      "themes": [
+        "plov"
+      ],
+      "firstBurgerSheet": false,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/plov_meat.webp"
+    },
+    {
+      "id": "chickpeas",
+      "name": {
+        "ru": "Готовый нут",
+        "uz": "Tayyor noʻxat"
+      },
+      "kind": "ingredient",
+      "asset": "chickpeas.webp",
+      "themes": [
+        "plov"
+      ],
+      "firstBurgerSheet": false,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/chickpeas.webp"
+    },
+    {
+      "id": "onion",
+      "name": {
+        "ru": "Лук",
+        "uz": "Piyoz"
+      },
+      "kind": "ingredient",
+      "asset": "onion.webp",
+      "themes": [
+        "plov"
+      ],
+      "firstBurgerSheet": false,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/onion.webp"
+    },
+    {
+      "id": "basil",
+      "name": {
+        "ru": "Базилик",
+        "uz": "Rayhon"
+      },
+      "kind": "ingredient",
+      "asset": "basil.webp",
+      "themes": [
+        "plov"
+      ],
+      "firstBurgerSheet": false,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/basil.webp"
+    },
+    {
+      "id": "herbs",
+      "name": {
+        "ru": "Зелень",
+        "uz": "Koʻkatlar"
+      },
+      "kind": "ingredient",
+      "asset": "herbs.webp",
+      "themes": [
+        "plov",
+        "lagman"
+      ],
+      "firstBurgerSheet": false,
+      "status": "not_generated"
+    },
+    {
+      "id": "uzbek_plate",
+      "name": {
+        "ru": "Узбекская тарелка",
+        "uz": "Oʻzbekcha lagan"
+      },
+      "kind": "vessel",
+      "asset": "uzbek_plate.webp",
+      "themes": [
+        "plov",
+        "lagman"
+      ],
+      "firstBurgerSheet": false,
+      "status": "not_generated"
+    },
+    {
+      "id": "salad_bowl",
+      "name": {
+        "ru": "Миска для салата",
+        "uz": "Salat kosasi"
+      },
+      "kind": "vessel",
+      "asset": "salad_bowl.webp",
+      "themes": [
+        "plov"
+      ],
+      "firstBurgerSheet": false,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/salad_bowl.webp"
+    },
+    {
+      "id": "tea_ready",
+      "name": {
+        "ru": "Зелёный чай",
+        "uz": "Koʻk choy"
+      },
+      "kind": "prepared",
+      "asset": "tea_ready.webp",
+      "themes": [
+        "plov",
+        "lagman"
+      ],
+      "firstBurgerSheet": false,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/tea_ready.webp"
+    },
+    {
+      "id": "lemon",
+      "name": {
+        "ru": "Ломтик лимона",
+        "uz": "Limon boʻlagi"
+      },
+      "kind": "ingredient",
+      "asset": "lemon.webp",
+      "themes": [
+        "plov"
+      ],
+      "firstBurgerSheet": false,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/lemon.webp"
+    },
+    {
+      "id": "noodles",
+      "name": {
+        "ru": "Готовая лапша",
+        "uz": "Tayyor ugra"
+      },
+      "kind": "ingredient",
+      "asset": "noodles.webp",
+      "themes": [
+        "lagman"
+      ],
+      "firstBurgerSheet": false,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/noodles.webp"
+    },
+    {
+      "id": "lagman_gravy",
+      "name": {
+        "ru": "Готовая подлива с мясом и овощами",
+        "uz": "Goʻsht va sabzavotli tayyor qayla"
+      },
+      "kind": "ingredient",
+      "asset": "lagman_gravy.webp",
+      "themes": [
+        "lagman"
+      ],
+      "firstBurgerSheet": false,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/lagman_gravy.webp"
+    },
+    {
+      "id": "grilled_skewer",
+      "name": {
+        "ru": "Готовый шашлык",
+        "uz": "Tayyor shashlik"
+      },
+      "kind": "ingredient",
+      "asset": "grilled_skewer.webp",
+      "themes": [
+        "lagman"
+      ],
+      "firstBurgerSheet": false,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/grilled_skewer.webp"
+    },
+    {
+      "id": "flatbread_ready",
+      "name": {
+        "ru": "Лепёшка",
+        "uz": "Non"
+      },
+      "kind": "prepared",
+      "asset": "flatbread_ready.webp",
+      "themes": [
+        "lagman"
+      ],
+      "firstBurgerSheet": false,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/flatbread_ready.webp"
+    },
+    {
+      "id": "compote_ready",
+      "name": {
+        "ru": "Компот",
+        "uz": "Kompot"
+      },
+      "kind": "prepared",
+      "asset": "compote_ready.webp",
+      "themes": [
+        "lagman"
+      ],
+      "firstBurgerSheet": false,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/compote_ready.webp"
+    },
+    {
+      "id": "lagman_bowl",
+      "name": {
+        "ru": "Коса для лагмана",
+        "uz": "Lagʻmon kosasi"
+      },
+      "kind": "vessel",
+      "asset": "lagman_bowl.webp",
+      "themes": [
+        "lagman"
+      ],
+      "firstBurgerSheet": false,
+      "status": "sprite_prepared_assembly_review",
+      "preparedAsset": "packages/food-truck/assets/food/lagman_bowl.webp"
+    }
+  ]
+}

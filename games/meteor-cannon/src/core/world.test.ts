@@ -1,0 +1,21 @@
+import {describe,it,expect} from 'vitest';
+import {advance,send} from '@gamewingo/game-pilot/core';
+import {create,engine,rock,destroyRock,nextPower} from './world';
+import {NUMBER_PLATE,rockColor} from './painter';
+import {C} from '@gamewingo/game-pilot/art';
+import {aim} from './autoplay';
+describe('meteor cannon',()=>{
+ it('clamps levels and waits for input',()=>{const s=create(99);expect(s.level).toBe(15);advance(engine,s,100);expect(s.rocks).toHaveLength(0)});
+ it('moves smoothly and releases target',()=>{const s=create();send(engine,s,{phase:'down',x:400,y:400});advance(engine,s,100);expect(s.x).toBeLessThan(225);expect(s.x).toBeGreaterThan(180);engine.cancel(s);const x=s.x;advance(engine,s,100);expect(s.x).toBe(x)});
+ it('splits into 7 rocks with positive health',()=>{const s=create();s.rocks=[rock(s,180,150,2,10)];while(s.rocks.length)destroyRock(s,s.rocks[0]);expect(s.kills).toBe(7);expect(s.drops).toHaveLength(1)});
+ it('does not advance on pause or after end',()=>{const s=create();s.activated=true;s.paused=true;advance(engine,s,100);expect(s.clockMs).toBe(0);s.paused=false;s.ended='lose';advance(engine,s,100);expect(s.clockMs).toBe(0)});
+ it('applies one damage during invulnerability',()=>{const s=create();s.invincible=0;s.rocks=[rock(s,180,400,0,0)];engine.step(s,.001);expect(s.lives).toBe(2);engine.step(s,.001);expect(s.lives).toBe(2)});
+ it('shield absorbs damage without losing a star',()=>{const s=create();s.invincible=0;s.shield=1;s.rocks=[rock(s,180,400,0,0)];engine.step(s,.001);expect(s.lives).toBe(3);expect(s.shield).toBe(0);expect(s.errors).toBe(0)});
+ it('collects all four powers and expires timed ones',()=>{for(let kind=0;kind<4;kind++){const s=create();s.drops=[{x:180,y:400,kind}];engine.step(s,.01);expect([s.rapid,s.double,s.shield,s.slow][kind]).toBeGreaterThan(0);expect(s.drops).toHaveLength(0)}});
+ it('wins only after all roots and fragments are cleared',()=>{const s=create();s.roots=s.total;s.rocks=[];engine.step(s,.01);expect(s.ended).toBe(null);engine.step(s,1);expect(s.ended).toBe('win')});
+ it('supports randomized layouts across all 15 levels',()=>{for(const seed of [41729,91731,184577])for(let level=1;level<=15;level++){const s=create(level,seed);s.activated=true;for(let i=0;i<7201&&!s.ended;i++){send(engine,s,{phase:s.held?'move':'down',x:aim(s),y:400});advance(engine,s,1000/60)}expect(s.ended,`seed ${seed}, level ${level}, kills ${s.kills}, lives ${s.lives}`).toBe('win')}},30000);
+ it('reproduces seeded waves but varies their entrance and direction',()=>{const first=(seed:number)=>{const s=create(3,seed);engine.step(s,.21);return s.rocks[0]};expect(first(42)).toEqual(first(42));const samples=Array.from({length:16},(_,i)=>first(713+i*11771));expect(new Set(samples.map(r=>r.x.toFixed(1))).size).toBeGreaterThan(8);expect(samples.some(r=>r.vx<0)).toBe(true);expect(samples.some(r=>r.vx>0)).toBe(true);expect(samples.every(r=>r.y<125&&r.y>70)).toBe(true)});
+ it('shuffles powers fairly, including across bag boundaries',()=>{for(const seed of [1,55,999]){const s=create(1,seed),list=Array.from({length:40},()=>nextPower(s));for(let i=0;i<40;i+=4)expect(new Set(list.slice(i,i+4)).size).toBe(4);for(let i=1;i<40;i++)expect(list[i]).not.toBe(list[i-1])}const sequence=(seed:number)=>{const s=create(1,seed);return Array.from({length:12},()=>nextPower(s))};expect(sequence(12)).not.toEqual(sequence(800))});
+ it('keeps impact color nonwhite with white text on a dark plate',()=>{const s=create(1,1),r=rock(s,180,150,2,0);r.flash=.09;expect(rockColor(r,C.accent)).not.toBe(C.surface);expect(NUMBER_PLATE).toBeLessThan(0x404040);s.rocks=[r];expect(engine.labels(s)[0].color).toBe(C.surface)});
+ it('animates bounded debris without consuming gameplay randomness',()=>{const s=create(1,42),r=rock(s,180,150,2,0),rng=s.rng;s.rocks=[r];destroyRock(s,r);expect(s.rng).toBe(rng);expect(s.bursts).toHaveLength(1);expect(s.rocks.every(r=>r.birth>0)).toBe(true);expect(s.particles.some(p=>p.stone)).toBe(true);s.roots=s.total;s.rocks=[];engine.step(s,1);expect(s.particles).toHaveLength(18);engine.step(s,1);expect(s.particles).toHaveLength(0);expect(s.bursts).toHaveLength(0)});
+});

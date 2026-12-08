@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@gamewingo/kids-discovery": "*",
     "@gamewingo/game-bridge": "*",
     "@gamewingo/game-ui": "*",
     "canvas-confetti": "^1.9.4",

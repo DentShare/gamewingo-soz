@@ -1,0 +1,27 @@
+{
+  "model": "kling-image-v4_0",
+  "approvedDate": "2026-11-30",
+  "task": {
+    "id": "burger_clean_background",
+    "aspect_ratio": "9:16",
+    "references": [
+      {
+        "slot": "image_1",
+        "path": "output/food-truck-2026-11-30/burger-venue-original.png",
+        "role": "orange-cream food-truck materials, rounded style and lighting only; discard composition"
+      },
+      {
+        "slot": "image_2",
+        "path": "output/food-truck-2026-11-30/playable-layout-ready.png",
+        "role": "functional zone positions and negative space only; do not copy any UI, text or food"
+      }
+    ],
+    "prompt": "Create a CLEAN ENVIRONMENT BACKGROUND ONLY for the portrait mobile burger game layout in 图片2. Use 图片1 ONLY for orange-and-cream food-truck material quality, rounded stylized 3D forms and warm soft light, NOT its oversized awning or character composition. Match the functional negative space in 图片2; do not reproduce its buttons, dishes, labels or placeholder portraits. Camera is the chef/player's first-person viewpoint at a work counter. Upper 5 percent: quiet cream header space. Between 6 and 19 percent of height: a compact serving-window frame with a VERY thin orange/cream awning along its top, a softly blurred pleasant outdoor background seen THROUGH the window behind where customer portraits will later be placed. NO people, silhouettes, characters, chef, hands, food, utensils, containers or order bubbles anywhere. From 20 to 57 percent: broad clear pale warm wooden worktop with unobtrusive grain, no built-in board, dish or equipment, no perspective edge across the centre of this reserved workspace. From 58 to 100 percent: low-contrast warm cream/plain light wood surface with lots of clear room for separately coded tray, buttons and ingredient tiles, no built-in bins, slots or divisions. Decorative orange trim only at the extreme left/right outside the central 90 percent. Keep the background extremely quiet and light so orange controls and actual food stay readable; no harsh shadows or busy pattern. Single coherent usable game background, not a poster, exterior truck scene, screenshot or finished interface. No text, logos, UI panels, numbers, food, duplicate countertops, black bars or phone frame. Requested ratio 9:16."
+  },
+  "approved": true,
+  "settings": {
+    "img_resolution": "2k",
+    "imageCount": "1",
+    "story_mode": "false"
+  }
+}

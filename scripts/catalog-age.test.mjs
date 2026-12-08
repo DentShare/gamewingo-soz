@@ -13,7 +13,7 @@ test('каждая игра имеет ровно одну возрастную 
   const catalog = vm.runInNewContext(setup + '\nALL;', { window: {}, categorizeGames });
   assert.deepEqual(Array.from(catalog, (game) => game.id).sort(), manifest.games.map((game) => game.gameId).sort());
   assert.equal(categorizeGames(catalog).flatMap((group) => group.games).length, manifest.games.length);
-  assert.deepEqual(AGE_GROUPS[0].games, ['sorting', 'counting', 'jigsaw']);
+  assert.deepEqual(AGE_GROUPS[0].games, ['sorting', 'counting', 'jigsaw','shadow-match','animal-homes','shape-builder']);
 });
 
 test('границы групп не пересекаются, новая игра без классификации — ошибка', () => {
@@ -41,7 +41,7 @@ test('RU/UZ: названия и пояснения есть у каждой г�
   }
 });
 
-for (const slug of ['tanks', 'tap-hoops']) test(`${slug}: явно обозначенный пилот без наград`, () => {
+for (const slug of ['tanks', 'tap-hoops','paths','penalties','spiral','knife-throw','meteor-cannon','token-football','sheep-lanes','rope-swing']) test(`${slug}: явно обозначенный пилот без наград`, () => {
   const game = manifest.games.find((entry) => entry.gameId === slug);
   assert.equal(game.status, 'prototype');
   assert.equal(game.rewardsEnabled, false);
@@ -52,7 +52,7 @@ for (const slug of ['tanks', 'tap-hoops']) test(`${slug}: явно обозна�
   const catalog = vm.runInNewContext(setup + '\nALL;', { window: {}, categorizeGames });
   assert.equal(catalog.find((entry) => entry.id === slug).pilot, true);
   assert.match(html, /if\s*\(g\.pilot\).*Прототип · без наград/);
-  assert.match(readFileSync(new URL(`../hub/icons/${slug}.svg`, import.meta.url), 'utf8'), /viewBox="0 0 512 512"/);
+  assert.ok(readFileSync(new URL(`../hub/covers/${slug}.webp`, import.meta.url)).length > 0);
 });
 
 test('безнаградные пилоты не предлагаются для дневных заданий и рекорда недели', () => {

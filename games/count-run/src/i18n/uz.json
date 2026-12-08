@@ -1,0 +1,21 @@
+{
+  "prototype": "Mahalliy sinov · mukofotsiz",
+  "menu.play": "Oʻynash",
+  "menu.progress": "Oʻtildi: {n} / 15 · yulduzlar: {stars}",
+  "game.level": "{n}-bosqich",
+  "game.gold": "Xatosiz oʻting va 3 yulduz oling",
+  "game.status": "Xato: {errors} · oʻyin ochkosi: {score}",
+  "pause.summary": "{n}-bosqich · vaqt toʻxtatilgan",
+  "sound.on": "Ovoz yoqilgan",
+  "sound.off": "Ovoz oʻchirilgan",
+  "result.win": "Bosqich oʻtildi!",
+  "result.lose": "Yana urinib koʻramizmi?",
+  "result.stats": "Ochko: {score} · xato: {errors}",
+  "result.notice": "Faqat bosqichlar va yulduzlar saqlanadi. Bonus berilmaydi.",
+  "result.next": "{n}-bosqich",
+  "result.retry": "Yana bir marta",
+  "result.menu": "Bosqichlarga",
+  "app.title": "Sonlar poygasi",
+  "game.rule": "Jamoani chap-oʻngga boshqaring. Foydali darvozani tanlab marraga yeting.",
+  "menu.description": "Jamoani chap-oʻngga boshqaring. Foydali darvozani tanlab marraga yeting."
+}

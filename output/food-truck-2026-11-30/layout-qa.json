@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "checks": [
+    "wrong ingredient rejected",
+    "undo",
+    "complete burger",
+    "incomplete tray blocked",
+    "fries/cola added directly",
+    "served and replay",
+    "320px no overflow",
+    "48px controls"
+  ],
+  "metrics": {
+    "overflow": false,
+    "vertical": false,
+    "buttons": [
+      {
+        "w": 146,
+        "h": 48
+      },
+      {
+        "w": 146,
+        "h": 48
+      },
+      {
+        "w": 300,
+        "h": 48
+      },
+      {
+        "w": 56,
+        "h": 58
+      },
+      {
+        "w": 56,
+        "h": 58
+      },
+      {
+        "w": 56,
+        "h": 58
+      },
+      {
+        "w": 56,
+        "h": 58
+      },
+      {
+        "w": 56,
+        "h": 58
+      },
+      {
+        "w": 56,
+        "h": 58
+      },
+      {
+        "w": 56,
+        "h": 58
+      },
+      {
+        "w": 56,
+        "h": 58
+      },
+      {
+        "w": 56,
+        "h": 58
+      }
+    ],
+    "work": 219
+  },
+  "errors": []
+}

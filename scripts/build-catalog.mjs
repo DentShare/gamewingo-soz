@@ -25,16 +25,7 @@ function copyTree(source, destination) {
   for (const entry of readdirSync(source)) copyTree(join(source, entry), join(destination, entry));
 }
 
-const GAMES = [
-  // логические / детские
-  'soz', 'pairs', 'fifteen', '2048', 'sudoku-kids', 'sums',
-  // аркадные
-  'stack', 'flyer', 'targets', 'snake', 'tanks', 'tap-hoops',
-  // для малышей
-  'sorting', 'color-sort', 'block-drop', 'counting', 'jigsaw',
-  // знания
-  'quiz',
-];
+const GAMES = manifest.games.map(game => game.gameId);
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });

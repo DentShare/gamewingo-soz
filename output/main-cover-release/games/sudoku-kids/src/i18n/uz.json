@@ -1,0 +1,14 @@
+{
+  "app.title": "Mini sudoku",
+  "game.hints": "Yordam: {n}",
+  "sound.on": "Ovoz: yoqilgan",
+  "sound.off": "Ovoz: oʻchirilgan",
+  "game.fail.mistakes": "Xatolar juda koʻp",
+  "game.fail.time": "Vaqt tugadi",
+  "pause.mistakes": "xatolar {mistakes}",
+  "pause.time": "vaqt {t}",
+  "tutorial.firstMove": "Yonib turgan raqamni bos",
+  "rule.mistake": "Mos emas: qator, ustun va kvadratda raqamlar takrorlanmaydi",
+  "rule.mistakeLimit": "Endi xato {n} tadan oshmasin — diqqat qil",
+  "rule.timer": "Endi darajaga vaqt bor — soatga qarab tur"
+}

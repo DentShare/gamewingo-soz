@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "completedOrder": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+  ],
+  "errors": [],
+  "checks": [
+    "two independent orders",
+    "switch while other draft animates",
+    "pause mid-flight",
+    "base-first",
+    "full six-customer shift out of order",
+    "direct dish/tray taps",
+    "persistent scene identity",
+    "320px targets >=48 CSS px",
+    "RU/UZ"
+  ]
+}

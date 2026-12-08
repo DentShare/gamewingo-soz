@@ -1,0 +1,38 @@
+[
+  {
+    "name": "main",
+    "base": "https://gamewingo-soz.vercel.app",
+    "gameOver": {
+      "type": "GAME_OVER",
+      "score": 475,
+      "sessionId": "sheep-lanes-pilot",
+      "durationMs": 11408
+    },
+    "result": {
+      "level": 1,
+      "errors": 1,
+      "actions": 7,
+      "cleared": true
+    },
+    "progressSurvivesReload": true,
+    "errors": []
+  },
+  {
+    "name": "playtest",
+    "base": "https://wingo-playtest.vercel.app",
+    "gameOver": {
+      "type": "GAME_OVER",
+      "score": 475,
+      "sessionId": "sheep-lanes-pilot",
+      "durationMs": 11408
+    },
+    "result": {
+      "level": 1,
+      "errors": 1,
+      "actions": 7,
+      "cleared": true
+    },
+    "progressSurvivesReload": true,
+    "errors": []
+  }
+]

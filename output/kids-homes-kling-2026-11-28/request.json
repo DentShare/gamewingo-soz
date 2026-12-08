@@ -1,0 +1,30 @@
+{
+  "status": "prepared_awaiting_settings_approval",
+  "tool": "image_to_image",
+  "model": "kling-image-v4_0",
+  "arguments": {
+    "img_resolution": "2k",
+    "aspect_ratio": "1:1",
+    "imageCount": "1",
+    "story_mode": "false"
+  },
+  "references": [
+    {
+      "slot": "image_1",
+      "role": "style, materials, lighting and palette only; do not reproduce animals",
+      "path": "output/kids-art-kling-2026-11-28/characters-original.png",
+      "width": 2048,
+      "height": 2048
+    }
+  ],
+  "subjects": [
+    "kennel",
+    "nest",
+    "hive",
+    "aquarium",
+    "pond",
+    "burrow"
+  ],
+  "billing": "Paid generation from the same Kling account. Current balance checked: 2430 credits. Exact task estimate not returned; previous text-to-image animal sheet cost 4 credits, which is not a price guarantee for this image-to-image task.",
+  "prompt": "Create one production sprite sheet of six distinct animal homes for a preschool matching game, using 图片1 as a STYLE AND LIGHTING REFERENCE ONLY. Match the reference's rounded chunky toy proportions, tactile matte clay and vinyl surfaces, warm soft studio light, gentle highlights and appealing orange, honey-yellow, teal and natural green palette. Do not reproduce any of the animals. Arrange exactly six separate fully visible home objects in an exact three-column by two-row grid on a pure uniform white background with generous empty space between cells and around the outer edges. Top row left to right: a friendly wooden dog kennel with warm orange pitched roof, teal trim, broad arched doorway and a tiny bone-shaped ornament; a compact bird nest woven from rounded warm-brown twigs on one short branch, with three pale eggs clearly visible; a golden honeybee hive with distinct stacked wax rings and a small dark entrance, on a short simple wooden support. Bottom row left to right: a rounded rectangular transparent glass aquarium filled with clear teal water, a few pebbles and two small aquatic plants, no fish; a shallow natural oval garden pond with teal water, two lily pads, a few round edge stones and short reeds, no glass walls and no animals; a rabbit burrow as a small rounded grassy earthen mound, with one broad dark arched tunnel entrance, visible warm-brown soil rim and soft green grass on top. Keep every object a single compact coherent game sprite with a clear recognizable silhouette, seen from a consistent gently elevated three-quarter front view. Glass may have restrained smooth highlights while retaining the same stylized toy world. Keep the view into the nest, aquarium and pond visible. Each home is centered in its own cell at comparable visual scale, entirely inside the canvas, ready to cut out as an individual sprite. No animals, no people, no scenery spanning cells, no cell dividers, no labels, no letters or numbers, no extra copies, no floor, no cast ground shadows, no watermark."
+}

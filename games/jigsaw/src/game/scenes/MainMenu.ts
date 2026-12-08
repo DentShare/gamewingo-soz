@@ -8,6 +8,7 @@ import {
   makeKidsTopBar,
   makeKidsPathPager,
   makeKidsPlayButton,
+  makeButton,
   TOP_BAR_H,
   C,
   type KidsStop,
@@ -23,6 +24,7 @@ import {
   nextLevel,
 } from '@gamewingo/game-progress';
 import type { Session } from '../../bridge/session';
+import {t} from '../../i18n';
 
 const CX = 200;
 const SLUG = 'jigsaw';
@@ -84,6 +86,7 @@ export class MainMenu extends Scene {
     this.drawPreview(previewY, next);
 
     makeKidsPlayButton(this, CX, previewY + PREVIEW / 2 + 70, () => this.startLevel(next));
+    makeButton(this,CX,665,t(this.locale,'learn.album'),()=>this.scene.start('PictureAlbum'),{width:220,height:44});
   }
 
   /** Картинка уровня n, рассечённая линиями цвета фона на cols × rows кусочков. */
