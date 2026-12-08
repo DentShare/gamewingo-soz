@@ -4,3 +4,7 @@ export const strings={
 };
 export const stationNames={ru:['Низ','Соус','Котлета','Сыр','Салат','Томат','Верх','Майонез','Огурец','Фри','Кола'],uz:['Tagi','Sous','Kotlet','Pishloq','Salat','Pomidor','Usti','Mayonez','Bodring','Fri','Kola']};
 export const assemblyHints={ru:{baseFirst:'Сначала положи нижнюю булочку',fillingFirst:'Сначала добавь всю начинку'},uz:{baseFirst:'Avval pastki bulochkani qoʻying',fillingFirst:'Avval barcha masalliqlarni qoʻshing'}};
+export const ladderStrings={
+ ru:{level:'Уровень',nextLevel:'Следующий уровень',mistakes:'Ошибок',ladderDone:'Все уровни пройдены!',soundOn:'Звук: включён',soundOff:'Звук: выключен',now:'Теперь:'},
+ uz:{level:'Daraja',nextLevel:'Keyingi daraja',mistakes:'Xatolar',ladderDone:'Barcha darajalar oʻtildi!',soundOn:'Ovoz: yoqilgan',soundOff:'Ovoz: oʻchirilgan',now:'Endi:'},
+};

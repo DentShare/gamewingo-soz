@@ -1,11 +1,13 @@
 import * as P from 'phaser';
-import {C,S,FONT} from '@gamewingo/game-ui';
-import {getRecipe,requirements} from '@gamewingo/food-truck/catalog';
+import {C,S,FONT,playSound,isMuted,setMuted} from '@gamewingo/game-ui';
+import {loadProgress,nextLevel,recordLevel,starsFor,type Stars} from '@gamewingo/game-progress';
+import {RECIPES,getRecipe,requirements} from '@gamewingo/food-truck/catalog';
 import {visibleLayers} from '@gamewingo/food-truck/core';
 import meta from '../../../output/food-truck-2026-11-30/sprites/manifest.json';
-import {Shift,ORDERS,type Ticket} from './shift';
+import {Shift,type Ticket} from './shift';
+import {SLUG,TOTAL,levelDef} from './levels';
 import {runtime} from './runtime';
-import {strings,stationNames,assemblyHints} from './i18n';
+import {strings,stationNames,assemblyHints,ladderStrings} from './i18n';
 
 const foodFiles=import.meta.glob('../../../packages/food-truck/assets/food/{bun_bottom,bun_top,beef_patty,cheese_slice,lettuce,tomato,cucumber,tomato_sauce,mayo,fries_ready,cola_ready}.webp',{eager:true,query:'?url',import:'default'}) as Record<string,string>;
 const artFiles=import.meta.glob('../../../packages/food-truck/assets/burger/*.webp',{eager:true,query:'?url',import:'default'}) as Record<string,string>;
@@ -22,9 +24,12 @@ export class Kitchen extends P.Scene{
  panel!:P.GameObjects.Graphics;trayPanel!:P.GameObjects.Graphics;undoButton!:Button;putButton!:Button;serveButton!:Button;sideButtons:Button[]=[];
  overlay!:P.GameObjects.Container;overlayTitle!:P.GameObjects.Text;overlayButton!:Button;paused=false;started=false;ended=false;elapsed=0;h=900;phaseLog:string[]=[];
  pendingSides=new Map<Ticket,string>();
- pauseButton!:Button;introLabel!:P.GameObjects.Text;
+ pauseButton!:Button;introLabel!:P.GameObjects.Text;againButton!:Button;soundButton!:Button;level=1;stars:Stars=1;
  constructor(){super('Kitchen')}
- get t(){return {...strings[runtime.locale],...assemblyHints[runtime.locale]}}
+ get t(){return {...strings[runtime.locale],...assemblyHints[runtime.locale],...ladderStrings[runtime.locale]}}
+ get def(){return levelDef(this.level)}
+ /** Один клиент стоит по центру, два — по бокам. */
+ cardX(slot:number){return this.shift?.active===1?200:102+slot*196}
  get current(){return this.shift?.current}
  get busy(){return this.current?.busy??false}
  preload(){for(const [path,url] of Object.entries({...foodFiles,...artFiles}))this.load.image(path.split('/').pop()!.replace('.webp',''),url)}
@@ -38,7 +43,7 @@ export class Kitchen extends P.Scene{
  sprite(parent:P.GameObjects.Container,id:string,x:number,y:number,width:number){const im=this.add.image(x,y,id);parent.add(im);this.sizeFood(im,id,width);return im}
  sizeFood(im:P.GameObjects.Image,id:string,width:number){const m=meta.sprites.find(s=>s.id===id)!;const {width:bw,height:bh}=m.bounds,scale=464/Math.max(bw,bh);im.setTexture(id).setCrop((512-bw*scale)/2,(512-bh*scale)/2,bw*scale,bh*scale).setScale(width/(bw*scale));}
  makePreviews(){
-  for(const id of new Set(ORDERS.flat())){
+  for(const id of RECIPES.filter(r=>r.theme==='burger').map(r=>r.id)){
    const recipe=getRecipe(id),canvas=document.createElement('canvas');canvas.width=canvas.height=256;const c=canvas.getContext('2d')!;
    recipe.layers.forEach((ingredient,i)=>{const m=meta.sprites.find(s=>s.id===ingredient)!,bw=m.bounds.width,bh=m.bounds.height,sc=464/Math.max(bw,bh),w=recipe.assembly==='ready'?155:150*(ingredient==='tomato'?.85:1),bottom=235-(recipe.assembly==='ready'?0:i*10.6);c.drawImage(this.textures.get(ingredient).getSourceImage() as HTMLImageElement,(512-bw*sc)/2,(512-bh*sc)/2,bw*sc,bh*sc,128-w/2,bottom-w*bh/bw,w,w*bh/bw)});
    this.textures.addCanvas('dish-'+id,canvas);
@@ -54,7 +59,7 @@ export class Kitchen extends P.Scene{
    const face=this.add.image(-65,2,slot?'max_wait':'anna_wait').setDisplaySize(52,72);box.add(face);
    const title=this.text(box,20,-36,'',13),icons:P.GameObjects.Image[]=[],marks:P.GameObjects.Text[]=[];
    for(let i=0;i<3;i++){const im=this.add.image(-13+i*46,9,'dish-burger_classic').setDisplaySize(49,49);box.add(im);icons.push(im);marks.push(this.text(box,-13+i*46,40,'',12,S.success))}
-   const hit=this.add.zone(0,0,188,110).setInteractive();box.add(hit);hit.on('pointerup',()=>{if(this.paused||!this.started||this.ended)return;if(this.shift.select(slot)){this.sync();this.say(this.t.add)}});
+   const hit=this.add.zone(0,0,188,110).setInteractive();box.add(hit);hit.on('pointerup',()=>{if(this.paused||!this.started||this.ended)return;if(this.shift.select(slot)){this.sync();this.prompt()}});
    this.cards.push({box,frame,face,title,icons,marks});
    for(let i=0;i<8;i++){const im=this.sprite(this.ui,'bun_bottom',200,350,132);im.setVisible(false);this.layers[slot].push({image:im,id:'',slot:i})}
   }
@@ -68,7 +73,10 @@ export class Kitchen extends P.Scene{
   this.serveButton=this.button(this.ui,200,0,384,this.t.serve,()=>this.serve());
   for(let i=0;i<2;i++){const id=i?'cola_ready':'fries_ready',b=this.button(this.ui,102+i*196,0,188,stationNames[runtime.locale][9+i],()=>this.take(id,102+i*196,this.h-163));this.paint(b.frame,188,60,C.accent);b.text.setX(22);this.sprite(b.box,id,-45,0,39);this.sideButtons.push(b)}
   ids.forEach((id,i)=>{const x=40+i%5*80,b=this.button(this.ui,x,0,72,'',()=>this.take(id,x,i<5?this.h-99:this.h-35));this.paint(b.frame,72,60,C.surface);this.sprite(b.box,id,0,-7,40);b.text.setText(stationNames[runtime.locale][shortIndex[i]]).setY(20).setFontSize(11).setColor(S.ink);this.stations.push(b)});
-  this.overlay=this.add.container().setDepth(100);const shade=this.add.rectangle(200,500,400,2000,C.bg,.98).setInteractive();this.overlay.add(shade);this.overlayTitle=this.text(this.overlay,200,280,this.t.title,30);this.introLabel=this.text(this.overlay,200,355,this.t.intro,16);this.overlayButton=this.button(this.overlay,200,460,320,this.t.start,()=>{if(this.paused)this.pause(false);else this.start()},true);
+  this.overlay=this.add.container().setDepth(100);const shade=this.add.rectangle(200,500,400,2000,C.bg,.98).setInteractive();this.overlay.add(shade);this.overlayTitle=this.text(this.overlay,200,280,this.t.title,30);this.introLabel=this.text(this.overlay,200,355,this.t.intro,16);this.overlayButton=this.button(this.overlay,200,460,320,this.t.start,()=>{playSound('tap');if(this.paused)this.pause(false);else this.start(this.ended&&this.level<TOTAL?this.level+1:this.level)},true);
+ this.againButton=this.button(this.overlay,200,540,320,this.t.again,()=>{playSound('tap');this.start(this.level)},true);this.paint(this.againButton.frame,320,60,C.surface,C.primary);this.againButton.text.setColor(S.ink);
+ this.soundButton=this.button(this.overlay,200,540,320,'',()=>{setMuted(!isMuted());this.soundButton.text.setText(this.soundLabel());if(!isMuted())playSound('tap')},true);this.paint(this.soundButton.frame,320,60,C.surface,C.divider);this.soundButton.text.setColor(S.ink);
+ this.level=nextLevel(loadProgress(SLUG),TOTAL);this.showMenu();
   this.resize();runtime.bridge.ready();
  }
  resize(){
@@ -81,25 +89,36 @@ export class Kitchen extends P.Scene{
   this.ui.list.forEach(o=>{if(o.getData('tray'))(o as P.GameObjects.Zone).setY(next-304);if(o.getData('board'))(o as P.GameObjects.Zone).setY((280+next-450)/2)});
   if(this.started){this.shift.tickets.forEach(t=>{if(t)this.drawLayers(t)});this.sync()}
  }
- start(){this.shift=new Shift();this.pendingSides.clear();this.phaseLog=[];this.started=true;this.ended=false;this.elapsed=0;this.overlay.setVisible(false);runtime.bridge.start(runtime.sessionId);this.sync();this.shift.tickets.forEach(t=>{if(t)this.arrive(t)})}
+ soundLabel(){return isMuted()?this.t.soundOff:this.t.soundOn}
+ /** Экран перед сменой: номер уровня и что в нём нового. */
+ showMenu(){this.overlayTitle.setText(this.t.title);this.introLabel.setText(this.t.level+' '+this.level+' / '+TOTAL+'\n\n'+this.t.intro);this.overlayButton.text.setText(this.t.start);this.againButton.box.setVisible(false);this.soundButton.box.setVisible(false);this.overlay.setVisible(true)}
+ start(level=this.level){this.level=Math.min(Math.max(level,1),TOTAL);const def=this.def;this.shift=new Shift(def.params.orders,def.params.active);this.againButton.box.setVisible(false);this.soundButton.box.setVisible(false);this.pendingSides.clear();this.phaseLog=[];this.started=true;this.ended=false;this.elapsed=0;this.overlay.setVisible(false);runtime.bridge.start(runtime.sessionId);this.sync();this.shift.tickets.forEach(t=>{if(t)this.arrive(t)})}
  tween(targets:object,props:Record<string,unknown>,duration:number,done?:()=>void){this.tweens.add({targets,...props,duration:reduced?1:duration,ease:'Sine.InOut',onComplete:done})}
  arrive(t:Ticket){
   const card=this.cards[t.slot];card.box.setVisible(true).setAlpha(0).setX(t.slot?350:50);card.icons.forEach(im=>im.setAlpha(0));this.phaseLog.push('arriving');
-  this.tween(card.box,{x:102+t.slot*196,alpha:1},450,()=>{
+  this.tween(card.box,{x:this.cardX(t.slot),alpha:1},450,()=>{
    t.phase='ordering';this.phaseLog.push('ordering');
-   t.order.products.forEach((_,i)=>{const im=card.icons[i];im.y=13;this.tweens.add({targets:im,alpha:1,y:9,duration:reduced?1:180,delay:reduced?0:i*60,ease:'Sine.Out',onComplete:()=>{if(i===t.order.products.length-1){this.shift.settle(t);this.sync();if(this.current===t)this.say(this.t.add)}}})});
+   t.order.products.forEach((_,i)=>{const im=card.icons[i];im.y=13;this.tweens.add({targets:im,alpha:1,y:9,duration:reduced?1:180,delay:reduced?0:i*60,ease:'Sine.Out',onComplete:()=>{if(i===t.order.products.length-1){this.shift.settle(t);this.sync();if(this.current===t)this.prompt()}}})});
   });
  }
  localize(){
   this.title.setText(this.t.title);this.pauseButton.text.setText(this.t.pause);this.undoButton.text.setText(this.t.undo);this.putButton.text.setText(this.t.put);this.serveButton.text.setText(this.t.serve);this.introLabel.setText(this.t.intro);
   this.sideButtons.forEach((b,i)=>b.text.setText(stationNames[runtime.locale][9+i]));this.stations.forEach((b,i)=>b.text.setText(stationNames[runtime.locale][i]));
-  this.overlayTitle.setText(this.paused?this.t.pause:this.ended?this.t.done:this.t.title);this.overlayButton.text.setText(this.paused?this.t.resume:this.ended?this.t.again:this.t.start);
+  if(this.paused){this.overlayTitle.setText(this.t.pause);this.overlayButton.text.setText(this.t.resume);this.soundButton.text.setText(this.soundLabel());this.introLabel.setText(this.t.level+' '+this.level+' / '+TOTAL)}else if(this.ended)this.showResult();else if(!this.started)this.showMenu();
   if(this.started)this.sync();else this.counter.setText(this.t.calm);
+ }
+ /** Подсказка под доской: на первых уровнях называет следующий шаг, дальше — общая. */
+ prompt(){
+ const t=this.current;if(!t)return;if(t.dish.status==='ready')return this.say(this.t.ready);
+ if(this.def.params.hint!=='steps')return this.say(this.t.add);
+ const step=this.shift.nextStep(t),names=stationNames[runtime.locale];
+ const label=!step?null:step==='put'?this.t.put:step==='serve'?this.t.serve:step==='fries_ready'?names[9]:step==='cola_ready'?names[10]:names[ids.indexOf(step)];
+ this.say(label?this.t.now+' '+label:this.t.add);
  }
  say(value:string,error=false){this.hint.setText(value).setColor(error?S.danger:S.accent)}
  sync(){
   if(!this.shift)return;const t=this.current;
-  this.counter.setText(this.t.finish+': '+this.shift.completed+' / '+ORDERS.length);
+  this.counter.setText(this.t.level+' '+this.level+' · '+this.t.finish+': '+this.shift.completed+' / '+this.shift.orders.length);
   this.cards.forEach((card,i)=>{const ticket=this.shift.tickets[i];card.box.setVisible(!!ticket);if(!ticket)return;this.paint(card.frame,188,110,this.shift.selected===i?C.tint:C.surface,this.shift.selected===i?C.primary:C.divider);card.title.setText(this.t.order+' '+(ticket.index+1));card.face.setTexture((i?'max_':'anna_')+(ticket.phase==='thanking'?'happy':ticket.dish.added.length?'attentive':'wait'));card.icons.forEach((im,j)=>{const p=ticket.order.products[j];im.setVisible(!!p);card.marks[j].setVisible(!!p);if(p){im.setTexture('dish-'+p.recipeId);const done=ticket.tray.items.includes(p.recipeId)&&this.pendingSides.get(ticket)!==p.recipeId&&!(p.recipeId===ticket.dish.recipeId&&ticket.phase==='transferring');if(ticket.phase==='arriving')im.setAlpha(0);else if(ticket.phase!=='ordering')im.setAlpha(done?.4:1);card.marks[j].setText(done?'✓':'')}})});
   this.layers.forEach((pool,i)=>pool.forEach(layer=>layer.image.setVisible(i===this.shift.selected&&!!t&&t.dish.status!=='served'&&!!layer.id)));
   this.ui.list.forEach(o=>{const owner=o.getData('ticketIndex');if(owner!==undefined)(o as P.GameObjects.Image).setVisible(owner===t?.index)});
@@ -111,12 +130,14 @@ export class Kitchen extends P.Scene{
   this.trayIcons.forEach((im,i)=>{const p=t.order.products[i];im.setVisible(!!p&&t.phase!=='delivering'&&!t.order.delivered);this.trayFrames[i].setVisible(!!p);if(p)im.setTexture('dish-'+p.recipeId).setAlpha(t.tray.items.includes(p.recipeId)&&this.pendingSides.get(t)!==p.recipeId&&!(p.recipeId===t.dish.recipeId&&t.phase==='transferring')?1:.18)});
   const free=!t.busy&&!t.order.delivered;
   this.enable(this.undoButton,free&&t.dish.added.length>0&&t.dish.status!=='served');this.enable(this.putButton,free&&t.dish.status==='ready');this.enable(this.serveButton,free&&t.order.products.every(p=>t.tray.items.includes(p.recipeId)));
-  this.stations.forEach((b,i)=>{this.enable(b,free&&t.dish.status!=='served');this.paint(b.frame,72,60,C.surface,need[ids[i]]&&(t.dish.added.filter(v=>v===ids[i]).length<need[ids[i]])?C.primary:C.divider)});
-  this.sideButtons.forEach((b,i)=>{const side=i?'burger_cola':'burger_fries';this.enable(b,free&&t.order.products.some(p=>p.recipeId===side)&&!t.tray.items.includes(side))});
+  const hint=this.def.params.hint,step=hint==='steps'?this.shift.nextStep(t):null,lit=(id:string)=>hint==='steps'?step===id:hint==='needed'&&!!need[id]&&t.dish.added.filter(v=>v===id).length<need[id];
+ this.stations.forEach((b,i)=>{this.enable(b,free&&t.dish.status!=='served');this.paint(b.frame,72,60,C.surface,lit(ids[i])?C.primary:C.divider)});
+ this.paint(this.putButton.frame,188,60,step==='put'?C.accent:C.primary);this.paint(this.serveButton.frame,384,60,step==='serve'?C.accent:C.primary);
+  this.sideButtons.forEach((b,i)=>{const side=i?'burger_cola':'burger_fries';this.enable(b,free&&t.order.products.some(p=>p.recipeId===side)&&!t.tray.items.includes(side));this.paint(b.frame,188,60,C.accent,step===(i?'cola_ready':'fries_ready')?C.primary:undefined)});
  }
  placements(t:Ticket){return visibleLayers(t.dish).map((layer,i)=>{const m=meta.sprites.find(s=>s.id===layer.ingredientId)!,w=118*(layer.ingredientId==='tomato'?.85:layer.ingredientId==='cucumber'?.7:layer.ingredientId==='lettuce'?1.04:1);return{id:layer.ingredientId,x:200,y:this.h-445-i*8-w*m.bounds.height/m.bounds.width/2,width:w}})}
  drawLayers(t:Ticket,animate=false){const poses=this.placements(t);this.layers[t.slot].forEach((layer,i)=>{const p=poses[i];if(!p||t.dish.status==='served'){layer.id='';layer.image.setVisible(false);return}const changed=layer.id!==p.id;layer.id=p.id;this.sizeFood(layer.image,p.id,p.width);layer.image.setVisible(t.slot===this.shift.selected);if(animate&&!changed)this.tween(layer.image,{x:p.x,y:p.y},120);else layer.image.setPosition(p.x,p.y)})}
- fail(reason:string){this.say(reason==='base-first'?this.t.baseFirst:reason==='filling-first'?this.t.fillingFirst:reason==='enough'?this.t.limit:this.t.wrong,true)}
+ fail(reason:string){playSound('wrong');this.say(reason==='base-first'?this.t.baseFirst:reason==='filling-first'?this.t.fillingFirst:reason==='enough'?this.t.limit:this.t.wrong,true)}
  take(id:string,x:number,y:number){
   const t=this.current;if(!t||this.paused)return;const r=this.shift.add(t,id);if(!r.ok){if(r.reason!=='busy')this.fail(r.reason);return}
   if(r.kind==='side')this.pendingSides.set(t,id==='fries_ready'?'burger_fries':'burger_cola');
@@ -124,23 +145,34 @@ export class Kitchen extends P.Scene{
   const fly=this.sprite(this.ui,id,x,y,45);fly.setDepth(30).setName('flight').setData('ticketIndex',t.index);const finalScale=target.width/45*fly.scaleX;
   this.phaseLog.push('adding');this.tween(fly,{x:target.x,y:target.y,scaleX:finalScale,scaleY:finalScale},260,()=>{
    fly.destroy();this.pendingSides.delete(t);
-   const finish=()=>{this.shift.settle(t);this.sync();if(this.current===t)this.say(t.dish.status==='ready'?this.t.ready:this.t.add)};
+   const finish=()=>{this.shift.settle(t);this.sync();if(this.current===t)this.prompt()};
    if(r.kind==='layer'){
     this.drawLayers(t,true);const index=this.placements(t).map(p=>p.id).lastIndexOf(id),contact=this.layers[t.slot][index].image,y=target.y;
-    this.tweens.killTweensOf(contact);contact.y=y-3;this.tween(contact,{y:y+1.5},55,()=>this.tween(contact,{y},55,finish));
-   }else this.tweens.addCounter({from:0,to:1,duration:reduced?1:90,onComplete:finish});
+    this.tweens.killTweensOf(contact);playSound('tap');contact.y=y-3;this.tween(contact,{y:y+1.5},55,()=>this.tween(contact,{y},55,finish));
+   }else{playSound('tap');this.tweens.addCounter({from:0,to:1,duration:reduced?1:90,onComplete:finish})}
   });
  }
  undo(){const t=this.current;if(!t||this.paused||t.busy||!t.dish.added.length)return;const id=t.dish.added.at(-1)!,before=this.placements(t).at(-1)!;if(!this.shift.undo(t))return;this.drawLayers(t,true);this.sync();const i=ids.indexOf(id),fly=this.sprite(this.ui,id,before.x,before.y,before.width);this.tween(fly,{x:40+i%5*80,y:i<5?this.h-99:this.h-35,scaleX:fly.scaleX*.35,scaleY:fly.scaleY*.35},220,()=>{fly.destroy();this.shift.settle(t);this.sync()})}
- put(){const t=this.current;if(!t||this.paused||!this.shift.put(t))return;this.phaseLog.push('transferring');const fly=this.add.image(200,this.h-525,'dish-'+t.dish.recipeId).setDisplaySize(200,200);this.ui.add(fly);this.drawLayers(t);this.sync();const index=t.order.products.findIndex(p=>p.recipeId===t.dish.recipeId);this.tween(fly,{x:this.trayIcons[index].x,y:this.h-303,displayWidth:68,displayHeight:68},340,()=>{fly.destroy();this.shift.settle(t);this.sync();if(this.current===t)this.say(this.t.incomplete)})}
+ put(){const t=this.current;if(!t||this.paused||!this.shift.put(t))return;this.phaseLog.push('transferring');playSound('swipe');const fly=this.add.image(200,this.h-525,'dish-'+t.dish.recipeId).setDisplaySize(200,200);this.ui.add(fly);this.drawLayers(t);this.sync();const index=t.order.products.findIndex(p=>p.recipeId===t.dish.recipeId);this.tween(fly,{x:this.trayIcons[index].x,y:this.h-303,displayWidth:68,displayHeight:68},340,()=>{fly.destroy();this.shift.settle(t);this.sync();if(this.current===t){if(this.def.params.hint==='steps')this.prompt();else this.say(this.t.incomplete)}})}
  serve(){
-  const t=this.current;if(!t||this.paused)return;if(!this.shift.serve(t)){this.say(this.t.incomplete,true);return}this.phaseLog.push('delivering');this.sync();
+  const t=this.current;if(!t||this.paused)return;if(!this.shift.serve(t)){this.say(this.t.incomplete,true);return}this.phaseLog.push('delivering');playSound('swipe');this.sync();
   const group=this.add.container(0,0);this.ui.add(group);const plate=this.add.graphics();group.add(plate);plate.setPosition(200,this.h-304);this.paint(plate,365,78,C.chipBg);
   t.order.products.forEach((p,i)=>{const im=this.add.image(85+i*115,this.h-303,'dish-'+p.recipeId).setDisplaySize(68,68);group.add(im)});
-  const scale=.4,x=102+t.slot*196-200*scale,y=128-(this.h-304)*scale;
-  this.tween(group,{x,y,scale,alpha:.3},480,()=>{group.destroy();t.phase='thanking';this.phaseLog.push('thanking');this.sync();if(this.current===t)this.say(this.t.thanks);const card=this.cards[t.slot];this.tween(card.face,{y:6},130,()=>this.tween(card.face,{y:2},130,()=>{t.phase='leaving';this.phaseLog.push('leaving');this.tween(card.box,{x:t.slot?440:-40,alpha:0},420,()=>{if(!this.shift.finish(t))return;this.layers[t.slot].forEach(l=>{l.id='';l.image.setVisible(false)});this.sync();const replacement=this.shift.tickets[t.slot];if(replacement)this.arrive(replacement);if(this.shift.completed===ORDERS.length)this.finish()})}))});
+  const scale=.4,x=this.cardX(t.slot)-200*scale,y=128-(this.h-304)*scale;
+  this.tween(group,{x,y,scale,alpha:.3},480,()=>{group.destroy();t.phase='thanking';this.phaseLog.push('thanking');playSound('ok');this.sync();if(this.current===t)this.say(this.t.thanks);const card=this.cards[t.slot];this.tween(card.face,{y:6},130,()=>this.tween(card.face,{y:2},130,()=>{t.phase='leaving';this.phaseLog.push('leaving');this.tween(card.box,{x:t.slot?440:-40,alpha:0},420,()=>{if(!this.shift.finish(t))return;this.layers[t.slot].forEach(l=>{l.id='';l.image.setVisible(false)});this.sync();const replacement=this.shift.tickets[t.slot];if(replacement)this.arrive(replacement);if(this.shift.done)this.finish()})}))});
  }
- finish(){if(this.ended)return;this.ended=true;runtime.bridge.gameOver(this.shift.completed,runtime.sessionId,Math.round(this.elapsed));this.overlayTitle.setText(this.t.done);this.overlayButton.text.setText(this.t.again);this.overlay.setVisible(true)}
- pause(value:boolean){if(!this.started||this.ended||this.paused===value)return;this.paused=value;if(value){this.tweens.pauseAll();this.overlayTitle.setText(this.t.pause);this.overlayButton.text.setText(this.t.resume);this.overlay.setVisible(true)}else{this.overlay.setVisible(false);this.tweens.resumeAll()}}
+ finish(){
+ if(this.ended)return;this.ended=true;runtime.bridge.gameOver(this.shift.completed,runtime.sessionId,Math.round(this.elapsed));
+ // Только локальная лестница: прототип не начисляет баллы и не пишет задания дня каталога.
+ this.stars=starsFor(this.def.goals,this.shift.mistakes);recordLevel(SLUG,this.level,this.stars,this.shift.completed);
+ playSound('win');for(let i=0;i<this.stars;i++)this.time.delayedCall(reduced?0:250+i*180,()=>playSound('star'));
+ this.showResult();
+ }
+ showResult(){
+ const last=this.level>=TOTAL;this.overlayTitle.setText(last?this.t.ladderDone:this.t.done);
+ this.introLabel.setText(this.t.level+' '+this.level+' / '+TOTAL+'\n'+'★'.repeat(this.stars)+'☆'.repeat(3-this.stars)+'\n'+this.t.mistakes+': '+this.shift.mistakes);
+ this.overlayButton.text.setText(last?this.t.again:this.t.nextLevel);this.againButton.box.setVisible(!last);this.againButton.text.setText(this.t.again);this.soundButton.box.setVisible(false);this.overlay.setVisible(true);
+ }
+ pause(value:boolean){if(!this.started||this.ended||this.paused===value)return;this.paused=value;if(value){this.tweens.pauseAll();this.time.paused=true;this.overlayTitle.setText(this.t.pause);this.introLabel.setText(this.t.level+' '+this.level+' / '+TOTAL);this.overlayButton.text.setText(this.t.resume);this.againButton.box.setVisible(false);this.soundButton.text.setText(this.soundLabel());this.soundButton.box.setVisible(true);this.overlay.setVisible(true)}else{this.overlay.setVisible(false);this.time.paused=false;this.tweens.resumeAll()}}
  update(_time:number,delta:number){if(this.started&&!this.ended&&!this.paused)this.elapsed+=delta}
 }
