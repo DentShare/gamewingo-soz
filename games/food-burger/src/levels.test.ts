@@ -1,5 +1,6 @@
 import {describe,it,expect} from 'vitest';
-import {LEVELS,TOTAL,shiftFor,levelDef} from './levels';
+import {LEVELS,TOTAL,PATIENCE_FROM,shiftFor,levelDef,patienceBudget} from './levels';
+import {starsFor} from '@gamewingo/game-progress';
 import {getRecipe} from '@gamewingo/food-truck/catalog';
 import {createOrder} from '@gamewingo/food-truck/core';
 import {Shift} from './shift';
@@ -59,5 +60,28 @@ describe('shift from a level',()=>{
   expect(s.nextStep(t)).toBe('put');s.put(t);s.settle(t);
   expect(s.nextStep(t)).toBe('fries_ready');s.add(t,'fries_ready');s.settle(t);
   expect(s.nextStep(t)).toBe('serve');
+ });
+});
+
+describe('kitchen timing and patience',()=>{
+ it('teaches without burning or patience on levels 1–3',()=>{
+  for(const n of [1,2,3]){const p=levelDef(n).params;expect(p.patience).toBe(false);expect(p.timing.grillBurn).toBe(Infinity);expect(p.timing.fryBurn).toBe(Infinity)}
+  expect(levelDef(PATIENCE_FROM).params.patience).toBe(true);
+ });
+ it('tightens burn windows and patience along the ladder',()=>{
+  const a=levelDef(4).params,b=levelDef(TOTAL).params;
+  expect(b.timing.grillBurn).toBeLessThan(a.timing.grillBurn);expect(b.patienceFactor).toBeLessThan(a.patienceFactor);
+  expect(b.timing.grillBurn).toBeGreaterThan(b.timing.grillCook/2);
+ });
+ it('gives every order enough patience for a careful beginner',()=>{
+  for(const d of LEVELS)for(const o of d.params.orders){
+   const budget=patienceBudget(o,d.params);
+   // Новичок: секунда на тап по каждому шагу + ожидание гриля; терпения должно хватать с запасом.
+   expect(budget).toBeGreaterThan((o.length+6)*1000+d.params.timing.grillCook);
+  }
+ });
+ it('scores stars by hearts: perfect shift is gold, calm levels forgive one slip',()=>{
+  for(const d of LEVELS){const max=3*d.params.orders.length;expect(starsFor(d.goals,max)).toBe(3);expect(d.goals.higherIsBetter).toBe(true)}
+  expect(starsFor(levelDef(1).goals,3*levelDef(1).params.orders.length-1)).toBe(2);
  });
 });

@@ -8,3 +8,8 @@ export const ladderStrings={
  ru:{level:'Уровень',nextLevel:'Следующий уровень',mistakes:'Ошибок',ladderDone:'Все уровни пройдены!',soundOn:'Звук: включён',soundOff:'Звук: выключен',now:'Теперь:'},
  uz:{level:'Daraja',nextLevel:'Keyingi daraja',mistakes:'Xatolar',ladderDone:'Barcha darajalar oʻtildi!',soundOn:'Ovoz: yoqilgan',soundOff:'Ovoz: oʻchirilgan',now:'Endi:'},
 };
+/** Оборудование кухни, терпение клиентов и итог смены по сердечкам. */
+export const kitchenStrings={
+ ru:{grill:'Гриль',fryer:'Фритюр',colaMachine:'Кола',toGrill:'котлету на гриль',fromGrill:'котлету с гриля',startFryer:'запусти фритюр',takeFries:'картошку из фритюра',startCola:'налей колу',takeCola:'колу',cooking:'Жарится… подожди',pouring:'Наливается… подожди',burnt:'Подгорело! Нажми, чтобы выбросить',grillFull:'На гриле нет места',lost:'Клиент ушёл, не дождавшись',hurry:'Клиент торопится!',hearts:'Сердечки',burntCount:'Сгорело',lostCount:'Ушли',introGrill:'Котлеты жарятся на гриле, картошка — во фритюре.\nЗабирай вовремя, пока не подгорело.',introPatience:'Клиенты ждут недолго — следи за их настроением!'},
+ uz:{grill:'Gril',fryer:'Fritur',colaMachine:'Kola',toGrill:'kotletni grilga',fromGrill:'kotletni grildan',startFryer:'friturni yoqing',takeFries:'kartoshkani friturdan',startCola:'kola quying',takeCola:'kolani',cooking:'Qovurilmoqda… kuting',pouring:'Quyilmoqda… kuting',burnt:'Kuyib qoldi! Tashlash uchun bosing',grillFull:'Grilda joy yoʻq',lost:'Mijoz kutmasdan ketdi',hurry:'Mijoz shoshilmoqda!',hearts:'Yuraklar',burntCount:'Kuydi',lostCount:'Ketdi',introGrill:'Kotletlar grilda, kartoshka friturda pishadi.\nKuyib qolmasdan oʻz vaqtida oling.',introPatience:'Mijozlar uzoq kutmaydi — kayfiyatini kuzating!'},
+};

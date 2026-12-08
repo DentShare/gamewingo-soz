@@ -1,5 +1,6 @@
-import {buildLadder,type LevelDef} from '@gamewingo/game-progress';
-import {RECIPES} from '@gamewingo/food-truck/catalog';
+import {buildLadder,ramp,type LevelDef,type StarGoals} from '@gamewingo/game-progress';
+import {RECIPES,getRecipe} from '@gamewingo/food-truck/catalog';
+import type {KitchenTiming} from './appliances';
 
 /**
  * Лестница бургерной по проектной таблице docs/FOOD-TRUCK-GAMEPLAY-V2.md:
@@ -14,6 +15,12 @@ export interface LevelParams{
  active:1|2;
  /** steps — подсвечен только следующий шаг; needed — все нужные станции; none — по образцу. */
  hint:Hint;
+ /** Тайминги гриля, фритюра и автомата; на обучающих уровнях ничего не пригорает. */
+ timing:KitchenTiming;
+ /** Есть ли у клиентов терпение (с 4-го уровня). */
+ patience:boolean;
+ /** Множитель бюджета терпения: щедрый вначале, к концу лестницы — плотнее, но не до нуля. */
+ patienceFactor:number;
 }
 export const SLUG='food-burger';
 export const TOTAL=20;
@@ -52,6 +59,34 @@ export function shiftFor(n:number):string[][]{
  return orders;
 }
 
-/** Звёзды — за аккуратность, не за скорость: спокойный режим без таймера. */
-export const LEVELS:LevelDef<LevelParams>[]=buildLadder(TOTAL,n=>({orders:shiftFor(n),active:activeFor(n),hint:hintFor(n)}),()=>({gold:0,silver:2}));
+export const PATIENCE_FROM=4;
+export function timingFor(n:number):KitchenTiming{
+ const teach=n<PATIENCE_FROM;
+ return{grillCook:3000,grillBurn:teach?Infinity:ramp(n-PATIENCE_FROM+1,TOTAL-PATIENCE_FROM+1,7000,3500),
+  fryCook:3500,fryBurn:teach?Infinity:ramp(n-PATIENCE_FROM+1,TOTAL-PATIENCE_FROM+1,9000,5000),pour:1800};
+}
+const patienceFactorFor=(n:number)=>n<PATIENCE_FROM?1:ramp(n-PATIENCE_FROM+1,TOTAL-PATIENCE_FROM+1,130,95)/100;
+/**
+ * Бюджет терпения по трудоёмкости заказа (FOOD-TRUCK-GAMEPLAY-V2, «Прогрессия»):
+ * база + число действий × время новичка + самое долгое ожидание оборудования.
+ * Готовка гарнира идёт параллельно бургеру, поэтому берётся максимум, а не сумма.
+ */
+export function patienceBudget(products:readonly string[],p:Pick<LevelParams,'timing'|'active'|'patienceFactor'>){
+ const burger=getRecipe(products[0]),sides=products.length-1;
+ const actions=burger.layers.length+sides+2;
+ const wait=Math.max(p.timing.grillCook,products.includes('burger_fries')?p.timing.fryCook:0,products.includes('burger_cola')?p.timing.pour:0);
+ return Math.round((12000+actions*1800+wait)*(p.active===2?1.35:1)*p.patienceFactor);
+}
+/**
+ * Звёзды по очкам смены: сердечки довольных клиентов (до 3 на заказ) минус ошибки
+ * сборки и сожжённое. Без терпения сердечки всегда полные — звёзды за аккуратность.
+ */
+export function goalsFor(p:Pick<LevelParams,'orders'|'patience'>):StarGoals{
+ const max=3*p.orders.length;
+ return p.patience?{gold:Math.ceil(max*.85),silver:Math.ceil(max*.6),higherIsBetter:true}:{gold:max,silver:max-2,higherIsBetter:true};
+}
+export const LEVELS:LevelDef<LevelParams>[]=buildLadder(TOTAL,n=>{
+ const active=activeFor(n);
+ return{orders:shiftFor(n),active,hint:hintFor(n),timing:timingFor(n),patience:n>=PATIENCE_FROM,patienceFactor:patienceFactorFor(n)};
+},(_n,p)=>goalsFor(p));
 export const levelDef=(n:number)=>LEVELS[Math.min(Math.max(n,1),TOTAL)-1];

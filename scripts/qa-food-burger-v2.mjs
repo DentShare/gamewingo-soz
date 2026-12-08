@@ -12,6 +12,7 @@ try{
  await page.goto('http://127.0.0.1:'+port+'/?lang=ru');await page.waitForFunction(()=>window.__foodBurger?.scene.getScene('Kitchen')?.ui);
  async function tap(x,y){const {h}=await state(),b=await page.locator('canvas').boundingBox();await page.touchscreen.tap(b.x+x*b.width/400,b.y+y*b.height/h)}
  const state=()=>page.evaluate(()=>{const s=window.__foodBurger.scene.getScene('Kitchen');return{h:s.h,selected:s.shift?.selected,completed:s.shift?.completed,ended:s.ended,paused:s.paused,tickets:s.shift?.tickets.map(t=>t?{index:t.index,slot:t.slot,phase:t.phase,busy:t.busy,recipe:t.dish.recipeId,added:[...t.dish.added],status:t.dish.status,tray:[...t.tray.items],products:t.order.products.map(p=>p.recipeId)}:null)}});
+ const grill=()=>page.evaluate(()=>window.__foodBurger.scene.getScene('Kitchen').kit.grill.readySlot());
  const settle=slot=>page.waitForFunction(slot=>{const t=window.__foodBurger.scene.getScene('Kitchen').shift.tickets[slot];return !t||!t.busy},slot);
  await twoGuests(page);await tap(200,460);await settle(0);await settle(1);await page.evaluate(()=>{window.__persistentUI=window.__foodBurger.scene.getScene('Kitchen').ui});
  let s=await state();await tap(120,s.h-99);if((await state()).tickets[0].added.length)throw Error('Filling before base');
@@ -24,20 +25,26 @@ try{
  const recipes={burger_classic:['bun_bottom','tomato_sauce','beef_patty','lettuce','tomato','bun_top'],burger_cheese:['bun_bottom','tomato_sauce','beef_patty','cheese_slice','lettuce','tomato','bun_top'],burger_double:['bun_bottom','mayo','beef_patty','cheese_slice','beef_patty','cheese_slice','lettuce','bun_top'],burger_vegetable:['bun_bottom','mayo','lettuce','tomato','cucumber','bun_top']};
  const completed=[];
  while(!(await state()).ended){
-  s=await state();const ticket=s.tickets.filter(Boolean).sort((a,b)=>b.index-a.index)[0];await settle(ticket.slot);await tap(102+ticket.slot*196,128);s=await state();const current=s.tickets[ticket.slot],have=[...current.added];
-  for(const id of recipes[current.recipe]){const index=have.indexOf(id);if(index>=0){have.splice(index,1);continue}const i=ids.indexOf(id);await tap(40+i%5*80,i<5?s.h-99:s.h-35);await settle(ticket.slot)}
+  s=await state();const urgent=await page.evaluate(()=>{const k=window.__foodBurger.scene.getScene('Kitchen');return k.shift.tickets.map(t=>t&&!t.lost&&!t.order.delivered?t.patience/t.patienceMax:9)});const ticket=s.tickets.filter(Boolean).sort((a,b)=>urgent[a.slot]-urgent[b.slot])[0];await settle(ticket.slot);await tap(102+ticket.slot*196,128);s=await state();const current=s.tickets[ticket.slot],have=[...current.added];
+  for(const id of recipes[current.recipe]){const index=have.indexOf(id);if(index>=0){have.splice(index,1);continue}const i=ids.indexOf(id);
+   if(id==='beef_patty'){if(await grill()<0)await tap(40+i%5*80,s.h-99);await page.waitForFunction(()=>window.__foodBurger.scene.getScene('Kitchen').kit.grill.readySlot()>=0,null,{timeout:15000});await tap((await grill())?236:164,s.h-163)}
+   else await tap(40+i%5*80,i<5?s.h-99:s.h-35);
+   await settle(ticket.slot)}
   if((await state()).tickets[ticket.slot].status!=='ready')throw Error('Recipe not ready');
   await page.screenshot({path:out+'/burger-v2-ready.png'});
   await tap(200,s.h-520);await settle(ticket.slot);
   if((await state()).tickets[ticket.slot].status!=='served')throw Error('Dish tap failed');
-  for(const product of current.products.slice(1)){await tap(product==='burger_fries'?102:298,s.h-163);await settle(ticket.slot)}
+  // Гарнир готовится на оборудовании: запустить, дождаться и забрать на поднос.
+  for(const product of current.products.slice(1)){const key=product==='burger_fries'?'fryer':'cola',x=key==='fryer'?62:338;
+   await tap(x,s.h-163);await page.waitForFunction(key=>window.__foodBurger.scene.getScene('Kitchen').kit[key].slots[0].state==='ready',key,{timeout:15000});
+   await tap(x,s.h-163);await settle(ticket.slot)}
   await tap(200,s.h-304);await page.waitForFunction(index=>{const s=window.__foodBurger.scene.getScene('Kitchen');return !s.shift.tickets.some(t=>t?.index===index)},current.index);completed.push(current.index);
  }
- if(completed.length!==6||new Set(completed).size!==6)throw Error('Completion mismatch');
+ const lost=await page.evaluate(()=>window.__foodBurger.scene.getScene('Kitchen').shift.lost);if(lost||completed.length!==6||new Set(completed).size!==6)throw Error('Completion mismatch '+JSON.stringify({completed,lost:await page.evaluate(()=>window.__foodBurger.scene.getScene('Kitchen').shift.lost),elapsed:await page.evaluate(()=>window.__foodBurger.scene.getScene('Kitchen').elapsed)}));
  if(!(await page.evaluate(()=>window.__persistentUI===window.__foodBurger.scene.getScene('Kitchen').ui)))throw Error('Recreated UI');
  if(errors.length)throw Error(errors.join('\n'));await page.screenshot({path:out+'/burger-v2-result.png'});
  await page.setViewportSize({width:320,height:740});await page.goto('http://127.0.0.1:'+port+'/?lang=uz');await page.waitForFunction(()=>window.__foodBurger?.scene.getScene('Kitchen')?.ui);await twoGuests(page);await tap(200,460);await settle(0);await settle(1);
  const b=await page.locator('canvas').boundingBox();if(b.x<-.5||b.x+b.width>320.5||b.height>740.5)throw Error('Viewport overflow');
  if(60*b.width/400<47.9)throw Error('Small touch targets');await page.screenshot({path:out+'/burger-v2-320-uz.png'});
- writeFileSync(out+'/burger-v2-qa.json',JSON.stringify({passed:true,completedOrder:completed,errors,checks:['two independent orders','switch while other draft animates','pause mid-flight','base-first','full six-customer shift out of order','direct dish/tray taps','persistent scene identity','320px targets >=48 CSS px','RU/UZ']},null,2));console.log('PASS: persistent Phaser scene, two orders, full shift, pause, 320px.');
+ writeFileSync(out+'/burger-v2-qa.json',JSON.stringify({passed:true,completedOrder:completed,errors,checks:['two independent orders','grill/fryer/cola cooking','switch while other draft animates','pause mid-flight','base-first','full six-customer shift, most impatient first, nobody leaves','direct dish/tray taps','persistent scene identity','320px targets >=48 CSS px','RU/UZ']},null,2));console.log('PASS: persistent Phaser scene, two orders, full shift, pause, 320px.');
 }finally{await qa.close();await stopQaGame(server)}
