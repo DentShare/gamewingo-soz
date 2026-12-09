@@ -1,0 +1,131 @@
+{
+ "status": "all_done",
+ "model": "kling-image-v4_0",
+ "tool": "image_to_image",
+ "sharedArguments": {
+  "img_resolution": "2k",
+  "imageCount": "1",
+  "story_mode": "false"
+ },
+ "billing": "Three sequential submissions, each only after explicit approval. Earlier 2K tasks cost 4 credits each (≈12 total), not a live guarantee. Check balance before each. No automatic retries. Task 3 depends on the approved result of task 2.",
+ "integration": "Cutout to 384×384 webp like characters-v2 (headTop 16, same scale per character). After approval the scene will switch faces by mood: impatient/angry textures replace the current tint + bubble fallback; chef_oops on burnt, chef_sad on a lost customer. New customers rotate per ticket index.",
+ "tasks": [
+  {
+   "id": "burger_emotions_moods",
+   "aspect_ratio": "3:2",
+   "references": [
+    {
+     "slot": "image_1",
+     "path": "output/food-truck-2026-11-30/burger_character_portraits-original.png",
+     "role": "exact identity, outfit, head size and camera of chef, woman and man customers; nothing else"
+    }
+   ],
+   "assetOrder": [
+    "chef_oops",
+    "anna_impatient",
+    "max_impatient",
+    "chef_sad",
+    "anna_angry",
+    "max_angry"
+   ],
+   "prompt": "Create a production CHARACTER PORTRAIT sheet of the SAME three characters as in 图片1, NOT a game scene. Exactly SIX separate bust portraits in THREE columns and TWO rows on a pure uniform white background, no divider lines or lettering, generous white margins, portraits never touching. Each portrait: full head, all hair or cap, neck and shoulders, ending below upper chest. Column 1: the moustached CHEF in orange cap, cream shirt and orange apron straps. Column 2: the brown-haired WOMAN customer in teal. Column 3: the older bearded MAN customer in blue jacket with short greying hair and NO cap. Row 1 — chef: a startled 'oops' look, eyebrows up, small round mouth, as if food just burned; woman and man: IMPATIENT waiting, slight frown, lips pressed, eyes glancing sideways, a small bead of sweat on the temple. Row 2 — chef: mildly disappointed sigh, eyebrows tilted, small downturned mouth; woman and man: UPSET and annoyed customer about to leave, clear frown, lowered brows, pouting mouth, slightly flushed cheeks, eyes toward viewer. Keep EACH character's head size, face geometry, camera, shoulders and costume IDENTICAL to the matching portrait in 图片1 so the new expressions can be swapped in without any jump. Front-facing with a very slight natural three-quarter turn. High-quality friendly rounded 3D mobile game style, readable faces at 48px, soft warm light, clean silhouettes. Emotions must stay friendly and family-safe: no tears, no shouting, no aggressive gestures, no caricature. NO background scenery, food, text, emoji, speech or order bubbles, UI, whole bodies, hands, props or duplicate faces. Pure uniform white background for later alpha extraction, do not paint a checkerboard.",
+   "result": {
+    "approvedDate": "2026-12-09",
+    "generationId": "AR94t2pXwHOU0JPdRdehimwCXTnvgrCRykhbd30OtimAeyhi5RnbdmJ2F12U02Y05kB0g05s",
+    "creditsConsumed": 2.0,
+    "original": "output/food-truck-2026-12-10/burger_emotions_moods-original.png",
+    "cutouts": "output/food-truck-2026-12-10/characters-moods/",
+    "runtime": "packages/food-truck/assets/burger/{chef_oops,chef_sad,anna_impatient,anna_angry,max_impatient,max_angry}.webp"
+   }
+  },
+  {
+   "id": "burger_new_customers_calm",
+   "aspect_ratio": "1:1",
+   "references": [
+    {
+     "slot": "image_1",
+     "path": "output/food-truck-2026-11-30/burger_character_portraits-original.png",
+     "role": "exact identity, outfit, head size and camera of chef, woman and man customers; nothing else"
+    }
+   ],
+   "assetOrder": [
+    "kid_wait",
+    "granny_wait",
+    "courier_wait",
+    "kid_attentive",
+    "granny_attentive",
+    "courier_attentive",
+    "kid_happy",
+    "granny_happy",
+    "courier_happy"
+   ],
+   "prompt": "Create a production CHARACTER PORTRAIT sheet introducing THREE NEW customers drawn in EXACTLY the same 3D style, camera, lighting, bust framing and head size as the portraits in 图片1, NOT a game scene. Exactly NINE separate bust portraits in THREE columns and THREE rows on a pure uniform white background, no divider lines or lettering, generous margins. Column 1 in ALL rows: a cheerful SCHOOLBOY about 10 years old, short dark hair, yellow hoodie, small backpack straps on shoulders. Column 2 in ALL rows: a kind GRANDMOTHER about 65, grey hair in a neat bun, round glasses, lilac cardigan over a white blouse, small floral headscarf tied at the back is acceptable. Column 3 in ALL rows: a young DELIVERY COURIER about 25, short hair, plain green zip jacket, plain green cap worn forward, NO logos or text. Row 1: calm welcoming neutral expressions, closed relaxed mouths. Row 2: attentive interested expressions, slightly raised brows, mild pleasant smile. Row 3: joyful grateful smiles after a successful order, no extreme open mouths. Keep EACH character's head size, face geometry, camera, shoulders and costume consistent between rows so the new expressions can be swapped in without any jump. Front-facing with a very slight natural three-quarter turn. High-quality friendly rounded 3D mobile game style, readable faces at 48px, soft warm light, clean silhouettes. Emotions must stay friendly and family-safe: no tears, no shouting, no aggressive gestures, no caricature. NO background scenery, food, text, emoji, speech or order bubbles, UI, whole bodies, hands, props or duplicate faces. Pure uniform white background for later alpha extraction, do not paint a checkerboard.",
+   "result": {
+    "approvedDate": "2026-12-09",
+    "generationId": "Aag1JgIXynHGtol3V7TZNsEstQ1ADMY1LK9N6CgjyrllfYNyOPhSW2HmAKKoUPfEb9uDAc7j",
+    "creditsConsumed": 2.0,
+    "original": "output/food-truck-2026-12-10/burger_new_customers_calm-original.png",
+    "review": "Original: grandmother headscarf/glasses and courier cap inconsistent between rows. Fixed by an approved edit task.",
+    "fix": {
+     "approvedDate": "2026-12-09",
+     "generationId": "AfcFKISskhVaQzrZCi1CWQalzfbxonyj9O_1UCWocf4wNecIWQnuPVy5eCQSUX6pKGA-huAo",
+     "creditsConsumed": 2.0,
+     "input": "previous result URL",
+     "output": "output/food-truck-2026-12-10/burger_new_customers_calm-fixed.png",
+     "cutouts": "output/food-truck-2026-12-10/characters-new/"
+    }
+   }
+  },
+  {
+   "id": "burger_new_customers_moods",
+   "aspect_ratio": "3:2",
+   "references": [
+    {
+     "slot": "image_1",
+     "path": "output/food-truck-2026-11-30/burger_character_portraits-original.png",
+     "role": "exact identity, outfit, head size and camera of chef, woman and man customers; nothing else"
+    },
+    {
+     "slot": "image_2",
+     "path": "output/food-truck-2026-12-10/burger_new_customers_calm-fixed.png",
+     "role": "exact identity of the three new customers from the approved calm sheet"
+    }
+   ],
+   "assetOrder": [
+    "kid_impatient",
+    "granny_impatient",
+    "courier_impatient",
+    "kid_angry",
+    "granny_angry",
+    "courier_angry"
+   ],
+   "prompt": "Create a production CHARACTER PORTRAIT sheet of the SAME three customers as in 图片2 (schoolboy in yellow hoodie, grandmother with glasses and lilac cardigan, courier in green jacket and cap), in the 3D style of 图片1, NOT a game scene. Exactly SIX separate bust portraits in THREE columns and TWO rows on a pure uniform white background, no lettering, generous margins. Row 1: IMPATIENT waiting — slight frown, lips pressed, eyes glancing sideways, small bead of sweat on the temple (the courier looks hurried, the grandmother politely tired). Row 2: UPSET customer about to leave — clear frown, lowered brows, pouting mouth, slightly flushed cheeks, eyes toward viewer; the schoolboy sulks, never cries. Keep EACH character's head size, face geometry, camera, shoulders and costume IDENTICAL to the matching portrait in 图片2 so the new expressions can be swapped in without any jump. Front-facing with a very slight natural three-quarter turn. High-quality friendly rounded 3D mobile game style, readable faces at 48px, soft warm light, clean silhouettes. Emotions must stay friendly and family-safe: no tears, no shouting, no aggressive gestures, no caricature. NO background scenery, food, text, emoji, speech or order bubbles, UI, whole bodies, hands, props or duplicate faces. Pure uniform white background for later alpha extraction, do not paint a checkerboard.",
+   "result": {
+    "approvedDate": "2026-12-09",
+    "generationId": "AfBRPslES3HvoFexbT2_f2W_KcBttktoMmnnLAeeMCjsZRPSaIzviSpvGpN6wNBjK0zDR5Db",
+    "creditsConsumed": 2.0,
+    "promptNote": "added \"floral headscarf\" to the grandmother description to match the fixed sheet 2",
+    "original": "output/food-truck-2026-12-10/burger_new_customers_moods-original.png",
+    "used": [
+     "kid_impatient",
+     "granny_impatient",
+     "courier_impatient",
+     "kid_angry",
+     "granny_angry (fix)",
+     "courier_angry (fix)"
+    ],
+    "notUsed": {},
+    "fix": {
+     "approvedDate": "2026-12-09",
+     "generationId": "ASOEr6PNyFMfRN3HdZdLaFenI3svaG7MXYxEPY2NIX7IuhsvgBBWYCGv4AQnaNGYdph859uc",
+     "creditsConsumed": 2.0,
+     "output": "output/food-truck-2026-12-10/burger_new_customers_moods-fixed.png",
+     "used": [
+      "granny_angry",
+      "courier_angry"
+     ]
+    }
+   }
+  }
+ ]
+}

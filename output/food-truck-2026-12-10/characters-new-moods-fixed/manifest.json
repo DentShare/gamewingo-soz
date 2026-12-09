@@ -1,0 +1,22 @@
+{
+  "status": "prepared_for_layout_review",
+  "source": "output/food-truck-2026-12-10/burger_new_customers_moods-fixed.png",
+  "characters": [
+    {
+      "id": "granny_angry",
+      "width": 384,
+      "height": 384,
+      "scale": 0.46774193548387094,
+      "headTop": 16,
+      "webpBytes": 24388
+    },
+    {
+      "id": "courier_angry",
+      "width": 384,
+      "height": 384,
+      "scale": 0.4633821571238349,
+      "headTop": 16,
+      "webpBytes": 18244
+    }
+  ]
+}

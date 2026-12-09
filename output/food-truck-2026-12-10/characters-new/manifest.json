@@ -1,0 +1,78 @@
+{
+  "status": "prepared_for_layout_review",
+  "source": "output/food-truck-2026-12-10/burger_new_customers_calm-fixed.png",
+  "characters": [
+    {
+      "id": "kid_wait",
+      "width": 384,
+      "height": 384,
+      "scale": 0.5515055467511886,
+      "headTop": 16,
+      "webpBytes": 20172
+    },
+    {
+      "id": "granny_wait",
+      "width": 384,
+      "height": 384,
+      "scale": 0.5515055467511886,
+      "headTop": 16,
+      "webpBytes": 28106
+    },
+    {
+      "id": "courier_wait",
+      "width": 384,
+      "height": 384,
+      "scale": 0.5429017160686428,
+      "headTop": 16,
+      "webpBytes": 18778
+    },
+    {
+      "id": "kid_attentive",
+      "width": 384,
+      "height": 384,
+      "scale": 0.5515055467511886,
+      "headTop": 16,
+      "webpBytes": 21206
+    },
+    {
+      "id": "granny_attentive",
+      "width": 384,
+      "height": 384,
+      "scale": 0.5515055467511886,
+      "headTop": 16,
+      "webpBytes": 27180
+    },
+    {
+      "id": "courier_attentive",
+      "width": 384,
+      "height": 384,
+      "scale": 0.5429017160686428,
+      "headTop": 16,
+      "webpBytes": 18244
+    },
+    {
+      "id": "kid_happy",
+      "width": 384,
+      "height": 384,
+      "scale": 0.5515055467511886,
+      "headTop": 16,
+      "webpBytes": 20588
+    },
+    {
+      "id": "granny_happy",
+      "width": 384,
+      "height": 384,
+      "scale": 0.5515055467511886,
+      "headTop": 16,
+      "webpBytes": 26764
+    },
+    {
+      "id": "courier_happy",
+      "width": 384,
+      "height": 384,
+      "scale": 0.5429017160686428,
+      "headTop": 16,
+      "webpBytes": 17130
+    }
+  ]
+}
