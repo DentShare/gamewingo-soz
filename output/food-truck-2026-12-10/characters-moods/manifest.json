@@ -6,49 +6,49 @@
       "id": "chef_oops",
       "width": 384,
       "height": 384,
-      "scale": 0.4627659574468085,
+      "scale": 0.464,
       "headTop": 16,
-      "webpBytes": 20734
+      "webpBytes": 19820
     },
     {
       "id": "anna_impatient",
       "width": 384,
       "height": 384,
-      "scale": 0.46648793565683644,
+      "scale": 0.46774193548387094,
       "headTop": 16,
-      "webpBytes": 19666
+      "webpBytes": 19694
     },
     {
       "id": "max_impatient",
       "width": 384,
       "height": 384,
-      "scale": 0.4609271523178808,
+      "scale": 0.4627659574468085,
       "headTop": 16,
-      "webpBytes": 23260
+      "webpBytes": 23142
     },
     {
       "id": "chef_sad",
       "width": 384,
       "height": 384,
-      "scale": 0.4627659574468085,
+      "scale": 0.464,
       "headTop": 16,
-      "webpBytes": 19836
+      "webpBytes": 19420
     },
     {
       "id": "anna_angry",
       "width": 384,
       "height": 384,
-      "scale": 0.46648793565683644,
+      "scale": 0.46774193548387094,
       "headTop": 16,
-      "webpBytes": 19286
+      "webpBytes": 19402
     },
     {
       "id": "max_angry",
       "width": 384,
       "height": 384,
-      "scale": 0.4609271523178808,
+      "scale": 0.4627659574468085,
       "headTop": 16,
-      "webpBytes": 21750
+      "webpBytes": 21924
     }
   ]
 }

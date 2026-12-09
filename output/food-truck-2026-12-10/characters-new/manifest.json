@@ -6,73 +6,73 @@
       "id": "kid_wait",
       "width": 384,
       "height": 384,
-      "scale": 0.5178571428571429,
+      "scale": 0.5515055467511886,
       "headTop": 16,
-      "webpBytes": 20246
+      "webpBytes": 20172
     },
     {
       "id": "granny_wait",
       "width": 384,
       "height": 384,
-      "scale": 0.5209580838323353,
+      "scale": 0.5515055467511886,
       "headTop": 16,
-      "webpBytes": 26280
+      "webpBytes": 28106
     },
     {
       "id": "courier_wait",
       "width": 384,
       "height": 384,
-      "scale": 0.5209580838323353,
+      "scale": 0.5429017160686428,
       "headTop": 16,
-      "webpBytes": 18786
+      "webpBytes": 18778
     },
     {
       "id": "kid_attentive",
       "width": 384,
       "height": 384,
-      "scale": 0.5178571428571429,
+      "scale": 0.5515055467511886,
       "headTop": 16,
-      "webpBytes": 23454
+      "webpBytes": 21206
     },
     {
       "id": "granny_attentive",
       "width": 384,
       "height": 384,
-      "scale": 0.5209580838323353,
+      "scale": 0.5515055467511886,
       "headTop": 16,
-      "webpBytes": 26942
+      "webpBytes": 27180
     },
     {
       "id": "courier_attentive",
       "width": 384,
       "height": 384,
-      "scale": 0.5209580838323353,
+      "scale": 0.5429017160686428,
       "headTop": 16,
-      "webpBytes": 19282
+      "webpBytes": 18244
     },
     {
       "id": "kid_happy",
       "width": 384,
       "height": 384,
-      "scale": 0.5178571428571429,
+      "scale": 0.5515055467511886,
       "headTop": 16,
-      "webpBytes": 20066
+      "webpBytes": 20588
     },
     {
       "id": "granny_happy",
       "width": 384,
       "height": 384,
-      "scale": 0.5209580838323353,
+      "scale": 0.5515055467511886,
       "headTop": 16,
-      "webpBytes": 24726
+      "webpBytes": 26764
     },
     {
       "id": "courier_happy",
       "width": 384,
       "height": 384,
-      "scale": 0.5209580838323353,
+      "scale": 0.5429017160686428,
       "headTop": 16,
-      "webpBytes": 17790
+      "webpBytes": 17130
     }
   ]
 }

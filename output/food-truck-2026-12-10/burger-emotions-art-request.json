@@ -1,5 +1,5 @@
 {
- "status": "tasks1_2_done_task3_awaiting_approval",
+ "status": "tasks1_3_done_two_portraits_pending_decision",
  "model": "kling-image-v4_0",
  "tool": "image_to_image",
  "sharedArguments": {
@@ -99,7 +99,24 @@
     "granny_angry",
     "courier_angry"
    ],
-   "prompt": "Create a production CHARACTER PORTRAIT sheet of the SAME three customers as in 图片2 (schoolboy in yellow hoodie, grandmother with glasses and lilac cardigan, courier in green jacket and cap), in the 3D style of 图片1, NOT a game scene. Exactly SIX separate bust portraits in THREE columns and TWO rows on a pure uniform white background, no lettering, generous margins. Row 1: IMPATIENT waiting — slight frown, lips pressed, eyes glancing sideways, small bead of sweat on the temple (the courier looks hurried, the grandmother politely tired). Row 2: UPSET customer about to leave — clear frown, lowered brows, pouting mouth, slightly flushed cheeks, eyes toward viewer; the schoolboy sulks, never cries. Keep EACH character's head size, face geometry, camera, shoulders and costume IDENTICAL to the matching portrait in 图片2 so the new expressions can be swapped in without any jump. Front-facing with a very slight natural three-quarter turn. High-quality friendly rounded 3D mobile game style, readable faces at 48px, soft warm light, clean silhouettes. Emotions must stay friendly and family-safe: no tears, no shouting, no aggressive gestures, no caricature. NO background scenery, food, text, emoji, speech or order bubbles, UI, whole bodies, hands, props or duplicate faces. Pure uniform white background for later alpha extraction, do not paint a checkerboard."
+   "prompt": "Create a production CHARACTER PORTRAIT sheet of the SAME three customers as in 图片2 (schoolboy in yellow hoodie, grandmother with glasses and lilac cardigan, courier in green jacket and cap), in the 3D style of 图片1, NOT a game scene. Exactly SIX separate bust portraits in THREE columns and TWO rows on a pure uniform white background, no lettering, generous margins. Row 1: IMPATIENT waiting — slight frown, lips pressed, eyes glancing sideways, small bead of sweat on the temple (the courier looks hurried, the grandmother politely tired). Row 2: UPSET customer about to leave — clear frown, lowered brows, pouting mouth, slightly flushed cheeks, eyes toward viewer; the schoolboy sulks, never cries. Keep EACH character's head size, face geometry, camera, shoulders and costume IDENTICAL to the matching portrait in 图片2 so the new expressions can be swapped in without any jump. Front-facing with a very slight natural three-quarter turn. High-quality friendly rounded 3D mobile game style, readable faces at 48px, soft warm light, clean silhouettes. Emotions must stay friendly and family-safe: no tears, no shouting, no aggressive gestures, no caricature. NO background scenery, food, text, emoji, speech or order bubbles, UI, whole bodies, hands, props or duplicate faces. Pure uniform white background for later alpha extraction, do not paint a checkerboard.",
+   "result": {
+    "approvedDate": "2026-12-09",
+    "generationId": "AfBRPslES3HvoFexbT2_f2W_KcBttktoMmnnLAeeMCjsZRPSaIzviSpvGpN6wNBjK0zDR5Db",
+    "creditsConsumed": 2.0,
+    "promptNote": "added \"floral headscarf\" to the grandmother description to match the fixed sheet 2",
+    "original": "output/food-truck-2026-12-10/burger_new_customers_moods-original.png",
+    "used": [
+     "kid_impatient",
+     "granny_impatient",
+     "courier_impatient",
+     "kid_angry"
+    ],
+    "notUsed": {
+     "granny_angry": "glasses missing",
+     "courier_angry": "drop on the cheek reads as a tear"
+    }
+   }
   }
  ]
 }

@@ -1,0 +1,38 @@
+{
+  "status": "prepared_for_layout_review",
+  "source": "output/food-truck-2026-12-10/burger_new_customers_moods-original.png",
+  "characters": [
+    {
+      "id": "kid_impatient",
+      "width": 384,
+      "height": 384,
+      "scale": 0.4671140939597315,
+      "headTop": 16,
+      "webpBytes": 21224
+    },
+    {
+      "id": "granny_impatient",
+      "width": 384,
+      "height": 384,
+      "scale": 0.46648793565683644,
+      "headTop": 16,
+      "webpBytes": 25346
+    },
+    {
+      "id": "courier_impatient",
+      "width": 384,
+      "height": 384,
+      "scale": 0.4603174603174603,
+      "headTop": 16,
+      "webpBytes": 19098
+    },
+    {
+      "id": "kid_angry",
+      "width": 384,
+      "height": 384,
+      "scale": 0.4671140939597315,
+      "headTop": 16,
+      "webpBytes": 21082
+    }
+  ]
+}
