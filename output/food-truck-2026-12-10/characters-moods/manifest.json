@@ -1,0 +1,54 @@
+{
+  "status": "prepared_for_layout_review",
+  "source": "output/food-truck-2026-12-10/burger_emotions_moods-original.png",
+  "characters": [
+    {
+      "id": "chef_oops",
+      "width": 384,
+      "height": 384,
+      "scale": 0.4627659574468085,
+      "headTop": 16,
+      "webpBytes": 20734
+    },
+    {
+      "id": "anna_impatient",
+      "width": 384,
+      "height": 384,
+      "scale": 0.46648793565683644,
+      "headTop": 16,
+      "webpBytes": 19666
+    },
+    {
+      "id": "max_impatient",
+      "width": 384,
+      "height": 384,
+      "scale": 0.4609271523178808,
+      "headTop": 16,
+      "webpBytes": 23260
+    },
+    {
+      "id": "chef_sad",
+      "width": 384,
+      "height": 384,
+      "scale": 0.4627659574468085,
+      "headTop": 16,
+      "webpBytes": 19836
+    },
+    {
+      "id": "anna_angry",
+      "width": 384,
+      "height": 384,
+      "scale": 0.46648793565683644,
+      "headTop": 16,
+      "webpBytes": 19286
+    },
+    {
+      "id": "max_angry",
+      "width": 384,
+      "height": 384,
+      "scale": 0.4609271523178808,
+      "headTop": 16,
+      "webpBytes": 21750
+    }
+  ]
+}

@@ -120,6 +120,7 @@
 |---|---|---|---|
 | Каталог игровых рецептов, правила сборки и проверки заказов | Собственный код `packages/food-truck`, дизайн `docs/FOOD-TRUCK-SERIES.md` | Собственная разработка | food-burger, будущие food-pizza, food-plov, food-lagman |
 | Еда Food Truck: ингредиенты и готовые блюда | Kling Image 4.0, пользовательский аккаунт; удаление фона/коррекция через image_gen, записи в `output/food-truck-2026-11-30/` | AI-generated; условия сервисов, не сторонний шаблон; исходники и происхождение сохранены | food-burger, будущие темы серии |
+| Бургерная: лица эмоций (повар «ой»/вздох, Анна и Макс — нетерпение/недовольство) | Kling Image 4.0, задача `AR94t2pXwHOU0JPdRdehimwCXTnvgrCRykhbd30OtimAeyhi5RnbdmJ2F12U02Y05kB0g05s`, работа 0, референс — прежний лист портретов; пользователь одобрил генерацию 2026-12-09 | AI-generated; условия Kling и аккаунта, не OSS. Исходный лист `output/food-truck-2026-12-10/`; нарезка и WebP — `scripts/prepare-burger-moods.py` | food-burger |
 
 ## Запрещено к использованию
 

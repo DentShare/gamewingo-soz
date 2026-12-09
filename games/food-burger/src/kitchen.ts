@@ -26,7 +26,7 @@ export class Kitchen extends P.Scene{
  shift!:Shift;ui!:P.GameObjects.Container;cards:Card[]=[];layers:Layer[][]=[[],[]];buttons:Button[]=[];stations:Button[]=[];
  background!:P.GameObjects.Image;windowArt!:P.GameObjects.Image;chef!:P.GameObjects.Image;title!:P.GameObjects.Text;counter!:P.GameObjects.Text;hint!:P.GameObjects.Text;dishTitle!:P.GameObjects.Text;trayTitle!:P.GameObjects.Text;
  recipeIcons:P.GameObjects.Image[]=[];recipeMarks:P.GameObjects.Text[]=[];trayIcons:P.GameObjects.Image[]=[];trayFrames:P.GameObjects.Graphics[]=[];
- panel!:P.GameObjects.Graphics;trayPanel!:P.GameObjects.Graphics;undoButton!:Button;putButton!:Button;serveButton!:Button;gears:Gear[]=[];kit!:Appliances;landing=new Set<string>();chefMood:'happy'|'attentive'|null=null;chefUntil=0;chefScale=1;pattyLit=false;
+ panel!:P.GameObjects.Graphics;trayPanel!:P.GameObjects.Graphics;undoButton!:Button;putButton!:Button;serveButton!:Button;gears:Gear[]=[];kit!:Appliances;landing=new Set<string>();chefMood:'happy'|'oops'|'sad'|null=null;chefUntil=0;chefScale=1;pattyLit=false;
  overlay!:P.GameObjects.Container;overlayTitle!:P.GameObjects.Text;overlayButton!:Button;paused=false;started=false;ended=false;elapsed=0;h=900;phaseLog:string[]=[];
  pendingSides=new Map<Ticket,string>();
  pauseButton!:Button;introLabel!:P.GameObjects.Text;againButton!:Button;soundButton!:Button;level=1;stars:Stars=1;
@@ -270,6 +270,7 @@ export class Kitchen extends P.Scene{
     if(slot.state==='burnt')this.puff(g,sx,-16,C.muted,5);
    });
   }
+  if(this.chefMood&&time>this.chefUntil){this.chefMood=null;this.sync()}
   if(reduced)return;
   // Живые клиенты: дыхание, шаг при ходьбе, переминание от нетерпения, дрожь от злости.
   this.cards.forEach((card,i)=>{
@@ -281,14 +282,12 @@ export class Kitchen extends P.Scene{
    f.x=-65+(mood==='angry'&&!walk?Math.sin(time/28)*1.8:0);
   });
   const breath=Math.sin(time/500);this.chef.setScale(this.chefScale*(1-breath*.008),this.chefScale*(1+breath*.016));
-  if(this.chefMood&&time>this.chefUntil){this.chefMood=null;this.sync()}
  }
  /** Лицо, пузырь эмоции и полоска терпения клиента. */
  drawMood(card:Card,t:Ticket){
   const calm=!Number.isFinite(t.patienceMax),mood=moodOf(t),who=t.slot?'max_':'anna_',lost=t.lost;
-  const face=who+(t.phase==='thanking'?'happy':lost||mood==='angry'||mood==='impatient'?'wait':t.dish.added.length?'attentive':mood==='happy'&&!calm?'happy':'wait');if(card.face.texture.key!==face)card.face.setTexture(face);
-  if(lost||mood==='angry')card.face.setTint(C.dangerBg);else card.face.clearTint();
-  card.bubble.setText(t.phase==='thanking'?'❤':lost||mood==='angry'?'💢':mood==='impatient'?'💦':'');
+  const face=who+(t.phase==='thanking'?'happy':lost||mood==='angry'?'angry':mood==='impatient'?'impatient':t.dish.added.length?'attentive':mood==='happy'&&!calm?'happy':'wait');if(card.face.texture.key!==face)card.face.setTexture(face);
+  card.bubble.setText(t.phase==='thanking'?'❤':lost||mood==='angry'?'💢':'');
   card.bar.clear();if(calm||t.order.delivered||lost)return;
   const r=t.patience/t.patienceMax,color=mood==='happy'?C.success:mood==='calm'?C.gold:C.danger;
   card.bar.fillStyle(C.slot).fillRoundedRect(-85,46,170,6,3).fillStyle(color).fillRoundedRect(-85,46,Math.max(6,170*r),6,3);
@@ -298,10 +297,12 @@ export class Kitchen extends P.Scene{
   for(let i=0;i<t.hearts;i++){const h=this.add.text(card.box.x-65+(i-(t.hearts-1)/2)*16,card.box.y-30,'❤',{fontFamily:FONT,fontSize:16,color:S.danger}).setOrigin(.5).setDepth(40);this.ui.add(h);this.tweens.add({targets:h,y:h.y-34-i*6,alpha:0,duration:reduced?1:900,delay:reduced?0:i*110,ease:'Sine.Out',onComplete:()=>h.destroy()})}
  }
  /** Реакция повара: радость — короткий подскок, промах — качает головой. */
- react(kind:'happy'|'bad'){
-  this.chefMood=kind==='happy'?'happy':'attentive';this.chefUntil=this.time.now+700;this.chef.setTexture(kind==='happy'?'chef_happy':'chef_attentive');
+ react(kind:'happy'|'bad'|'sad'){
+  // Лица: радость — chef_happy, промах и пригорание — «ой!» (chef_oops), ушедший клиент — вздох (chef_sad).
+  this.chefMood=kind==='bad'?'oops':kind;this.chefUntil=this.time.now+(kind==='sad'?1400:800);this.chef.setTexture('chef_'+this.chefMood);
   if(reduced)return;this.tweens.killTweensOf(this.chef);this.chef.setPosition(29,31);
   if(kind==='happy')this.tween(this.chef,{y:24},120,()=>this.tween(this.chef,{y:31},120));
+  else if(kind==='sad')this.tween(this.chef,{y:35},260,()=>this.tween(this.chef,{y:31},360));
   else this.tweens.add({targets:this.chef,x:{from:25,to:33},duration:70,yoyo:true,repeat:2,onComplete:()=>this.chef.setX(29)});
  }
  gearEvent(g:Gear,to:string){
@@ -332,7 +333,7 @@ export class Kitchen extends P.Scene{
  }
  /** Клиент не дождался: сердится, уходит быстрым шагом; место у стойки занимает следующий. */
  lose(t:Ticket){
-  playSound('lose');this.react('bad');const card=this.cards[t.slot];this.drawMood(card,t);
+  playSound('lose');this.react('sad');const card=this.cards[t.slot];this.drawMood(card,t);
   if(this.current===t){const other=this.shift.tickets.findIndex(x=>x&&x!==t&&!x.lost&&!x.order.delivered);if(other>=0)this.shift.select(other)}
   this.say(this.t.lost,true);this.sync();
   if(reduced)return this.depart(t,1);

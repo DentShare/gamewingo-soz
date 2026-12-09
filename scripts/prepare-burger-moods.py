@@ -1,0 +1,54 @@
+"""Нарезка листа эмоций бургерной (Kling, 3×2 на светлом фоне) в портреты 384×384.
+
+Правила как у scripts/prepare-burger-characters.mjs: один масштаб на персонажа,
+макушка на 16 px, центр по горизонтали. Фон снимается заливкой от краёв ячейки.
+Запуск: python3 -I scripts/prepare-burger-moods.py
+"""
+import json, os
+from PIL import Image, ImageDraw, ImageFilter
+
+SRC = 'output/food-truck-2026-12-10/burger_emotions_moods-original.png'
+OUT = 'output/food-truck-2026-12-10/characters-moods'
+RUNTIME = 'packages/food-truck/assets/burger'
+IDS = [['chef_oops', 'anna_impatient', 'max_impatient'], ['chef_sad', 'anna_angry', 'max_angry']]
+MAGIC = (255, 0, 255)
+os.makedirs(OUT, exist_ok=True)
+
+sheet = Image.open(SRC).convert('RGB')
+W, H = sheet.size
+cells = []
+for row in range(2):
+    for col in range(3):
+        box = (round(col * W / 3), round(row * H / 2), round((col + 1) * W / 3), round((row + 1) * H / 2))
+        rgb = sheet.crop(box)
+        filled = rgb.copy()
+        w, h = filled.size
+        for seed in [(0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1), (w // 2, 0)]:
+            if filled.getpixel(seed) != MAGIC:
+                ImageDraw.floodfill(filled, seed, MAGIC, thresh=22)
+        alpha = Image.new('L', (w, h), 255)
+        fp, ap = filled.load(), alpha.load()
+        for y in range(h):
+            for x in range(w):
+                if fp[x, y] == MAGIC:
+                    ap[x, y] = 0
+        # Мягкий край без светлого ореола: чуть сжать маску и размыть на полпикселя.
+        alpha = alpha.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.6))
+        rgba = rgb.convert('RGBA')
+        rgba.putalpha(alpha)
+        bbox = alpha.point(lambda v: 255 if v > 40 else 0).getbbox()
+        cells.append({'id': IDS[row][col], 'col': col, 'img': rgba.crop(bbox)})
+
+manifest = []
+for c in cells:
+    family = [f for f in cells if f['col'] == c['col']]
+    scale = min(336 / max(f['img'].width for f in family), 348 / max(f['img'].height for f in family))
+    im = c['img'].resize((round(c['img'].width * scale), round(c['img'].height * scale)), Image.LANCZOS)
+    canvas = Image.new('RGBA', (384, 384), (0, 0, 0, 0))
+    canvas.alpha_composite(im, ((384 - im.width) // 2, 16))
+    canvas.save(os.path.join(OUT, c['id'] + '.png'))
+    path = os.path.join(RUNTIME, c['id'] + '.webp')
+    canvas.save(path, 'WEBP', quality=88, method=6)
+    manifest.append({'id': c['id'], 'width': 384, 'height': 384, 'scale': scale, 'headTop': 16, 'webpBytes': os.path.getsize(path)})
+json.dump({'status': 'prepared_for_layout_review', 'source': SRC, 'characters': manifest}, open(os.path.join(OUT, 'manifest.json'), 'w'), indent=2)
+print(json.dumps(manifest))

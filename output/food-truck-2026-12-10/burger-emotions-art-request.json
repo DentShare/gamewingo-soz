@@ -1,5 +1,5 @@
 {
- "status": "awaiting_user_approval",
+ "status": "task1_done_tasks2_3_awaiting_approval",
  "model": "kling-image-v4_0",
  "tool": "image_to_image",
  "sharedArguments": {
@@ -28,7 +28,15 @@
     "anna_angry",
     "max_angry"
    ],
-   "prompt": "Create a production CHARACTER PORTRAIT sheet of the SAME three characters as in 图片1, NOT a game scene. Exactly SIX separate bust portraits in THREE columns and TWO rows on a pure uniform white background, no divider lines or lettering, generous white margins, portraits never touching. Each portrait: full head, all hair or cap, neck and shoulders, ending below upper chest. Column 1: the moustached CHEF in orange cap, cream shirt and orange apron straps. Column 2: the brown-haired WOMAN customer in teal. Column 3: the older bearded MAN customer in blue jacket with short greying hair and NO cap. Row 1 — chef: a startled 'oops' look, eyebrows up, small round mouth, as if food just burned; woman and man: IMPATIENT waiting, slight frown, lips pressed, eyes glancing sideways, a small bead of sweat on the temple. Row 2 — chef: mildly disappointed sigh, eyebrows tilted, small downturned mouth; woman and man: UPSET and annoyed customer about to leave, clear frown, lowered brows, pouting mouth, slightly flushed cheeks, eyes toward viewer. Keep EACH character's head size, face geometry, camera, shoulders and costume IDENTICAL to the matching portrait in 图片1 so the new expressions can be swapped in without any jump. Front-facing with a very slight natural three-quarter turn. High-quality friendly rounded 3D mobile game style, readable faces at 48px, soft warm light, clean silhouettes. Emotions must stay friendly and family-safe: no tears, no shouting, no aggressive gestures, no caricature. NO background scenery, food, text, emoji, speech or order bubbles, UI, whole bodies, hands, props or duplicate faces. Pure uniform white background for later alpha extraction, do not paint a checkerboard."
+   "prompt": "Create a production CHARACTER PORTRAIT sheet of the SAME three characters as in 图片1, NOT a game scene. Exactly SIX separate bust portraits in THREE columns and TWO rows on a pure uniform white background, no divider lines or lettering, generous white margins, portraits never touching. Each portrait: full head, all hair or cap, neck and shoulders, ending below upper chest. Column 1: the moustached CHEF in orange cap, cream shirt and orange apron straps. Column 2: the brown-haired WOMAN customer in teal. Column 3: the older bearded MAN customer in blue jacket with short greying hair and NO cap. Row 1 — chef: a startled 'oops' look, eyebrows up, small round mouth, as if food just burned; woman and man: IMPATIENT waiting, slight frown, lips pressed, eyes glancing sideways, a small bead of sweat on the temple. Row 2 — chef: mildly disappointed sigh, eyebrows tilted, small downturned mouth; woman and man: UPSET and annoyed customer about to leave, clear frown, lowered brows, pouting mouth, slightly flushed cheeks, eyes toward viewer. Keep EACH character's head size, face geometry, camera, shoulders and costume IDENTICAL to the matching portrait in 图片1 so the new expressions can be swapped in without any jump. Front-facing with a very slight natural three-quarter turn. High-quality friendly rounded 3D mobile game style, readable faces at 48px, soft warm light, clean silhouettes. Emotions must stay friendly and family-safe: no tears, no shouting, no aggressive gestures, no caricature. NO background scenery, food, text, emoji, speech or order bubbles, UI, whole bodies, hands, props or duplicate faces. Pure uniform white background for later alpha extraction, do not paint a checkerboard.",
+   "result": {
+    "approvedDate": "2026-12-09",
+    "generationId": "AR94t2pXwHOU0JPdRdehimwCXTnvgrCRykhbd30OtimAeyhi5RnbdmJ2F12U02Y05kB0g05s",
+    "creditsConsumed": 2.0,
+    "original": "output/food-truck-2026-12-10/burger_emotions_moods-original.png",
+    "cutouts": "output/food-truck-2026-12-10/characters-moods/",
+    "runtime": "packages/food-truck/assets/burger/{chef_oops,chef_sad,anna_impatient,anna_angry,max_impatient,max_angry}.webp"
+   }
   },
   {
    "id": "burger_new_customers_calm",
