@@ -1,0 +1,649 @@
+{
+  "status": "prepared_for_assembly_review",
+  "missing": [
+    "herbs",
+    "uzbek_plate"
+  ],
+  "sprites": [
+    {
+      "id": "bun_bottom",
+      "bounds": {
+        "x": 57,
+        "y": 51,
+        "width": 319,
+        "height": 226
+      },
+      "pixels": 57295,
+      "opaque": 117945,
+      "transparent": 139996,
+      "sheet": "burger",
+      "size": 512,
+      "pngBytes": 281019,
+      "webpBytes": 30452
+    },
+    {
+      "id": "beef_patty",
+      "bounds": {
+        "x": 479,
+        "y": 55,
+        "width": 296,
+        "height": 225
+      },
+      "pixels": 52202,
+      "opaque": 124516,
+      "transparent": 132700,
+      "sheet": "burger",
+      "size": 512,
+      "pngBytes": 344019,
+      "webpBytes": 43266
+    },
+    {
+      "id": "cheese_slice",
+      "bounds": {
+        "x": 857,
+        "y": 66,
+        "width": 357,
+        "height": 225
+      },
+      "pixels": 43269,
+      "opaque": 70646,
+      "transparent": 188220,
+      "sheet": "burger",
+      "size": 512,
+      "pngBytes": 137430,
+      "webpBytes": 15292
+    },
+    {
+      "id": "lettuce",
+      "bounds": {
+        "x": 52,
+        "y": 343,
+        "width": 335,
+        "height": 251
+      },
+      "pixels": 59346,
+      "opaque": 109519,
+      "transparent": 146965,
+      "sheet": "burger",
+      "size": 512,
+      "pngBytes": 272288,
+      "webpBytes": 32570
+    },
+    {
+      "id": "tomato",
+      "bounds": {
+        "x": 480,
+        "y": 364,
+        "width": 291,
+        "height": 220
+      },
+      "pixels": 51062,
+      "opaque": 126091,
+      "transparent": 131305,
+      "sheet": "burger",
+      "size": 512,
+      "pngBytes": 274652,
+      "webpBytes": 29262
+    },
+    {
+      "id": "cucumber",
+      "bounds": {
+        "x": 924,
+        "y": 383,
+        "width": 220,
+        "height": 178
+      },
+      "pixels": 31164,
+      "opaque": 133525,
+      "transparent": 122006,
+      "sheet": "burger",
+      "size": 512,
+      "pngBytes": 261997,
+      "webpBytes": 26378
+    },
+    {
+      "id": "tomato_sauce",
+      "bounds": {
+        "x": 62,
+        "y": 671,
+        "width": 303,
+        "height": 208
+      },
+      "pixels": 49827,
+      "opaque": 113415,
+      "transparent": 144329,
+      "sheet": "burger",
+      "size": 512,
+      "pngBytes": 265968,
+      "webpBytes": 28544
+    },
+    {
+      "id": "mayo",
+      "bounds": {
+        "x": 474,
+        "y": 674,
+        "width": 301,
+        "height": 203
+      },
+      "pixels": 47894,
+      "opaque": 110400,
+      "transparent": 147353,
+      "sheet": "burger",
+      "size": 512,
+      "pngBytes": 195244,
+      "webpBytes": 19334
+    },
+    {
+      "id": "bun_top",
+      "bounds": {
+        "x": 874,
+        "y": 645,
+        "width": 318,
+        "height": 243
+      },
+      "pixels": 60597,
+      "opaque": 125633,
+      "transparent": 132096,
+      "sheet": "burger",
+      "size": 512,
+      "pngBytes": 274601,
+      "webpBytes": 28292
+    },
+    {
+      "id": "fries_ready",
+      "bounds": {
+        "x": 98,
+        "y": 922,
+        "width": 238,
+        "height": 282
+      },
+      "pixels": 51175,
+      "opaque": 133147,
+      "transparent": 121924,
+      "sheet": "burger",
+      "size": 512,
+      "pngBytes": 256897,
+      "webpBytes": 30374
+    },
+    {
+      "id": "cola_ready",
+      "bounds": {
+        "x": 532,
+        "y": 915,
+        "width": 186,
+        "height": 311
+      },
+      "pixels": 41344,
+      "opaque": 88449,
+      "transparent": 169022,
+      "sheet": "burger",
+      "size": 512,
+      "pngBytes": 182698,
+      "webpBytes": 20298
+    },
+    {
+      "id": "serving_tray",
+      "bounds": {
+        "x": 876,
+        "y": 985,
+        "width": 313,
+        "height": 231
+      },
+      "pixels": 50945,
+      "opaque": 108824,
+      "transparent": 149210,
+      "sheet": "burger",
+      "size": 512,
+      "pngBytes": 204866,
+      "webpBytes": 18370
+    },
+    {
+      "id": "pizza_base",
+      "bounds": {
+        "x": 84,
+        "y": 36,
+        "width": 463,
+        "height": 281
+      },
+      "pixels": 102559,
+      "opaque": 100849,
+      "transparent": 158650,
+      "sheet": "pizza",
+      "size": 512,
+      "pngBytes": 272379,
+      "webpBytes": 33870
+    },
+    {
+      "id": "mozzarella",
+      "bounds": {
+        "x": 708,
+        "y": 57,
+        "width": 424,
+        "height": 235
+      },
+      "pixels": 75333,
+      "opaque": 87837,
+      "transparent": 171162,
+      "sheet": "pizza",
+      "size": 512,
+      "pngBytes": 166533,
+      "webpBytes": 16252
+    },
+    {
+      "id": "mushrooms",
+      "bounds": {
+        "x": 171,
+        "y": 342,
+        "width": 302,
+        "height": 237
+      },
+      "pixels": 52548,
+      "opaque": 118746,
+      "transparent": 136670,
+      "sheet": "pizza",
+      "size": 512,
+      "pngBytes": 330126,
+      "webpBytes": 45186
+    },
+    {
+      "id": "chicken",
+      "bounds": {
+        "x": 762,
+        "y": 348,
+        "width": 310,
+        "height": 242
+      },
+      "pixels": 47514,
+      "opaque": 101909,
+      "transparent": 154333,
+      "sheet": "pizza",
+      "size": 512,
+      "pngBytes": 279274,
+      "webpBytes": 40118
+    },
+    {
+      "id": "pepper",
+      "bounds": {
+        "x": 155,
+        "y": 602,
+        "width": 342,
+        "height": 280
+      },
+      "pixels": 67105,
+      "opaque": 117720,
+      "transparent": 136866,
+      "sheet": "pizza",
+      "size": 512,
+      "pngBytes": 290116,
+      "webpBytes": 45476
+    },
+    {
+      "id": "water_ready",
+      "bounds": {
+        "x": 849,
+        "y": 590,
+        "width": 131,
+        "height": 305
+      },
+      "pixels": 33807,
+      "opaque": 74891,
+      "transparent": 182942,
+      "sheet": "pizza",
+      "size": 512,
+      "pngBytes": 192177,
+      "webpBytes": 24108
+    },
+    {
+      "id": "juice_ready",
+      "bounds": {
+        "x": 214,
+        "y": 900,
+        "width": 207,
+        "height": 338
+      },
+      "pixels": 49424,
+      "opaque": 89954,
+      "transparent": 168025,
+      "sheet": "pizza",
+      "size": 512,
+      "pngBytes": 185216,
+      "webpBytes": 20148
+    },
+    {
+      "id": "pizza_board",
+      "bounds": {
+        "x": 700,
+        "y": 931,
+        "width": 430,
+        "height": 305
+      },
+      "pixels": 103843,
+      "opaque": 118413,
+      "transparent": 140436,
+      "sheet": "pizza",
+      "size": 512,
+      "pngBytes": 301035,
+      "webpBytes": 29290
+    },
+    {
+      "id": "plov_rice",
+      "bounds": {
+        "x": 106,
+        "y": 50,
+        "width": 426,
+        "height": 267
+      },
+      "pixels": 82454,
+      "opaque": 94866,
+      "transparent": 163497,
+      "sheet": "plov",
+      "size": 512,
+      "pngBytes": 257793,
+      "webpBytes": 33654
+    },
+    {
+      "id": "plov_meat",
+      "bounds": {
+        "x": 715,
+        "y": 61,
+        "width": 410,
+        "height": 260
+      },
+      "pixels": 73448,
+      "opaque": 91045,
+      "transparent": 167140,
+      "sheet": "plov",
+      "size": 512,
+      "pngBytes": 244795,
+      "webpBytes": 32234
+    },
+    {
+      "id": "chickpeas",
+      "bounds": {
+        "x": 179,
+        "y": 378,
+        "width": 284,
+        "height": 200
+      },
+      "pixels": 38490,
+      "opaque": 98223,
+      "transparent": 158081,
+      "sheet": "plov",
+      "size": 512,
+      "pngBytes": 209504,
+      "webpBytes": 27976
+    },
+    {
+      "id": "onion",
+      "bounds": {
+        "x": 786,
+        "y": 402,
+        "width": 264,
+        "height": 171
+      },
+      "pixels": 32926,
+      "opaque": 96556,
+      "transparent": 159008,
+      "sheet": "plov",
+      "size": 512,
+      "pngBytes": 207402,
+      "webpBytes": 25022
+    },
+    {
+      "id": "basil",
+      "bounds": {
+        "x": 143,
+        "y": 639,
+        "width": 317,
+        "height": 263
+      },
+      "pixels": 41678,
+      "opaque": 84685,
+      "transparent": 171516,
+      "sheet": "plov",
+      "size": 512,
+      "pngBytes": 205858,
+      "webpBytes": 26164
+    },
+    {
+      "id": "salad_bowl",
+      "bounds": {
+        "x": 725,
+        "y": 654,
+        "width": 387,
+        "height": 272
+      },
+      "pixels": 80145,
+      "opaque": 112397,
+      "transparent": 146092,
+      "sheet": "plov",
+      "size": 512,
+      "pngBytes": 235581,
+      "webpBytes": 24258
+    },
+    {
+      "id": "tea_ready",
+      "bounds": {
+        "x": 174,
+        "y": 957,
+        "width": 281,
+        "height": 260
+      },
+      "pixels": 56939,
+      "opaque": 150817,
+      "transparent": 105602,
+      "sheet": "plov",
+      "size": 512,
+      "pngBytes": 305541,
+      "webpBytes": 30004
+    },
+    {
+      "id": "lemon",
+      "bounds": {
+        "x": 790,
+        "y": 986,
+        "width": 254,
+        "height": 230
+      },
+      "pixels": 46068,
+      "opaque": 149043,
+      "transparent": 107074,
+      "sheet": "plov",
+      "size": 512,
+      "pngBytes": 306997,
+      "webpBytes": 31410
+    },
+    {
+      "id": "noodles",
+      "bounds": {
+        "x": 68,
+        "y": 42,
+        "width": 518,
+        "height": 359
+      },
+      "pixels": 138283,
+      "opaque": 108265,
+      "transparent": 150441,
+      "sheet": "lagman",
+      "size": 512,
+      "pngBytes": 290255,
+      "webpBytes": 37124
+    },
+    {
+      "id": "lagman_gravy",
+      "bounds": {
+        "x": 702,
+        "y": 82,
+        "width": 464,
+        "height": 262
+      },
+      "pixels": 90900,
+      "opaque": 88876,
+      "transparent": 171244,
+      "sheet": "lagman",
+      "size": 512,
+      "pngBytes": 256373,
+      "webpBytes": 41616
+    },
+    {
+      "id": "grilled_skewer",
+      "bounds": {
+        "x": 50,
+        "y": 451,
+        "width": 557,
+        "height": 331
+      },
+      "pixels": 54008,
+      "opaque": 35407,
+      "transparent": 224078,
+      "sheet": "lagman",
+      "size": 512,
+      "pngBytes": 124387,
+      "webpBytes": 25344
+    },
+    {
+      "id": "flatbread_ready",
+      "bounds": {
+        "x": 681,
+        "y": 443,
+        "width": 488,
+        "height": 352
+      },
+      "pixels": 135362,
+      "opaque": 120012,
+      "transparent": 139092,
+      "sheet": "lagman",
+      "size": 512,
+      "pngBytes": 301169,
+      "webpBytes": 36910
+    },
+    {
+      "id": "compote_ready",
+      "bounds": {
+        "x": 171,
+        "y": 824,
+        "width": 285,
+        "height": 398
+      },
+      "pixels": 91553,
+      "opaque": 107563,
+      "transparent": 136843,
+      "sheet": "lagman",
+      "size": 512,
+      "pngBytes": 283893,
+      "webpBytes": 43554
+    },
+    {
+      "id": "lagman_bowl",
+      "bounds": {
+        "x": 688,
+        "y": 844,
+        "width": 474,
+        "height": 375
+      },
+      "pixels": 135538,
+      "opaque": 127293,
+      "transparent": 131500,
+      "sheet": "lagman",
+      "size": 512,
+      "pngBytes": 302347,
+      "webpBytes": 35934
+    },
+    {
+      "id": "pizza_cheese",
+      "bounds": {
+        "x": 61,
+        "y": 33,
+        "width": 533,
+        "height": 352
+      },
+      "pixels": 149097,
+      "opaque": 110867,
+      "transparent": 148544,
+      "sheet": "finished",
+      "size": 512,
+      "pngBytes": 297695,
+      "webpBytes": 43902
+    },
+    {
+      "id": "pizza_mushroom",
+      "bounds": {
+        "x": 648,
+        "y": 33,
+        "width": 532,
+        "height": 350
+      },
+      "pixels": 147777,
+      "opaque": 110340,
+      "transparent": 149123,
+      "sheet": "finished",
+      "size": 512,
+      "pngBytes": 314430,
+      "webpBytes": 45550
+    },
+    {
+      "id": "pizza_chicken",
+      "bounds": {
+        "x": 61,
+        "y": 406,
+        "width": 531,
+        "height": 364
+      },
+      "pixels": 152553,
+      "opaque": 114367,
+      "transparent": 145013,
+      "sheet": "finished",
+      "size": 512,
+      "pngBytes": 321901,
+      "webpBytes": 48000
+    },
+    {
+      "id": "pizza_vegetable",
+      "bounds": {
+        "x": 649,
+        "y": 406,
+        "width": 537,
+        "height": 365
+      },
+      "pixels": 154416,
+      "opaque": 113198,
+      "transparent": 146208,
+      "sheet": "finished",
+      "size": 512,
+      "pngBytes": 317100,
+      "webpBytes": 46008
+    },
+    {
+      "id": "lagman_classic",
+      "bounds": {
+        "x": 91,
+        "y": 791,
+        "width": 489,
+        "height": 422
+      },
+      "pixels": 156908,
+      "opaque": 138587,
+      "transparent": 120117,
+      "sheet": "finished",
+      "size": 512,
+      "pngBytes": 405849,
+      "webpBytes": 61798
+    },
+    {
+      "id": "lagman_herbs",
+      "bounds": {
+        "x": 670,
+        "y": 792,
+        "width": 494,
+        "height": 422
+      },
+      "pixels": 158231,
+      "opaque": 136966,
+      "transparent": 121784,
+      "sheet": "finished",
+      "size": 512,
+      "pngBytes": 401905,
+      "webpBytes": 61096
+    }
+  ]
+}

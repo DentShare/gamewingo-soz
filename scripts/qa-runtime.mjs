@@ -1,6 +1,6 @@
 import { spawn } from 'node:child_process';
 import { join } from 'node:path';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 
 /** Launch Vite directly: no npm/cmd process tree or Windows WMI cleanup. */
@@ -34,4 +34,17 @@ export async function launchQaBrowser(executablePath) {
     const process = server.process();
     if (process.exitCode === null && process.signalCode === null) process.kill();
   } };
+}
+
+/** Браузер для QA: CHROMIUM_PATH, установленный Chrome/Edge на Windows или Chromium Playwright в Linux. */
+export function qaBrowserPath() {
+  const pw = '/opt/pw-browsers';
+  const bundled = existsSync(pw)
+    ? readdirSync(pw).filter((d) => /^chromium-\d+$/.test(d)).map((d) => join(pw, d, 'chrome-linux64', 'chrome'))
+    : [];
+  const found = [process.env.CHROMIUM_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe',
+    'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', ...bundled, '/usr/bin/chromium']
+    .find((p) => p && existsSync(p));
+  if (!found) throw new Error('QA needs Chromium: set CHROMIUM_PATH');
+  return found;
 }

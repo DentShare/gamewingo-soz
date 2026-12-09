@@ -1,0 +1,12 @@
+import {AUTO,Game,Scale} from 'phaser';
+import {C,installAudioUnlock} from '@gamewingo/game-ui';
+import {Kitchen} from './kitchen';
+import {runtime} from './runtime';
+installAudioUnlock();
+const game=new Game({type:AUTO,parent:'game-container',backgroundColor:C.tint,scale:{mode:Scale.FIT,autoCenter:Scale.CENTER_BOTH,width:400,height:Math.max(780,Math.min(1200,Math.round(innerHeight/innerWidth*400)))},render:{antialias:true},scene:[Kitchen]});
+const scene=()=>game.scene.getScene('Kitchen') as Kitchen;
+runtime.bridge.onApp(e=>{if(e.type==='INIT'){runtime.sessionId=e.sessionId;runtime.locale=e.locale==='uz'?'uz':'ru';if(scene()?.ui)scene().localize()}if(e.type==='PAUSE')scene()?.pause(true);if(e.type==='RESUME')scene()?.pause(false)});
+const hidden=()=>{if(document.hidden)scene()?.pause(true)},resize=()=>scene()?.ui&&scene().resize();
+document.addEventListener('visibilitychange',hidden);window.addEventListener('resize',resize);
+game.events.once('destroy',()=>{runtime.bridge.destroy();document.removeEventListener('visibilitychange',hidden);window.removeEventListener('resize',resize)});
+if(import.meta.env.DEV)(window as unknown as {__foodBurger:Game}).__foodBurger=game;

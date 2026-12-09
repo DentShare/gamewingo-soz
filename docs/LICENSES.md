@@ -64,6 +64,16 @@
 | Графика 8 веб-прототипов (`prebuilt/<slug>`: paths, penalties, spiral, meteor-cannon, knife-throw, token-football, sheep-lanes, rope-swing) | собственная отрисовка; движок Phaser (MIT) в сборке | — (собственная) / MIT | без сторонних ассетов; исходники пока не в репозитории — при переносе в `games/<slug>` сверить, что внешних ассетов нет | прототипы без наград | 2026-11-17 | — |
 |  |  |  |  |  |  |  |
 
+## Food Truck · подготовка серии 29 ноября 2026
+
+| Материал | Источник | Условия | Используется |
+|---|---|---|---|
+| Каталог игровых рецептов, правила сборки и проверки заказов | Собственный код `packages/food-truck`, дизайн `docs/FOOD-TRUCK-SERIES.md` | Собственная разработка | food-burger, будущие food-pizza, food-plov, food-lagman |
+| Еда Food Truck: ингредиенты и готовые блюда | Kling Image 4.0, пользовательский аккаунт; удаление фона/коррекция через image_gen, записи в `output/food-truck-2026-11-30/` | AI-generated; условия сервисов, не сторонний шаблон; исходники и происхождение сохранены | food-burger, будущие темы серии |
+| Бургерная: лица эмоций (повар «ой»/вздох, Анна и Макс — нетерпение/недовольство) | Kling Image 4.0, задача `AR94t2pXwHOU0JPdRdehimwCXTnvgrCRykhbd30OtimAeyhi5RnbdmJ2F12U02Y05kB0g05s`, работа 0, референс — прежний лист портретов; пользователь одобрил генерацию 2026-12-09 | AI-generated; условия Kling и аккаунта, не OSS. Исходный лист `output/food-truck-2026-12-10/`; нарезка и WebP — `scripts/prepare-burger-moods.py` | food-burger |
+| Бургерная: новые клиенты — школьник, бабушка, курьер (спокойный, внимательный, довольный) | Kling Image 4.0, задача `Aag1JgIXynHGtol3V7TZNsEstQ1ADMY1LK9N6CgjyrllfYNyOPhSW2HmAKKoUPfEb9uDAc7j` и правка согласованности `AfcFKISskhVaQzrZCi1CWQalzfbxonyj9O_1UCWocf4wNecIWQnuPVy5eCQSUX6pKGA-huAo`, работа 0; пользователь одобрил обе 2026-12-09 | AI-generated; условия Kling и аккаунта, не OSS. Исходники `output/food-truck-2026-12-10/`; нарезка и WebP — `scripts/prepare-burger-moods.py` | food-burger |
+| Бургерная: нетерпение и недовольство новых клиентов (школьник, бабушка, курьер) | Kling Image 4.0, задача `AfBRPslES3HvoFexbT2_f2W_KcBttktoMmnnLAeeMCjsZRPSaIzviSpvGpN6wNBjK0zDR5Db` и правка `ASOEr6PNyFMfRN3HdZdLaFenI3svaG7MXYxEPY2NIX7IuhsvgBBWYCGv4AQnaNGYdph859uc` (недовольные бабушка и курьер), работа 0; пользователь одобрил 2026-12-09 | AI-generated; условия Kling и аккаунта, не OSS. Исходник `output/food-truck-2026-12-10/`; нарезка — `scripts/prepare-burger-moods.py` | food-burger |
+
 ## Запрещено к использованию
 
 Не включать в продукт ничего под **GPL / AGPL / CC-BY-NC** и любыми «non-commercial» условиями.
