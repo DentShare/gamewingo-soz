@@ -1,13 +1,13 @@
 import * as P from 'phaser';
-import {C,S,FONT,playSound,isMuted,setMuted} from '@gamewingo/game-ui';
-import {loadProgress,nextLevel,recordLevel,starsFor,type Stars} from '@gamewingo/game-progress';
+import {C,S,FONT,playSound,isMuted,setMuted,setBackHandler} from '@gamewingo/game-ui';
+import {recordLevel,starsFor,type Stars} from '@gamewingo/game-progress';
 import {RECIPES,getRecipe,requirements} from '@gamewingo/food-truck/catalog';
 import {visibleLayers} from '@gamewingo/food-truck/core';
 import meta from '../../../output/food-truck-2026-11-30/sprites/manifest.json';
 import {Shift,moodOf,type Ticket} from './shift';
 import {SLUG,TOTAL,PATIENCE_FROM,levelDef,patienceBudget} from './levels';
 import {createAppliances,type Appliance,type Appliances} from './appliances';
-import {runtime} from './runtime';
+import {runtime,type ShiftResult} from './runtime';
 import {strings,stationNames,assemblyHints,ladderStrings,kitchenStrings} from './i18n';
 
 const foodFiles=import.meta.glob('../../../packages/food-truck/assets/food/{bun_bottom,bun_top,beef_patty,cheese_slice,lettuce,tomato,cucumber,tomato_sauce,mayo,fries_ready,cola_ready}.webp',{eager:true,query:'?url',import:'default'}) as Record<string,string>;
@@ -24,6 +24,8 @@ type GearKey='grill'|'fryer'|'cola';
 type Gear={key:GearKey;box:P.GameObjects.Container;base:P.GameObjects.Graphics;fx:P.GameObjects.Graphics;items:P.GameObjects.Image[];ghosts:P.GameObjects.Image[];label:P.GameObjects.Text;slotX:number[];w:number;lit:boolean;puff:number};
 const GEARS:Array<{key:GearKey;x:number;w:number;slotX:number[];id:string}>=[{key:'fryer',x:62,w:116,slotX:[0],id:'fries_ready'},{key:'grill',x:200,w:152,slotX:[-36,36],id:'beef_patty'},{key:'cola',x:338,w:116,slotX:[0],id:'cola_ready'}];
 type Layer={image:P.GameObjects.Image;id:string;slot:number};
+/** Вся графика бургерной грузится один раз в Boot: сцены смены, меню и итогов её делят. */
+export function loadArt(scene:P.Scene){for(const [path,url] of Object.entries({...foodFiles,...artFiles}))scene.load.image(path.split('/').pop()!.replace('.webp',''),url)}
 export class Kitchen extends P.Scene{
  shift!:Shift;ui!:P.GameObjects.Container;cards:Card[]=[];layers:Layer[][]=[[],[]];buttons:Button[]=[];stations:Button[]=[];
  background!:P.GameObjects.Image;windowArt!:P.GameObjects.Image;chef!:P.GameObjects.Image;title!:P.GameObjects.Text;counter!:P.GameObjects.Text;hint!:P.GameObjects.Text;dishTitle!:P.GameObjects.Text;trayTitle!:P.GameObjects.Text;
@@ -32,14 +34,15 @@ export class Kitchen extends P.Scene{
  overlay!:P.GameObjects.Container;overlayTitle!:P.GameObjects.Text;overlayButton!:Button;paused=false;started=false;ended=false;elapsed=0;h=900;phaseLog:string[]=[];
  pendingSides=new Map<Ticket,string>();
  pauseButton!:Button;introLabel!:P.GameObjects.Text;againButton!:Button;soundButton!:Button;level=1;stars:Stars=1;
- constructor(){super('Kitchen')}
+ constructor(){super('Game')}
+ /** Сцена перезапускается на каждую смену: всё, что держало прошлую смену, — обнулить. */
+ init(){this.cards=[];this.layers=[[],[]];this.buttons=[];this.stations=[];this.recipeIcons=[];this.recipeMarks=[];this.trayIcons=[];this.trayFrames=[];this.gears=[];this.landing=new Set();this.pendingSides=new Map();this.phaseLog=[];this.paused=false;this.started=false;this.ended=false;this.elapsed=0;this.chefMood=null;this.chefUntil=0;this.pattyLit=false}
  get t(){return {...strings[runtime.locale],...assemblyHints[runtime.locale],...ladderStrings[runtime.locale],...kitchenStrings[runtime.locale]}}
  get def(){return levelDef(this.level)}
  /** Один клиент стоит по центру, два — по бокам. */
  cardX(slot:number){return this.shift?.active===1?200:102+slot*196}
  get current(){return this.shift?.current}
  get busy(){return this.current?.busy??false}
- preload(){for(const [path,url] of Object.entries({...foodFiles,...artFiles}))this.load.image(path.split('/').pop()!.replace('.webp',''),url)}
  text(parent:P.GameObjects.Container,x:number,y:number,value:string,size=16,color:string=S.ink){const t=this.add.text(x,y,value,{fontFamily:FONT,fontSize:size,color,align:'center',wordWrap:{width:370}}).setOrigin(.5);parent.add(t);return t}
  paint(g:P.GameObjects.Graphics,w:number,h:number,color:number,stroke?:number){g.clear().fillStyle(color).fillRoundedRect(-w/2,-h/2,w,h,16);if(stroke!==undefined)g.lineStyle(2,stroke).strokeRoundedRect(-w/2,-h/2,w,h,16)}
  button(parent:P.GameObjects.Container,x:number,y:number,w:number,text:string,action:()=>void,always=false){
@@ -51,9 +54,10 @@ export class Kitchen extends P.Scene{
  sizeFood(im:P.GameObjects.Image,id:string,width:number){const m=meta.sprites.find(s=>s.id===id)!;const {width:bw,height:bh}=m.bounds,scale=464/Math.max(bw,bh);im.setTexture(id).setCrop((512-bw*scale)/2,(512-bh*scale)/2,bw*scale,bh*scale).setScale(width/(bw*scale));}
  makePreviews(){
   for(const id of RECIPES.filter(r=>r.theme==='burger').map(r=>r.id)){
+   if(this.textures.exists('dish-'+id))continue;
    const recipe=getRecipe(id),canvas=document.createElement('canvas');canvas.width=canvas.height=256;const c=canvas.getContext('2d')!;
    recipe.layers.forEach((ingredient,i)=>{const m=meta.sprites.find(s=>s.id===ingredient)!,bw=m.bounds.width,bh=m.bounds.height,sc=464/Math.max(bw,bh),w=recipe.assembly==='ready'?155:150*(ingredient==='tomato'?.85:1),bottom=235-(recipe.assembly==='ready'?0:i*10.6);c.drawImage(this.textures.get(ingredient).getSourceImage() as HTMLImageElement,(512-bw*sc)/2,(512-bh*sc)/2,bw*sc,bh*sc,128-w/2,bottom-w*bh/bw,w,w*bh/bw)});
-   this.textures.addCanvas('dish-'+id,canvas);
+   if(!this.textures.exists('dish-'+id))this.textures.addCanvas('dish-'+id,canvas);
   }
  }
  create(){
@@ -81,11 +85,11 @@ export class Kitchen extends P.Scene{
   this.serveButton=this.button(this.ui,200,0,384,this.t.serve,()=>this.serve());
   this.makeGears();
   ids.forEach((id,i)=>{const x=40+i%5*80,b=this.button(this.ui,x,0,72,'',()=>id==='beef_patty'?this.toGrill(x,i<5?this.h-99:this.h-35):this.take(id,x,i<5?this.h-99:this.h-35));this.paint(b.frame,72,60,C.surface);const raw=this.sprite(b.box,id,0,-7,40);if(id==='beef_patty')raw.setTint(C.dangerBg);b.text.setText(stationNames[runtime.locale][shortIndex[i]]).setY(20).setFontSize(11).setColor(S.ink);this.stations.push(b)});
-  this.overlay=this.add.container().setDepth(100);const shade=this.add.rectangle(200,500,400,2000,C.bg,.98).setInteractive();this.overlay.add(shade);this.overlayTitle=this.text(this.overlay,200,280,this.t.title,30);this.introLabel=this.text(this.overlay,200,355,this.t.intro,16);this.overlayButton=this.button(this.overlay,200,460,320,this.t.start,()=>{playSound('tap');if(this.paused)this.pause(false);else this.start(this.ended&&this.level<TOTAL?this.level+1:this.level)},true);
- this.againButton=this.button(this.overlay,200,540,320,this.t.again,()=>{playSound('tap');this.start(this.level)},true);this.paint(this.againButton.frame,320,60,C.surface,C.primary);this.againButton.text.setColor(S.ink);
+  this.overlay=this.add.container().setDepth(1000).setVisible(false).setActive(false);const shade=this.add.rectangle(200,500,400,2000,C.bg,.98).setInteractive();this.overlay.add(shade);this.overlayTitle=this.text(this.overlay,200,280,this.t.title,30);this.introLabel=this.text(this.overlay,200,355,this.t.intro,16);this.overlayButton=this.button(this.overlay,200,460,320,this.t.resume,()=>{playSound('tap');this.pause(false)},true);
+ this.againButton=this.button(this.overlay,200,620,320,this.t.menu,()=>{playSound('tap');this.toMenu()},true);this.paint(this.againButton.frame,320,60,C.surface,C.primary);this.againButton.text.setColor(S.ink);
  this.soundButton=this.button(this.overlay,200,540,320,'',()=>{setMuted(!isMuted());this.soundButton.text.setText(this.soundLabel());if(!isMuted())playSound('tap')},true);this.paint(this.soundButton.frame,320,60,C.surface,C.divider);this.soundButton.text.setColor(S.ink);
- this.level=nextLevel(loadProgress(SLUG),TOTAL);this.showMenu();
-  this.resize();runtime.bridge.ready();
+ this.time.paused=false;this.tweens.resumeAll();setBackHandler(()=>this.onBack());
+  this.resize();this.start(Number(this.registry.get('level'))||1);
  }
  resize(){
   const next=Math.max(780,Math.min(1200,Math.round(innerHeight/innerWidth*400)));if(this.scale.height!==next)this.scale.setGameSize(400,next);this.h=next;
@@ -98,9 +102,7 @@ export class Kitchen extends P.Scene{
   if(this.started){this.shift.tickets.forEach(t=>{if(t)this.drawLayers(t)});this.sync()}
  }
  soundLabel(){return isMuted()?this.t.soundOff:this.t.soundOn}
- /** Экран перед сменой: номер уровня и что в нём нового. */
- showMenu(){this.overlayTitle.setText(this.t.title);this.introLabel.setText(this.t.level+' '+this.level+' / '+TOTAL+'\n\n'+this.introText());this.overlayButton.text.setText(this.t.start);this.againButton.box.setVisible(false);this.soundButton.box.setVisible(false);this.overlay.setVisible(true)}
- start(level=this.level){this.level=Math.min(Math.max(level,1),TOTAL);const def=this.def,p=def.params;this.shift=new Shift(p.orders,p.active,p.patience?products=>patienceBudget(products,p):null);this.kit=createAppliances(p.timing);this.landing.clear();this.ui.list.filter(o=>o.name==='puff').forEach(o=>o.destroy());this.cards.forEach(c=>{c.face.clearTint();c.bubble.setText('')});this.againButton.box.setVisible(false);this.soundButton.box.setVisible(false);this.pendingSides.clear();this.phaseLog=[];this.started=true;this.ended=false;this.elapsed=0;this.overlay.setVisible(false);runtime.bridge.start(runtime.sessionId);this.sync();this.shift.tickets.forEach(t=>{if(t)this.arrive(t)})}
+ start(level=this.level){this.level=Math.min(Math.max(level,1),TOTAL);const def=this.def,p=def.params;this.shift=new Shift(p.orders,p.active,p.patience?products=>patienceBudget(products,p):null);this.kit=createAppliances(p.timing);this.landing.clear();this.ui.list.filter(o=>o.name==='puff').forEach(o=>o.destroy());this.cards.forEach(c=>{c.face.clearTint();c.bubble.setText('')});this.pendingSides.clear();this.phaseLog=[];this.started=true;this.ended=false;this.elapsed=0;runtime.bridge.start(runtime.sessionId);this.sync();this.shift.tickets.forEach(t=>{if(t)this.arrive(t)})}
  tween(targets:object,props:Record<string,unknown>,duration:number,done?:()=>void){this.tweens.add({targets,...props,duration:reduced?1:duration,ease:'Sine.InOut',onComplete:done})}
  arrive(t:Ticket){
   const card=this.cards[t.slot];card.box.setVisible(true).setAlpha(0).setX(t.slot?350:50);card.icons.forEach(im=>im.setAlpha(0));this.phaseLog.push('arriving');
@@ -110,9 +112,9 @@ export class Kitchen extends P.Scene{
   });
  }
  localize(){
-  this.title.setText(this.t.title);this.pauseButton.text.setText(this.t.pause);this.undoButton.text.setText(this.t.undo);this.putButton.text.setText(this.t.put);this.serveButton.text.setText(this.t.serve);this.introLabel.setText(this.introText());
+  this.title.setText(this.t.title);this.pauseButton.text.setText(this.t.pause);this.undoButton.text.setText(this.t.undo);this.putButton.text.setText(this.t.put);this.serveButton.text.setText(this.t.serve);
   this.gears.forEach(g=>g.label.setText(this.gearName(g.key)));this.stations.forEach((b,i)=>b.text.setText(stationNames[runtime.locale][i]));
-  if(this.paused){this.overlayTitle.setText(this.t.pause);this.overlayButton.text.setText(this.t.resume);this.soundButton.text.setText(this.soundLabel());this.introLabel.setText(this.t.level+' '+this.level+' / '+TOTAL)}else if(this.ended)this.showResult();else if(!this.started)this.showMenu();
+  if(this.paused){this.overlayTitle.setText(this.t.pause);this.overlayButton.text.setText(this.t.resume);this.soundButton.text.setText(this.soundLabel());this.introLabel.setText(this.t.level+' '+this.level+' / '+TOTAL);this.againButton.text.setText(this.t.menu)}
   if(this.started)this.sync();else this.counter.setText(this.t.calm);
  }
  /** Подсказка под доской: на первых уровнях называет следующий шаг, дальше — общая. */
@@ -190,17 +192,15 @@ export class Kitchen extends P.Scene{
  if(this.ended)return;this.ended=true;runtime.bridge.gameOver(this.shift.completed,runtime.sessionId,Math.round(this.elapsed));
  // Только локальная лестница: прототип не начисляет баллы и не пишет задания дня каталога.
  const score=this.shift.score(this.burnt);this.stars=starsFor(this.def.goals,score);recordLevel(SLUG,this.level,this.stars,score);
- playSound('win');for(let i=0;i<this.stars;i++)this.time.delayedCall(reduced?0:250+i*180,()=>playSound('star'));
- this.showResult();
+ const s=this.shift,result:ShiftResult={level:this.level,stars:this.stars,hearts:s.hearts,maxHearts:3*s.orders.length,mistakes:s.mistakes,burnt:this.burnt,lost:s.lost};
+ this.registry.set('result',result);this.scene.start('GameOver');
  }
- showResult(){
- const last=this.level>=TOTAL;this.overlayTitle.setText(last?this.t.ladderDone:this.t.done);
- const s=this.shift,lines=[this.t.level+' '+this.level+' / '+TOTAL,'★'.repeat(this.stars)+'☆'.repeat(3-this.stars),this.t.hearts+': '+s.hearts+' / '+3*s.orders.length,this.t.mistakes+': '+s.mistakes];
- if(this.burnt)lines.push(this.t.burntCount+': '+this.burnt);if(s.lost)lines.push(this.t.lostCount+': '+s.lost);
- this.introLabel.setText(lines.join('\n'));
- this.overlayButton.text.setText(last?this.t.again:this.t.nextLevel);this.againButton.box.setVisible(!last);this.againButton.text.setText(this.t.again);this.soundButton.box.setVisible(false);this.overlay.setVisible(true);
- }
- pause(value:boolean){if(!this.started||this.ended||this.paused===value)return;this.paused=value;if(value){this.tweens.pauseAll();this.time.paused=true;this.overlayTitle.setText(this.t.pause);this.introLabel.setText(this.t.level+' '+this.level+' / '+TOTAL);this.overlayButton.text.setText(this.t.resume);this.againButton.box.setVisible(false);this.soundButton.text.setText(this.soundLabel());this.soundButton.box.setVisible(true);this.overlay.setVisible(true)}else{this.overlay.setVisible(false);this.time.paused=false;this.tweens.resumeAll()}}
+ /** Итог смены досрочно — для проверки «назад» на экране итогов (как endGame у игр каталога). */
+ endGame(){if(this.started&&!this.ended)this.finish()}
+ /** Системный «назад»: смена → пауза, пауза → меню. */
+ onBack(){if(this.ended)return;if(this.paused)this.toMenu();else this.pause(true)}
+ toMenu(){this.time.paused=false;this.tweens.resumeAll();this.scene.start('MainMenu')}
+ pause(value:boolean){if(!this.started||this.ended||this.paused===value)return;this.paused=value;if(value){this.tweens.pauseAll();this.time.paused=true;this.overlayTitle.setText(this.t.pause);this.introLabel.setText(this.t.level+' '+this.level+' / '+TOTAL);this.overlayButton.text.setText(this.t.resume);this.againButton.text.setText(this.t.menu);this.soundButton.text.setText(this.soundLabel());this.overlay.setVisible(true).setActive(true)}else{this.overlay.setVisible(false).setActive(false);this.time.paused=false;this.tweens.resumeAll()}}
  update(time:number,delta:number){
  if(!this.started||this.ended||this.paused)return;this.elapsed+=delta;
  const dt=Math.min(delta,100);// вкладка в фоне не должна мгновенно сжечь всё на гриле
