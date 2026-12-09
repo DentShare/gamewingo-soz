@@ -1,5 +1,5 @@
 {
- "status": "tasks1_3_done_two_portraits_pending_decision",
+ "status": "all_done",
  "model": "kling-image-v4_0",
  "tool": "image_to_image",
  "sharedArguments": {
@@ -110,11 +110,20 @@
      "kid_impatient",
      "granny_impatient",
      "courier_impatient",
-     "kid_angry"
+     "kid_angry",
+     "granny_angry (fix)",
+     "courier_angry (fix)"
     ],
-    "notUsed": {
-     "granny_angry": "glasses missing",
-     "courier_angry": "drop on the cheek reads as a tear"
+    "notUsed": {},
+    "fix": {
+     "approvedDate": "2026-12-09",
+     "generationId": "ASOEr6PNyFMfRN3HdZdLaFenI3svaG7MXYxEPY2NIX7IuhsvgBBWYCGv4AQnaNGYdph859uc",
+     "creditsConsumed": 2.0,
+     "output": "output/food-truck-2026-12-10/burger_new_customers_moods-fixed.png",
+     "used": [
+      "granny_angry",
+      "courier_angry"
+     ]
     }
    }
   }

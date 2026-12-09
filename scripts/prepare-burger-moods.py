@@ -14,9 +14,12 @@ SHEETS = [
      [['chef_oops', 'anna_impatient', 'max_impatient'], ['chef_sad', 'anna_angry', 'max_angry']]),
     ('output/food-truck-2026-12-10/burger_new_customers_calm-fixed.png', 'output/food-truck-2026-12-10/characters-new',
      [['kid_wait', 'granny_wait', 'courier_wait'], ['kid_attentive', 'granny_attentive', 'courier_attentive'], ['kid_happy', 'granny_happy', 'courier_happy']]),
-    # None — портрет не берём в игру (у бабушки в ряду 2 пропали очки, у курьера капля похожа на слезу).
+    # None — портрет не берём: у бабушки в ряду 2 пропали очки, у курьера капля похожа на слезу (исправлено ниже).
     ('output/food-truck-2026-12-10/burger_new_customers_moods-original.png', 'output/food-truck-2026-12-10/characters-new-moods',
      [['kid_impatient', 'granny_impatient', 'courier_impatient'], ['kid_angry', None, None]]),
+    # Правка листа 3: из неё берём только исправленные недовольные лица бабушки и курьера.
+    ('output/food-truck-2026-12-10/burger_new_customers_moods-fixed.png', 'output/food-truck-2026-12-10/characters-new-moods-fixed',
+     [[None, None, None], [None, 'granny_angry', 'courier_angry']]),
 ]
 
 
