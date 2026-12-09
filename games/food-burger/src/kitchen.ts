@@ -14,6 +14,8 @@ const foodFiles=import.meta.glob('../../../packages/food-truck/assets/food/{bun_
 const artFiles=import.meta.glob('../../../packages/food-truck/assets/burger/*.webp',{eager:true,query:'?url',import:'default'}) as Record<string,string>;
 const ids=['bun_bottom','tomato_sauce','beef_patty','cheese_slice','lettuce','tomato','bun_top','mayo','cucumber'];
 const shortIndex=[0,1,2,3,4,5,6,7,8];
+/** Клиенты по очереди у стойки; у новых ролей лиц нетерпения/недовольства пока нет — для них тинт. */
+const GUESTS=['anna','max','kid','granny','courier'];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 type Button={box:P.GameObjects.Container;frame:P.GameObjects.Graphics;text:P.GameObjects.Text;enabled:boolean;hit:P.GameObjects.Zone};
 type Card={box:P.GameObjects.Container;frame:P.GameObjects.Graphics;face:P.GameObjects.Image;title:P.GameObjects.Text;icons:P.GameObjects.Image[];marks:P.GameObjects.Text[];bar:P.GameObjects.Graphics;bubble:P.GameObjects.Text;faceScale:number};
@@ -285,9 +287,11 @@ export class Kitchen extends P.Scene{
  }
  /** Лицо, пузырь эмоции и полоска терпения клиента. */
  drawMood(card:Card,t:Ticket){
-  const calm=!Number.isFinite(t.patienceMax),mood=moodOf(t),who=t.slot?'max_':'anna_',lost=t.lost;
-  const face=who+(t.phase==='thanking'?'happy':lost||mood==='angry'?'angry':mood==='impatient'?'impatient':t.dish.added.length?'attentive':mood==='happy'&&!calm?'happy':'wait');if(card.face.texture.key!==face)card.face.setTexture(face);
-  card.bubble.setText(t.phase==='thanking'?'❤':lost||mood==='angry'?'💢':'');
+  const calm=!Number.isFinite(t.patienceMax),mood=moodOf(t),who=GUESTS[t.index%GUESTS.length]+'_',lost=t.lost;
+  let face=who+(t.phase==='thanking'?'happy':lost||mood==='angry'?'angry':mood==='impatient'?'impatient':t.dish.added.length?'attentive':mood==='happy'&&!calm?'happy':'wait');
+  const missing=!this.textures.exists(face);if(missing)face=who+'wait';
+  if(missing&&(lost||mood==='angry'))card.face.setTint(C.dangerBg);else card.face.clearTint();if(card.face.texture.key!==face)card.face.setTexture(face);
+  card.bubble.setText(t.phase==='thanking'?'❤':lost||mood==='angry'?'💢':missing&&mood==='impatient'?'💦':'');
   card.bar.clear();if(calm||t.order.delivered||lost)return;
   const r=t.patience/t.patienceMax,color=mood==='happy'?C.success:mood==='calm'?C.gold:C.danger;
   card.bar.fillStyle(C.slot).fillRoundedRect(-85,46,170,6,3).fillStyle(color).fillRoundedRect(-85,46,Math.max(6,170*r),6,3);

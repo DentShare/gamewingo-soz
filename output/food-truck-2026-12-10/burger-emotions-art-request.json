@@ -1,5 +1,5 @@
 {
- "status": "task2_generated_needs_consistency_fix_decision",
+ "status": "tasks1_2_done_task3_awaiting_approval",
  "model": "kling-image-v4_0",
  "tool": "image_to_image",
  "sharedArguments": {
@@ -65,7 +65,15 @@
     "generationId": "Aag1JgIXynHGtol3V7TZNsEstQ1ADMY1LK9N6CgjyrllfYNyOPhSW2HmAKKoUPfEb9uDAc7j",
     "creditsConsumed": 2.0,
     "original": "output/food-truck-2026-12-10/burger_new_customers_calm-original.png",
-    "review": "Schoolboy consistent in all rows. Grandmother: headscarf only in rows 2-3, glasses missing in row 3. Courier: cap missing in row 3. Not cut or integrated yet."
+    "review": "Original: grandmother headscarf/glasses and courier cap inconsistent between rows. Fixed by an approved edit task.",
+    "fix": {
+     "approvedDate": "2026-12-09",
+     "generationId": "AfcFKISskhVaQzrZCi1CWQalzfbxonyj9O_1UCWocf4wNecIWQnuPVy5eCQSUX6pKGA-huAo",
+     "creditsConsumed": 2.0,
+     "input": "previous result URL",
+     "output": "output/food-truck-2026-12-10/burger_new_customers_calm-fixed.png",
+     "cutouts": "output/food-truck-2026-12-10/characters-new/"
+    }
    }
   },
   {
@@ -79,7 +87,7 @@
     },
     {
      "slot": "image_2",
-     "path": "output/food-truck-2026-12-10/burger_new_customers_calm-original.png",
+     "path": "output/food-truck-2026-12-10/burger_new_customers_calm-fixed.png",
      "role": "exact identity of the three new customers from the approved calm sheet"
     }
    ],
