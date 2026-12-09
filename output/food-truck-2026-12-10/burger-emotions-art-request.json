@@ -1,5 +1,5 @@
 {
- "status": "task1_done_tasks2_3_awaiting_approval",
+ "status": "task2_generated_needs_consistency_fix_decision",
  "model": "kling-image-v4_0",
  "tool": "image_to_image",
  "sharedArguments": {
@@ -59,7 +59,14 @@
     "granny_happy",
     "courier_happy"
    ],
-   "prompt": "Create a production CHARACTER PORTRAIT sheet introducing THREE NEW customers drawn in EXACTLY the same 3D style, camera, lighting, bust framing and head size as the portraits in 图片1, NOT a game scene. Exactly NINE separate bust portraits in THREE columns and THREE rows on a pure uniform white background, no divider lines or lettering, generous margins. Column 1 in ALL rows: a cheerful SCHOOLBOY about 10 years old, short dark hair, yellow hoodie, small backpack straps on shoulders. Column 2 in ALL rows: a kind GRANDMOTHER about 65, grey hair in a neat bun, round glasses, lilac cardigan over a white blouse, small floral headscarf tied at the back is acceptable. Column 3 in ALL rows: a young DELIVERY COURIER about 25, short hair, plain green zip jacket, plain green cap worn forward, NO logos or text. Row 1: calm welcoming neutral expressions, closed relaxed mouths. Row 2: attentive interested expressions, slightly raised brows, mild pleasant smile. Row 3: joyful grateful smiles after a successful order, no extreme open mouths. Keep EACH character's head size, face geometry, camera, shoulders and costume consistent between rows so the new expressions can be swapped in without any jump. Front-facing with a very slight natural three-quarter turn. High-quality friendly rounded 3D mobile game style, readable faces at 48px, soft warm light, clean silhouettes. Emotions must stay friendly and family-safe: no tears, no shouting, no aggressive gestures, no caricature. NO background scenery, food, text, emoji, speech or order bubbles, UI, whole bodies, hands, props or duplicate faces. Pure uniform white background for later alpha extraction, do not paint a checkerboard."
+   "prompt": "Create a production CHARACTER PORTRAIT sheet introducing THREE NEW customers drawn in EXACTLY the same 3D style, camera, lighting, bust framing and head size as the portraits in 图片1, NOT a game scene. Exactly NINE separate bust portraits in THREE columns and THREE rows on a pure uniform white background, no divider lines or lettering, generous margins. Column 1 in ALL rows: a cheerful SCHOOLBOY about 10 years old, short dark hair, yellow hoodie, small backpack straps on shoulders. Column 2 in ALL rows: a kind GRANDMOTHER about 65, grey hair in a neat bun, round glasses, lilac cardigan over a white blouse, small floral headscarf tied at the back is acceptable. Column 3 in ALL rows: a young DELIVERY COURIER about 25, short hair, plain green zip jacket, plain green cap worn forward, NO logos or text. Row 1: calm welcoming neutral expressions, closed relaxed mouths. Row 2: attentive interested expressions, slightly raised brows, mild pleasant smile. Row 3: joyful grateful smiles after a successful order, no extreme open mouths. Keep EACH character's head size, face geometry, camera, shoulders and costume consistent between rows so the new expressions can be swapped in without any jump. Front-facing with a very slight natural three-quarter turn. High-quality friendly rounded 3D mobile game style, readable faces at 48px, soft warm light, clean silhouettes. Emotions must stay friendly and family-safe: no tears, no shouting, no aggressive gestures, no caricature. NO background scenery, food, text, emoji, speech or order bubbles, UI, whole bodies, hands, props or duplicate faces. Pure uniform white background for later alpha extraction, do not paint a checkerboard.",
+   "result": {
+    "approvedDate": "2026-12-09",
+    "generationId": "Aag1JgIXynHGtol3V7TZNsEstQ1ADMY1LK9N6CgjyrllfYNyOPhSW2HmAKKoUPfEb9uDAc7j",
+    "creditsConsumed": 2.0,
+    "original": "output/food-truck-2026-12-10/burger_new_customers_calm-original.png",
+    "review": "Schoolboy consistent in all rows. Grandmother: headscarf only in rows 2-3, glasses missing in row 3. Courier: cap missing in row 3. Not cut or integrated yet."
+   }
   },
   {
    "id": "burger_new_customers_moods",
